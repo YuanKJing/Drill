@@ -17,14 +17,10 @@
 <header class="bar">
   <div class="wrap bar__in">
     <a class="bar__mark" href="#top">Drill</a>
-    <nav class="bar__nav" aria-label="Sections">
-      <a href="#demos">Real robot</a>
-      <a href="#idea">Idea</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="#cite">Cite</a>
+    <nav class="bar__nav" aria-label="Page">
+      <a href="#demos">Watch demos</a>
+      <a href="#abstract">Read the article</a>
     </nav>
-    <a class="bar__paper" href="static/drill-paper.pdf">Paper</a>
   </div>
 </header>
 
@@ -76,22 +72,16 @@
         <a class="author" href="https://openreview.net/profile?id=~Yuxiang_Gao1"><span class="ava ava--mono" style="--c:#2e8cf2" aria-hidden="true">YG</span><span>Yuxiang Gao</span></a>
     </p>
 
-    <p class="links">
-      <a href="static/drill-paper.pdf">Paper</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://openreview.net/forum?id=ElVE20172x">OpenReview</a>
-      <span aria-hidden="true">·</span>
-      <span class="links__off">Code (coming soon)</span>
-    </p>
+    <p class="soon">Paper and code coming soon</p>
   </div>
 </section>
 
 <!-- ───────────── Real robot ───────────── -->
-<section class="theater" id="demos" aria-labelledby="demos-h">
+<section class="theater" aria-labelledby="demos">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="demos-h">On the real robot</h2>
-      <p>Programs written by the coding agent, running on a bimanual robot. In the Tower of Hanoi clips, the panel in the corner shows the phase and the line of the program being executed.</p>
+      <h2 id="demos">Real-robot demos</h2>
+      <p>Programs written by the coding agent, running on a bimanual robot: first in the scene it practised in, then in an out-of-distribution (OOD) scene. The panel in the corner shows the phase and the line of the program being executed.</p>
     </div>
 
     <div class="stage">
@@ -101,8 +91,8 @@
                src="static/videos/hanoi-rollout-layout.mp4"></video>
         <div class="player__meta">
           <div class="player__text">
-            <h3 id="clip-title">Tower of Hanoi, rollout layout</h3>
-            <p id="clip-text">Two arms move three disks in seven moves. The tower starts on the left peg, the layout the agent practised on.</p>
+            <h3 id="clip-title">Two-arm Tower of Hanoi, seen scene</h3>
+            <p id="clip-text">Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.</p>
           </div>
           <div class="speed" role="group" aria-label="Playback speed">
             <button type="button" data-speed="1" aria-pressed="true">1×</button>
@@ -113,41 +103,42 @@
       </div>
 
       <div class="playlist" aria-label="Videos">
-        <p class="playlist__group">Tower of Hanoi, two arms</p>
+        <p class="playlist__group"><span class="tag tag--seen">Seen scene</span></p>
         <button type="button" class="clip is-on" aria-current="true"
                 data-src="static/videos/hanoi-rollout-layout.mp4"
                 data-poster="static/images/poster-hanoi-rollout-layout.jpg"
-                data-title="Tower of Hanoi, rollout layout"
-                data-text="Two arms move three disks in seven moves. The tower starts on the left peg, the layout the agent practised on.">
+                data-title="Two-arm Tower of Hanoi, seen scene"
+                data-text="Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.">
           <img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="160" height="90">
           <span class="clip__body">
-            <span class="clip__title">Rollout layout</span>
-            <span class="clip__sub">Tower starts on the left peg</span>
+            <span class="clip__title">Two-arm Tower of Hanoi</span>
+            <span class="clip__sub">Tower on the left peg, as in the rollout</span>
           </span>
           <span class="clip__time">6:12</span>
         </button>
+        <p class="playlist__group"><span class="tag tag--new">OOD scene</span></p>
         <button type="button" class="clip"
                 data-src="static/videos/hanoi-test-layout.mp4"
                 data-poster="static/images/poster-hanoi-test-layout.jpg"
-                data-title="Tower of Hanoi, test layout"
-                data-text="The same program on a layout it did not practise: the tower now starts on the middle peg.">
+                data-title="Two-arm Tower of Hanoi, OOD scene"
+                data-text="The same program in a scene it never practised: the tower now starts on the middle peg.">
           <img src="static/images/poster-hanoi-test-layout.jpg" alt="" loading="lazy" width="160" height="90">
           <span class="clip__body">
-            <span class="clip__title">Test layout</span>
-            <span class="clip__sub">Tower starts on the middle peg</span>
+            <span class="clip__title">Two-arm Tower of Hanoi</span>
+            <span class="clip__sub">Tower moved to the middle peg</span>
           </span>
           <span class="clip__time">5:50</span>
         </button>
 
-        <p class="playlist__group">One arm</p>
+        <p class="playlist__group"><span class="tag tag--plain">Single arm</span></p>
         <button type="button" class="clip"
                 data-src="static/videos/single-arm-hanoi.mp4"
                 data-poster="static/images/poster-single-arm-hanoi.jpg"
-                data-title="Tower of Hanoi, one arm"
+                data-title="One-arm Tower of Hanoi"
                 data-text="One arm rebuilds the tower on another peg, disk by disk.">
           <img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="160" height="90">
           <span class="clip__body">
-            <span class="clip__title">Tower of Hanoi, one arm</span>
+            <span class="clip__title">One-arm Tower of Hanoi</span>
             <span class="clip__sub">One gripper, disk by disk</span>
           </span>
           <span class="clip__time">2:29</span>
@@ -158,8 +149,8 @@
     <!-- Generalisation: rollout layout vs test layout -->
     <div class="layouts" id="generalisation">
       <div class="layouts__head">
-        <h3>Practised on one layout, tested on another</h3>
-        <p>During the rollout the agent practised with the tower on the left peg. At test time the tower starts on the middle peg, so each of the seven moves picks up or puts down at a different peg. The program is the same one.</p>
+        <h3>From the seen scene to an OOD scene</h3>
+        <p>During the rollout the agent practised with the tower on the left peg. In the OOD scene the tower starts on the middle peg, so each of the seven moves picks up or puts down at a different peg. The program is the same one.</p>
       </div>
 
       <div class="pair">
@@ -178,7 +169,7 @@
               <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
             </svg>
             <div>
-              <p class="pair__name">Rollout layout <span class="tag tag--seen">practised</span></p>
+              <p class="pair__name">Seen scene <span class="tag tag--seen">practised in the rollout</span></p>
               <p class="pair__sub">Tower starts on the left peg</p>
             </div>
           </div>
@@ -202,7 +193,7 @@
               <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
             </svg>
             <div>
-              <p class="pair__name">Test layout <span class="tag tag--new">not practised</span></p>
+              <p class="pair__name">OOD scene <span class="tag tag--new">never practised</span></p>
               <p class="pair__sub">Tower starts on the middle peg</p>
             </div>
           </div>
@@ -220,23 +211,44 @@
           <button type="button" data-speed="4" aria-pressed="true">4×</button>
           <button type="button" data-speed="8" aria-pressed="false">8×</button>
         </div>
-        <span class="pair__clock" id="pair-clock" aria-hidden="true"></span>
+        <input type="range" class="seek" id="pair-seek" min="0" max="372" step="0.1" value="0" aria-label="Position in both videos">
+        <span class="pair__clock" id="pair-clock" aria-hidden="true">0:00 / 6:12</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ───────────── Idea ───────────── -->
-<section class="sec" id="idea" aria-labelledby="idea-h">
-  <div class="wrap">
-    <div class="split">
-      <h2 id="idea-h">Fix each failure at the smallest scope that can fix it</h2>
+<!-- ───────────── Article with a contents rail ───────────── -->
+<div class="wrap page">
+  <nav class="toc" aria-label="Contents">
+    <details open>
+      <summary>Contents</summary>
+      <ul>
+        <li><a href="#demos">Real-robot demos</a></li>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#experiments">Experiments</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#bibtex">BibTeX</a></li>
+      </ul>
+    </details>
+  </nav>
+
+  <article class="article">
+
+    <section class="psec" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p class="abstract">Coding agents can learn robot programs by trial and error, yet on long staged tasks a whole-episode trial replays every earlier stage and every failure costs a model call. We observe that failures differ in locality: a late-stage code bug needs only that stage retested, and a slipped grasp often needs only an immediate retry. Drill is a learning framework built on this observation: from a few demos it structures programs into checked phases and resolves each failure at the smallest scope that fixes it, through local drilling, which retests an edited stage from a reconstructed mid-task rest state while counting the cost of reaching that state, and in-rollout recovery, which retries failed grasps a bounded number of times without calling the model. We hypothesize that resolving failures locally cuts model time and tokens at equal success, and a cost model predicts savings that grow with task depth and stay positive on hardware past a depth crossover. Controlled diagnostics in two simulators verify both mechanisms: local access is 3.24× faster amortized on seven-stage Hanoi7 (10.33× marginal at move 7) and 1.37–1.60× on three-stage RoboTwin, and recovery rescues 6/30 triggered Hanoi7 episodes and lifts four RoboTwin tasks from 71.0% to 92.5% (p&lt;10<sup>−10</sup>). On Hanoi7, Drill cuts model time and tokens with two agents and reaches 83.3% held-out success at an extended budget; it matches RAX on 15 shorter RoboTwin tasks, and the logs point to targeted drilling on freshly failed layouts as the main lever for end-to-end gains.</p>
+    </section>
+
+    <section class="psec" aria-labelledby="introduction">
+      <h2 id="introduction">Introduction</h2>
       <div class="prose">
-        <p>Coding agents learn robot programs the way programmers debug: write code, run a rollout, read the logs, revise. When every trial is a whole episode, a long task gets expensive twice. Every retest replays the stages that already work, and every failure goes back to the model, even a slipped grasp that an immediate retry would fix.</p>
+        <p>Coding agents learn robot programs the way programmers debug: write code, run a rollout, read the logs, revise. When every trial is a whole episode, a long staged task gets expensive twice. Every retest replays the prefix, so testing a late-stage edit reruns every earlier stage. And every failure returns to the model: a grasp slip ends the episode and spends tokens even when retrying in place would succeed.</p>
+        <p class="lead">Not every trial deserves a token.</p>
         <p>Failures differ in how much of the task they touch. Drill sorts them into three kinds and re-runs only what each one needs.</p>
       </div>
-    </div>
-
     <div class="kinds" role="table" aria-label="Three kinds of failure">
       <div class="kinds__head" role="row">
         <span role="columnheader">Failure</span>
@@ -290,19 +302,14 @@
         <p role="cell" class="kind__call"><span class="coin coin--sm" aria-hidden="true"></span>For the fix</p>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ───────────── Method ───────────── -->
-<section class="sec sec--card" id="method" aria-labelledby="method-h">
-  <div class="wrap">
-    <div class="split">
-      <h2 id="method-h">How Drill works</h2>
+    </section>
+
+    <section class="psec" aria-labelledby="method">
+      <h2 id="method">Method</h2>
       <div class="prose">
         <p>From one or a few demos, a coding agent writes a program made of checked phases. The stages of that program define where the task can be paused, checked and resumed. Those boundaries are what make the two local fixes possible.</p>
       </div>
-    </div>
-
     <figure class="fig">
       <button type="button" class="fig__zoom" data-zoom="static/images/fig1.webp" aria-label="Enlarge Figure 1">
         <img src="static/images/fig1.webp" width="2800" height="1563" loading="lazy"
@@ -334,19 +341,15 @@
       </button>
       <figcaption><b>Figure 2.</b> Learning a task with Drill. The agent tests its program through a practice service and chooses, within a budget, between a whole rollout and a one-move local drill. The photo strips come from a real-robot Hanoi session and from DexJoCo.</figcaption>
     </figure>
-  </div>
-</section>
 
-<!-- ───────────── Results ───────────── -->
-<section class="sec" id="results" aria-labelledby="results-h">
-  <div class="wrap">
-    <div class="split">
-      <h2 id="results-h">Preliminary results</h2>
+    </section>
+
+    <section class="psec" aria-labelledby="experiments">
+      <h2 id="experiments">Experiments</h2>
       <div class="prose">
-        <p>The paper is a Stage 1 report: controlled diagnostics of both mechanisms, plus first end-to-end learning runs on 19 simulated tasks from DexJoCo, RoboTwin 2.0 and RoboDojo. The baseline is RAX at matched budgets.</p>
+        <p>The paper is a Stage 1 report: controlled diagnostics of both mechanisms, plus first end-to-end learning runs. The simulation suite spans 19 tasks of one to seven stages from DexJoCo, RoboTwin 2.0 and RoboDojo. Hanoi7 is a harder version of DexJoCo's bimanual Tower of Hanoi: all seven moves, with the board anywhere in an 18 × 30 cm area.</p>
+        <p>Drill and the baseline, RAX, learn from scratch with the same coding agent, prompt and demonstrations, at matched budgets. Held-out success is measured on frozen programs with zero model calls, on layouts the agent never saw.</p>
       </div>
-    </div>
-
     <dl class="evidence">
       <div>
         <dt>10.3×</dt>
@@ -430,8 +433,11 @@
       </figure>
     </div>
 
-    <div class="split split--limits">
-      <h3>What is not shown yet</h3>
+
+    </section>
+
+    <section class="psec" aria-labelledby="limitations">
+      <h2 id="limitations">Limitations</h2>
       <ul class="limits">
         <li>At a budget of 32 units, drilling on fixed layouts has not yet beaten whole-episode Drill. Whether targeted drilling does so at matched budget is the main test for Stage 2.</li>
         <li>A rebuilt rest state leaves out live contact history (77 of 88 agreement on Hanoi7).</li>
@@ -439,15 +445,10 @@
         <li>Putting objects back by hand on the real robot takes longer than the 0.5 s restore in simulation.</li>
         <li>Without drilling, Drill trails RAX on six-stage <code>build_tower</code> and on two DexJoCo tasks without repeated stages.</li>
       </ul>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ───────────── Cite ───────────── -->
-<section class="sec sec--card" id="cite" aria-labelledby="cite-h">
-  <div class="wrap">
-    <div class="split">
-      <h2 id="cite-h">Cite</h2>
+    <section class="psec" aria-labelledby="bibtex">
+      <h2 id="bibtex">BibTeX</h2>
       <div class="bib">
         <pre id="bibtex">@misc{jing2026drill,
   title  = {Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling},
@@ -456,9 +457,10 @@
 }</pre>
         <button type="button" class="btn btn--quiet" id="bib-copy">Copy BibTeX</button>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+
+  </article>
+</div>
 
 </main>
 

@@ -4,34 +4,40 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ── Wordmark: click to replay; now and then one stroke is drilled again ── */
+  /* ── Wordmark: click to replay. When idle, the rest dots pulse in stage order
+        and the token turns. Idle effects never touch a stroke, so nothing fades. ── */
   var wmBtn = $('#wm');
   var wm = wmBtn && $('.wm', wmBtn);
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (wm && !calm) {
+  if (wm && !calm && wm.animate) {
     var strokes = $$('.s', wm);
-    var introUntil = Date.now() + 4400;
+    var dots = $$('.dot', wm);
+    var tok = $('.tok', wm);
+    var introUntil = Date.now() + 4600;
     var inView = true;
+    var turn = 0;
+
     wmBtn.addEventListener('click', function () {
-      strokes.forEach(function (s) { s.classList.remove('is-redrill'); });
       wm.classList.add('is-reset');
       void wm.getBoundingClientRect();
       wm.classList.remove('is-reset');
-      introUntil = Date.now() + 4400;
-    });
-    strokes.forEach(function (s) {
-      s.addEventListener('animationend', function (e) {
-        if (e.animationName === 'wm-redrill') s.classList.remove('is-redrill');
-      });
+      introUntil = Date.now() + 4600;
     });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(wmBtn);
     }
     setInterval(function () {
       if (!inView || document.hidden || Date.now() < introUntil) return;
-      var s = strokes[Math.floor(Math.random() * strokes.length)];
-      s.classList.add('is-redrill');
-    }, 6500);
+      var i = turn % (strokes.length + 1);
+      turn += 1;
+      if (i === strokes.length) {            // every eighth beat the token turns once
+        tok.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(.08)' }, { transform: 'scaleX(1)' }],
+          { duration: 700, easing: 'ease-in-out' });
+        return;
+      }
+      dots[i].animate([{ transform: 'scale(1)' }, { transform: 'scale(1.7)' }, { transform: 'scale(1)' }],
+        { duration: 500, easing: 'ease-out' });
+    }, 1400);
   }
 
   /* ── Player and playlist ── */
@@ -116,9 +122,26 @@
       v.addEventListener('ended', syncLabel);
       v.addEventListener('loadedmetadata', function () { v.playbackRate = pairSpeed; });
     });
-    a.addEventListener('timeupdate', function () {
-      if (clock && a.duration) clock.textContent = fmt(a.currentTime) + ' / ' + fmt(a.duration);
+    var seek = $('#pair-seek');
+    var scrubbing = false;
+    function longest() { return Math.max(a.duration || 0, b.duration || 0) || +seek.max; }
+    function showTime(t) { if (clock) clock.textContent = fmt(t) + ' / ' + fmt(longest()); }
+    function seekBoth(t) {
+      [a, b].forEach(function (v) {
+        if (v.readyState === 0) { v.preload = 'auto'; v.load(); v.addEventListener('loadedmetadata', function once() { v.removeEventListener('loadedmetadata', once); v.currentTime = Math.min(t, v.duration - 0.05); }); }
+        else v.currentTime = Math.min(t, (v.duration || t) - 0.05);
+      });
+    }
+    [a, b].forEach(function (v) {
+      v.addEventListener('loadedmetadata', function () { seek.max = longest().toFixed(1); });
+      v.addEventListener('timeupdate', function () {
+        if (scrubbing) return;
+        var t = Math.max(a.currentTime || 0, b.currentTime || 0);
+        seek.value = t; showTime(t);
+      });
     });
+    seek.addEventListener('input', function () { scrubbing = true; showTime(+seek.value); seekBoth(+seek.value); });
+    seek.addEventListener('change', function () { scrubbing = false; });
     pairSpeedBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         pairSpeed = +btn.dataset.speed;
@@ -160,18 +183,21 @@
     });
   }
 
-  /* ── Mark the current section in the top bar ── */
-  var links = $$('.bar__nav a');
-  if ('IntersectionObserver' in window && links.length) {
-    var byId = {};
-    links.forEach(function (l) { byId[l.getAttribute('href').slice(1)] = l; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (l) { l.classList.remove('is-here'); });
-        if (byId[en.target.id]) byId[en.target.id].classList.add('is-here');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  /* ── Mark the current section in the contents rail ── */
+  var links = $$('.toc a');
+  if (links.length) {
+    var targets = links.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
+    var mark = function () {
+      var line = window.innerHeight * 0.35, here = 0;
+      targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) here = i; });
+      links.forEach(function (l, i) { l.classList.toggle('is-here', i === here); });
+    };
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; mark(); });
+    }, { passive: true });
+    mark();
   }
 })();
