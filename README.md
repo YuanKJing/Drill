@@ -37,4 +37,10 @@ python3 serve.py
 ffmpeg -i in.mp4 -an -map_metadata -1 -map_chapters -1 -vf "fps=30,scale=1280:720:flags=lanczos" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart static/videos/name.mp4
 ```
 
+首个汉诺塔视频的 4× 按钮使用预先加速的 60 fps 文件，浏览器以 1× 播放。这样可以保持连续播放，切换倍速时按原片时间换算位置。更新原片后，用下面的命令重新生成它。
+
+```bash
+ffmpeg -i static/videos/hanoi-rollout-layout.mp4 -an -map_metadata -1 -map_chapters -1 -vf "setpts=(PTS-STARTPTS)/4,fps=60" -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -g 120 -movflags +faststart static/videos/hanoi-rollout-layout-4x.mp4
+```
+
 带面板的视频是先在原片上叠好面板再压到这里的：汉诺塔两段的制作文件在 `~/Movies/hanoi3-tower-2arm-demo/edit`，叠毛巾那段（`towel-fold-live-drill.mp4`，Drill 会话 towel-fold-drill-008 的实时录像）在 `~/Movies/towel-fold-demo/edit`，方法见各自的 `project.md`。

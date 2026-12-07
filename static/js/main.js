@@ -45,14 +45,38 @@
   var clips = $$('.clip');
   var speedBtns = $$('.player .speed button');
   var speed = 1;
+  var activeClip = $('.clip.is-on');
+  var sourceSpeed = 1;
+  var pendingPlayback = null;
+
+  function playPlayer() {
+    var p = player.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  function loadPlayer(time, resume) {
+    // A pre-rendered 4x clip plays at 1x, keeping decoding at its encoded frame rate.
+    var fastSource = speed === 4 && activeClip.dataset.src4x;
+    var src = fastSource || activeClip.dataset.src;
+    sourceSpeed = fastSource ? 4 : 1;
+    if (player.getAttribute('src') !== src) {
+      pendingPlayback = { time: time, resume: resume };
+      player.src = src;
+    } else if (resume && !pendingPlayback) {
+      playPlayer();
+    }
+    player.playbackRate = speed / sourceSpeed;
+  }
 
   function setSpeed(group, v) {
     group.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.speed === v)); });
   }
   speedBtns.forEach(function (b) {
     b.addEventListener('click', function () {
+      var time = pendingPlayback ? pendingPlayback.time : player.currentTime * sourceSpeed;
+      var resume = pendingPlayback ? pendingPlayback.resume : !player.paused;
       speed = +b.dataset.speed;
-      player.playbackRate = speed;
+      loadPlayer(time, resume);
       setSpeed(speedBtns, speed);
     });
   });
@@ -66,18 +90,24 @@
       clips.forEach(function (c) { c.classList.remove('is-on'); c.removeAttribute('aria-current'); });
       clip.classList.add('is-on');
       clip.setAttribute('aria-current', 'true');
+      activeClip = clip;
       player.poster = clip.dataset.poster;
-      player.src = clip.dataset.src;
-      player.playbackRate = speed;
       $('#clip-title').textContent = clip.dataset.title;
       $('#clip-text').textContent = clip.dataset.text;
       pausePair();
-      var p = player.play();
-      if (p && p.catch) p.catch(function () {});
+      loadPlayer(0, true);
     });
   });
   if (player) {
-    player.addEventListener('loadedmetadata', function () { player.playbackRate = speed; });
+    player.addEventListener('loadedmetadata', function () {
+      player.playbackRate = speed / sourceSpeed;
+      if (pendingPlayback) {
+        var pending = pendingPlayback;
+        pendingPlayback = null;
+        player.currentTime = Math.min(pending.time / sourceSpeed, player.duration);
+        if (pending.resume) playPlayer();
+      }
+    });
     player.addEventListener('play', function () { pausePair(); });
   }
 
