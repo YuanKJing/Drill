@@ -18,17 +18,17 @@ python3 -m http.server 4317 --directory .
 |---|---|
 | `index.html` | 全部页面内容 |
 | `static/css/style.css` | 样式 |
-| `static/js/main.js` | 首屏小图表、播放列表、两路视频同步、图片放大、BibTeX 复制 |
+| `static/js/main.js` | 艺术字重播与循环、播放列表、两路视频同步、图片放大、BibTeX 复制 |
 | `static/videos/` | 真机视频（720p、无音轨、已去元数据） |
-| `static/images/` | 论文 Fig. 1–3（WebP）和视频封面 |
+| `static/images/` | 论文 Fig. 1–3（WebP）、视频封面、`authors/` 作者头像 |
 | `static/drill-paper.pdf` | 投稿版 PDF（匿名） |
 
 ## 常见修改
 
-- **作者与单位**：`index.html` 里的 `<p class="authors">`。单位还没写，确认后加在姓名后面。
+- **作者与单位**：`index.html` 里的 `<p class="authors">`，每位都链到 OpenReview。有头像的用 `static/images/authors/*.jpg`（192×192），没有的用姓名首字母圆形占位（`ava--mono`）。单位还没写。
+- **Drill 艺术字**：`index.html` 首屏的内联 SVG，七笔对应七个阶段，白点是 rest state；动画在 `style.css` 的 `wm-*` 关键帧里，第 6 笔会失败一次再从自己的白点重画。颜色是每笔的 `--c`。
 - **加视频**：在 `.playlist` 里复制一个 `<button class="clip">`，改 `data-src`、`data-poster`、`data-title`、`data-text` 和时长。
 - **rollout / 测试摆放对比**：`#generalisation` 一节，两个视频是 `#pair-a` 和 `#pair-b`，柱子示意图是内联 SVG。
-- **首屏小图表的数据**：`static/js/main.js` 顶部的 `RETRY`，数值来自论文 Fig. 3a。
 - **表格数字**：直接改 `index.html` 里的两张表，数值来自论文 Table I、Table II。
 
 ## 视频处理

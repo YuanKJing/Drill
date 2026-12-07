@@ -4,39 +4,34 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ── Which move failed? (Fig. 3a: seconds until the failed move is attempted again) ── */
-  var RETRY = {
-    2: { replay: 70, drill: 39, ratio: '1.8×' },
-    3: { replay: 99, drill: 38, ratio: '2.6×' },
-    4: { replay: 136, drill: 43, ratio: '3.1×' },
-    5: { replay: 220, drill: 34, ratio: '6.5×' },
-    6: { replay: 342, drill: 41, ratio: '8.4×' },
-    7: { replay: 408, drill: 40, ratio: '10.3×' }
-  };
-  var MAX = 408;
-  var cells = $$('#retry-strip .cell');
-
-  function showMove(k) {
-    var d = RETRY[k];
-    if (!d) return;
-    cells.forEach(function (cell, i) {
-      var n = i + 1;
-      cell.style.setProperty('--i', i);
-      cell.classList.toggle('is-replay', n < k);
-      cell.classList.toggle('is-drill', n === k);
+  /* ── Wordmark: click to replay; now and then one stroke is drilled again ── */
+  var wmBtn = $('#wm');
+  var wm = wmBtn && $('.wm', wmBtn);
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (wm && !calm) {
+    var strokes = $$('.s', wm);
+    var introUntil = Date.now() + 4400;
+    var inView = true;
+    wmBtn.addEventListener('click', function () {
+      strokes.forEach(function (s) { s.classList.remove('is-redrill'); });
+      wm.classList.add('is-reset');
+      void wm.getBoundingClientRect();
+      wm.classList.remove('is-reset');
+      introUntil = Date.now() + 4400;
     });
-    $('#fill-replay').style.width = (d.replay / MAX * 100) + '%';
-    $('#fill-drill').style.width = (d.drill / MAX * 100) + '%';
-    $('#val-replay').textContent = d.replay + ' s';
-    $('#val-drill').textContent = d.drill + ' s';
-    $('#val-ratio').textContent = d.ratio;
-    $('#val-text').textContent = 'sooner back at move ' + k + ', with ' +
-      (k === 2 ? 'move 1' : 'moves 1 to ' + (k - 1)) + ' not replayed.';
-  }
-  if (cells.length) {
-    $('#retry-strip').addEventListener('change', function (e) { showMove(+e.target.value); });
-    // Let the first paint land with empty bars, then fill them once.
-    requestAnimationFrame(function () { requestAnimationFrame(function () { showMove(7); }); });
+    strokes.forEach(function (s) {
+      s.addEventListener('animationend', function (e) {
+        if (e.animationName === 'wm-redrill') s.classList.remove('is-redrill');
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(wmBtn);
+    }
+    setInterval(function () {
+      if (!inView || document.hidden || Date.now() < introUntil) return;
+      var s = strokes[Math.floor(Math.random() * strokes.length)];
+      s.classList.add('is-redrill');
+    }, 6500);
   }
 
   /* ── Player and playlist ── */

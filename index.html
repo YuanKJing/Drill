@@ -7,6 +7,7 @@
 <meta name="description" content="Drill lets coding agents fix each robot-program failure at the smallest scope that can fix it: retest one stage from a saved rest state, and retry a missed grasp in place without calling the model.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
@@ -31,75 +32,57 @@
 
 <!-- ───────────── Hero ───────────── -->
 <section class="hero">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <p class="wordmark" aria-hidden="true">Drill</p>
-      <h1>
-        <span class="h1__main">Not Every Trial Deserves a Token<span class="coin" aria-hidden="true"></span></span>
-        <span class="h1__sub">Accelerating Robot Agents with Local Drilling</span>
-      </h1>
+  <div class="wrap">
+    <h1 class="title">
+      <!-- Seven strokes, one per stage. Each starts at a rest state (the white dot).
+           Stroke 6 fails once and is redrawn from its own dot; strokes 1 to 5 are not replayed. -->
+      <button type="button" class="wm-btn" id="wm" aria-label="Drill. Replay the animation.">
+        <svg class="wm" viewBox="10 4 435 194" aria-hidden="true">
+          <path class="s s1" pathLength="1" d="M35,176 L35,26" style="--c:#11b8a4"/>
+          <path class="s s2" pathLength="1" d="M35,26 H68 A75,75 0 0 1 68,176 H35" style="--c:#12a5c6"/>
+          <path class="s s3" pathLength="1" d="M203,76 L203,176" style="--c:#2e8cf2"/>
+          <path class="s s4" pathLength="1" d="M203,128 A52,52 0 0 1 255,76 H262" style="--c:#3f72f6"/>
+          <path class="s s5" pathLength="1" d="M310,80 L310,176" style="--c:#5f5cf3"/>
+          <path class="s s6" pathLength="1" d="M365,26 L365,176" style="--c:#8150ee"/>
+          <path class="s s7" pathLength="1" d="M420,26 L420,176" style="--c:#a045e9"/>
+          <circle class="dot d1" cx="35" cy="176" r="5.5"/>
+          <circle class="dot d2" cx="35" cy="26" r="5.5"/>
+          <circle class="dot d3" cx="203" cy="76" r="5.5"/>
+          <circle class="dot d4" cx="203" cy="128" r="5.5"/>
+          <circle class="dot d5" cx="310" cy="80" r="5.5"/>
+          <circle class="dot d6" cx="365" cy="26" r="5.5"/>
+          <circle class="dot d7" cx="420" cy="26" r="5.5"/>
+          <circle class="ping" cx="365" cy="26" r="8"/>
+          <g class="tok">
+            <circle cx="310" cy="34" r="17" fill="#f7a80a"/>
+            <circle cx="310" cy="34" r="9.5" fill="none" stroke="#fff" stroke-width="3"/>
+          </g>
+        </svg>
+      </button>
+      <span class="title__text">Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling</span>
+    </h1>
 
-      <!-- Affiliations are not listed yet: add them after the names when confirmed. -->
-      <p class="authors">
-        <a href="https://yuankjing.github.io/JunqiJing/">Junqi Jing</a>,
-        <a href="https://openreview.net/profile?id=~Yuyang_Wang19">Yuyang Wang</a>,
-        <a href="https://openreview.net/profile?id=~%E8%B4%BE%E6%98%8E%E8%BF%9C1">Mingyuan Jia</a>,
-        <a href="https://openreview.net/profile?id=~Yuxiang_Xie5">Yuxiang Xie</a>,
-        <a href="https://openreview.net/profile?id=~Liangliang1">Liangliang</a>,
-        <a href="https://openreview.net/profile?id=~Pingyue_Sheng1">Pingyue Sheng</a>,
-        <a href="https://openreview.net/profile?id=~Jiaxin_Fang1">Jiaxin Fang</a>,
-        <a href="https://openreview.net/profile?id=~Xiaoyan_Cong1">Xiaoyan Cong</a>,
-        <a href="https://wkwan7.github.io/">Weikang Wan</a>,
-        <a href="https://openreview.net/profile?id=~Yuxiang_Gao1">Yuxiang Gao</a>
-      </p>
-      <p class="status">Under review at RSS 2027</p>
+    <!-- Affiliations are not listed yet: add them under the names when confirmed. -->
+    <p class="authors">
+        <a class="author" href="https://openreview.net/profile?id=~Junqi_Jing1"><img class="ava" src="static/images/authors/junqi-jing.jpg" alt="" width="48" height="48"><span>Junqi Jing</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Yuyang_Wang19"><span class="ava ava--mono" style="--c:#12a5c6" aria-hidden="true">YW</span><span>Yuyang Wang</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~%E8%B4%BE%E6%98%8E%E8%BF%9C1"><span class="ava ava--mono" style="--c:#2e8cf2" aria-hidden="true">MJ</span><span>Mingyuan Jia</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Yuxiang_Xie5"><span class="ava ava--mono" style="--c:#3f72f6" aria-hidden="true">YX</span><span>Yuxiang Xie</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Liangliang1"><span class="ava ava--mono" style="--c:#5f5cf3" aria-hidden="true">L</span><span>Liangliang</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Pingyue_Sheng1"><span class="ava ava--mono" style="--c:#8150ee" aria-hidden="true">PS</span><span>Pingyue Sheng</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Jiaxin_Fang1"><span class="ava ava--mono" style="--c:#a045e9" aria-hidden="true">JF</span><span>Jiaxin Fang</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Xiaoyan_Cong1"><img class="ava" src="static/images/authors/xiaoyan-cong.jpg" alt="" width="48" height="48"><span>Xiaoyan Cong</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Weikang_Wan1"><img class="ava" src="static/images/authors/weikang-wan.jpg" alt="" width="48" height="48"><span>Weikang Wan</span></a>
+        <a class="author" href="https://openreview.net/profile?id=~Yuxiang_Gao1"><span class="ava ava--mono" style="--c:#2e8cf2" aria-hidden="true">YG</span><span>Yuxiang Gao</span></a>
+    </p>
 
-      <p class="links">
-        <a class="btn btn--solid" href="static/drill-paper.pdf">Read the paper</a>
-        <a class="btn" href="https://openreview.net/forum?id=ElVE20172x">OpenReview</a>
-        <span class="btn btn--off">Code, coming soon</span>
-      </p>
-    </div>
-
-    <!-- The paper's core measurement, as something you can poke -->
-    <figure class="retry" aria-labelledby="retry-q">
-      <figcaption class="retry__q" id="retry-q">A seven-move task fails at one move. Which one?</figcaption>
-
-      <div class="strip strip--pick" role="radiogroup" aria-labelledby="retry-q" id="retry-strip">
-        <label class="cell cell--na" title="The first move has nothing before it to replay">
-          <input type="radio" name="move" value="1" aria-label="Move 1" disabled><span>1</span>
-        </label>
-        <label class="cell"><input type="radio" name="move" value="2" aria-label="Move 2"><span>2</span></label>
-        <label class="cell"><input type="radio" name="move" value="3" aria-label="Move 3"><span>3</span></label>
-        <label class="cell"><input type="radio" name="move" value="4" aria-label="Move 4"><span>4</span></label>
-        <label class="cell"><input type="radio" name="move" value="5" aria-label="Move 5"><span>5</span></label>
-        <label class="cell"><input type="radio" name="move" value="6" aria-label="Move 6"><span>6</span></label>
-        <label class="cell"><input type="radio" name="move" value="7" aria-label="Move 7" checked><span>7</span></label>
-      </div>
-      <p class="retry__legend">
-        <span class="key key--replay"></span>replayed first
-        <span class="key key--drill"></span>the move being fixed
-      </p>
-
-      <div class="retry__rows">
-        <div class="retry__row">
-          <span class="retry__name">Whole-run retry</span>
-          <span class="retry__track"><span class="retry__fill retry__fill--replay" id="fill-replay"></span></span>
-          <output class="retry__val" id="val-replay" for="retry-strip">408 s</output>
-        </div>
-        <div class="retry__row">
-          <span class="retry__name">Local drill</span>
-          <span class="retry__track"><span class="retry__fill retry__fill--drill" id="fill-drill"></span></span>
-          <output class="retry__val" id="val-drill" for="retry-strip">40 s</output>
-        </div>
-      </div>
-
-      <p class="retry__sum" aria-live="polite">
-        <strong id="val-ratio">10.3×</strong>
-        <span id="val-text">sooner back at move 7, with moves 1 to 6 not replayed.</span>
-      </p>
-      <p class="fine">Time until the robot is attempting the failed move again. Hanoi7 in simulation, 8 layouts (Fig. 3a).</p>
-    </figure>
+    <p class="links">
+      <a href="static/drill-paper.pdf">Paper</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://openreview.net/forum?id=ElVE20172x">OpenReview</a>
+      <span aria-hidden="true">·</span>
+      <span class="links__off">Code (coming soon)</span>
+    </p>
   </div>
 </section>
 
@@ -195,7 +178,7 @@
               <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
             </svg>
             <div>
-              <p class="pair__name">Rollout layout</p>
+              <p class="pair__name">Rollout layout <span class="tag tag--seen">practised</span></p>
               <p class="pair__sub">Tower starts on the left peg</p>
             </div>
           </div>
@@ -219,7 +202,7 @@
               <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
             </svg>
             <div>
-              <p class="pair__name">Test layout <span class="tag">not practised</span></p>
+              <p class="pair__name">Test layout <span class="tag tag--new">not practised</span></p>
               <p class="pair__sub">Tower starts on the middle peg</p>
             </div>
           </div>
@@ -230,8 +213,8 @@
       </div>
 
       <div class="pair__ctl">
-        <button type="button" class="btn btn--light" id="pair-play">Play both</button>
-        <button type="button" class="btn btn--ghost" id="pair-restart">Restart</button>
+        <button type="button" class="btn btn--go" id="pair-play">Play both</button>
+        <button type="button" class="btn btn--quiet" id="pair-restart">Restart</button>
         <div class="speed" role="group" aria-label="Playback speed for both videos" id="pair-speed">
           <button type="button" data-speed="1" aria-pressed="false">1×</button>
           <button type="button" data-speed="4" aria-pressed="true">4×</button>
@@ -269,7 +252,7 @@
         </div>
         <p role="cell">The runtime retries the grasp in place, a bounded number of times.</p>
         <div role="cell">
-          <div class="strip strip--show" aria-hidden="true">
+          <div class="strip" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span class="is-grasp"></span><span></span><span></span>
           </div>
           <p class="kind__scope">One grasp inside move 5</p>
@@ -284,7 +267,7 @@
         </div>
         <p role="cell">The agent edits that stage and retests it from the rest state just before it.</p>
         <div role="cell">
-          <div class="strip strip--show" aria-hidden="true">
+          <div class="strip" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span class="is-drill"></span><span></span><span></span>
           </div>
           <p class="kind__scope">Move 5 only</p>
@@ -299,7 +282,7 @@
         </div>
         <p role="cell">Only a whole episode can show it, so Drill interleaves whole-rollout checks.</p>
         <div role="cell">
-          <div class="strip strip--show" aria-hidden="true">
+          <div class="strip" aria-hidden="true">
             <span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span>
           </div>
           <p class="kind__scope">The whole episode</p>
@@ -311,7 +294,7 @@
 </section>
 
 <!-- ───────────── Method ───────────── -->
-<section class="sec sec--bench" id="method" aria-labelledby="method-h">
+<section class="sec sec--card" id="method" aria-labelledby="method-h">
   <div class="wrap">
     <div class="split">
       <h2 id="method-h">How Drill works</h2>
@@ -461,7 +444,7 @@
 </section>
 
 <!-- ───────────── Cite ───────────── -->
-<section class="sec sec--bench" id="cite" aria-labelledby="cite-h">
+<section class="sec sec--card" id="cite" aria-labelledby="cite-h">
   <div class="wrap">
     <div class="split">
       <h2 id="cite-h">Cite</h2>
@@ -469,10 +452,9 @@
         <pre id="bibtex">@misc{jing2026drill,
   title  = {Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling},
   author = {Jing, Junqi and Wang, Yuyang and Jia, Mingyuan and Xie, Yuxiang and {Liangliang} and Sheng, Pingyue and Fang, Jiaxin and Cong, Xiaoyan and Wan, Weikang and Gao, Yuxiang},
-  year   = {2026},
-  note   = {Under review}
+  year   = {2026}
 }</pre>
-        <button type="button" class="btn" id="bib-copy">Copy BibTeX</button>
+        <button type="button" class="btn btn--quiet" id="bib-copy">Copy BibTeX</button>
       </div>
     </div>
   </div>
