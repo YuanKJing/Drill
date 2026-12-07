@@ -36,3 +36,5 @@ python3 serve.py
 ```bash
 ffmpeg -i in.mp4 -an -map_metadata -1 -map_chapters -1 -vf "fps=30,scale=1280:720:flags=lanczos" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart static/videos/name.mp4
 ```
+
+带面板的视频是先在原片上叠好面板再压到这里的：汉诺塔两段的制作文件在 `~/Movies/hanoi3-tower-2arm-demo/edit`，叠毛巾那段（`towel-fold-live-drill.mp4`，Drill 会话 towel-fold-drill-008 的实时录像）在 `~/Movies/towel-fold-demo/edit`，方法见各自的 `project.md`。
