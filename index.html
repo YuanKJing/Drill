@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill: Not Every Trial Deserves a Token</title>
+<meta name="description" content="Drill lets coding agents fix each robot-program failure at the smallest scope that can fix it: retest one stage from a saved rest state, and retry a missed grasp in place without calling the model.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#demos">Skip to the robot videos</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="bar__mark" href="#top">Drill</a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#demos">Real robot</a>
+      <a href="#idea">Idea</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <a class="bar__paper" href="static/drill-paper.pdf">Paper</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ───────────── Hero ───────────── -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="wordmark" aria-hidden="true">Drill</p>
+      <h1>
+        <span class="h1__main">Not Every Trial Deserves a Token<span class="coin" aria-hidden="true"></span></span>
+        <span class="h1__sub">Accelerating Robot Agents with Local Drilling</span>
+      </h1>
+
+      <!-- Affiliations are not listed yet: add them after the names when confirmed. -->
+      <p class="authors">
+        <a href="https://yuankjing.github.io/JunqiJing/">Junqi Jing</a>,
+        <a href="https://openreview.net/profile?id=~Yuyang_Wang19">Yuyang Wang</a>,
+        <a href="https://openreview.net/profile?id=~%E8%B4%BE%E6%98%8E%E8%BF%9C1">Mingyuan Jia</a>,
+        <a href="https://openreview.net/profile?id=~Yuxiang_Xie5">Yuxiang Xie</a>,
+        <a href="https://openreview.net/profile?id=~Liangliang1">Liangliang</a>,
+        <a href="https://openreview.net/profile?id=~Pingyue_Sheng1">Pingyue Sheng</a>,
+        <a href="https://openreview.net/profile?id=~Jiaxin_Fang1">Jiaxin Fang</a>,
+        <a href="https://openreview.net/profile?id=~Xiaoyan_Cong1">Xiaoyan Cong</a>,
+        <a href="https://wkwan7.github.io/">Weikang Wan</a>,
+        <a href="https://openreview.net/profile?id=~Yuxiang_Gao1">Yuxiang Gao</a>
+      </p>
+      <p class="status">Under review at RSS 2027</p>
+
+      <p class="links">
+        <a class="btn btn--solid" href="static/drill-paper.pdf">Read the paper</a>
+        <a class="btn" href="https://openreview.net/forum?id=ElVE20172x">OpenReview</a>
+        <span class="btn btn--off">Code, coming soon</span>
+      </p>
+    </div>
+
+    <!-- The paper's core measurement, as something you can poke -->
+    <figure class="retry" aria-labelledby="retry-q">
+      <figcaption class="retry__q" id="retry-q">A seven-move task fails at one move. Which one?</figcaption>
+
+      <div class="strip strip--pick" role="radiogroup" aria-labelledby="retry-q" id="retry-strip">
+        <label class="cell cell--na" title="The first move has nothing before it to replay">
+          <input type="radio" name="move" value="1" aria-label="Move 1" disabled><span>1</span>
+        </label>
+        <label class="cell"><input type="radio" name="move" value="2" aria-label="Move 2"><span>2</span></label>
+        <label class="cell"><input type="radio" name="move" value="3" aria-label="Move 3"><span>3</span></label>
+        <label class="cell"><input type="radio" name="move" value="4" aria-label="Move 4"><span>4</span></label>
+        <label class="cell"><input type="radio" name="move" value="5" aria-label="Move 5"><span>5</span></label>
+        <label class="cell"><input type="radio" name="move" value="6" aria-label="Move 6"><span>6</span></label>
+        <label class="cell"><input type="radio" name="move" value="7" aria-label="Move 7" checked><span>7</span></label>
+      </div>
+      <p class="retry__legend">
+        <span class="key key--replay"></span>replayed first
+        <span class="key key--drill"></span>the move being fixed
+      </p>
+
+      <div class="retry__rows">
+        <div class="retry__row">
+          <span class="retry__name">Whole-run retry</span>
+          <span class="retry__track"><span class="retry__fill retry__fill--replay" id="fill-replay"></span></span>
+          <output class="retry__val" id="val-replay" for="retry-strip">408 s</output>
+        </div>
+        <div class="retry__row">
+          <span class="retry__name">Local drill</span>
+          <span class="retry__track"><span class="retry__fill retry__fill--drill" id="fill-drill"></span></span>
+          <output class="retry__val" id="val-drill" for="retry-strip">40 s</output>
+        </div>
+      </div>
+
+      <p class="retry__sum" aria-live="polite">
+        <strong id="val-ratio">10.3×</strong>
+        <span id="val-text">sooner back at move 7, with moves 1 to 6 not replayed.</span>
+      </p>
+      <p class="fine">Time until the robot is attempting the failed move again. Hanoi7 in simulation, 8 layouts (Fig. 3a).</p>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── Real robot ───────────── -->
+<section class="theater" id="demos" aria-labelledby="demos-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="demos-h">On the real robot</h2>
+      <p>Programs written by the coding agent, running on a bimanual robot. In the Tower of Hanoi clips, the panel in the corner shows the phase and the line of the program being executed.</p>
+    </div>
+
+    <div class="stage">
+      <div class="player">
+        <video id="player" controls playsinline muted preload="metadata"
+               poster="static/images/poster-hanoi-rollout-layout.jpg"
+               src="static/videos/hanoi-rollout-layout.mp4"></video>
+        <div class="player__meta">
+          <div class="player__text">
+            <h3 id="clip-title">Tower of Hanoi, rollout layout</h3>
+            <p id="clip-text">Two arms move three disks in seven moves. The tower starts on the left peg, the layout the agent practised on.</p>
+          </div>
+          <div class="speed" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            <button type="button" data-speed="4" aria-pressed="false">4×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="playlist" aria-label="Videos">
+        <p class="playlist__group">Tower of Hanoi, two arms</p>
+        <button type="button" class="clip is-on" aria-current="true"
+                data-src="static/videos/hanoi-rollout-layout.mp4"
+                data-poster="static/images/poster-hanoi-rollout-layout.jpg"
+                data-title="Tower of Hanoi, rollout layout"
+                data-text="Two arms move three disks in seven moves. The tower starts on the left peg, the layout the agent practised on.">
+          <img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="160" height="90">
+          <span class="clip__body">
+            <span class="clip__title">Rollout layout</span>
+            <span class="clip__sub">Tower starts on the left peg</span>
+          </span>
+          <span class="clip__time">6:12</span>
+        </button>
+        <button type="button" class="clip"
+                data-src="static/videos/hanoi-test-layout.mp4"
+                data-poster="static/images/poster-hanoi-test-layout.jpg"
+                data-title="Tower of Hanoi, test layout"
+                data-text="The same program on a layout it did not practise: the tower now starts on the middle peg.">
+          <img src="static/images/poster-hanoi-test-layout.jpg" alt="" loading="lazy" width="160" height="90">
+          <span class="clip__body">
+            <span class="clip__title">Test layout</span>
+            <span class="clip__sub">Tower starts on the middle peg</span>
+          </span>
+          <span class="clip__time">5:50</span>
+        </button>
+
+        <p class="playlist__group">More tasks</p>
+        <button type="button" class="clip"
+                data-src="static/videos/single-arm-hanoi.mp4"
+                data-poster="static/images/poster-single-arm-hanoi.jpg"
+                data-title="Tower of Hanoi, one arm"
+                data-text="One arm rebuilds the tower on another peg, disk by disk.">
+          <img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="160" height="90">
+          <span class="clip__body">
+            <span class="clip__title">Tower of Hanoi, one arm</span>
+            <span class="clip__sub">One gripper, disk by disk</span>
+          </span>
+          <span class="clip__time">2:29</span>
+        </button>
+        <button type="button" class="clip"
+                data-src="static/videos/goal-image-blocks.mp4"
+                data-poster="static/images/poster-goal-image-blocks.jpg"
+                data-title="Building from a goal image"
+                data-text="Given a picture of the target, the arm stacks the blocks into the matching shape.">
+          <img src="static/images/poster-goal-image-blocks.jpg" alt="" loading="lazy" width="160" height="90">
+          <span class="clip__body">
+            <span class="clip__title">Building from a goal image</span>
+            <span class="clip__sub">Blocks stacked to match a picture</span>
+          </span>
+          <span class="clip__time">4:54</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Generalisation: rollout layout vs test layout -->
+    <div class="layouts" id="generalisation">
+      <div class="layouts__head">
+        <h3>Practised on one layout, tested on another</h3>
+        <p>During the rollout the agent practised with the tower on the left peg. At test time the tower starts on the middle peg, so each of the seven moves picks up or puts down at a different peg. The program is the same one.</p>
+      </div>
+
+      <div class="pair">
+        <figure class="pair__side">
+          <div class="pair__label">
+            <svg class="pegs" viewBox="0 0 200 86" role="img" aria-label="Tower starts on the left peg, goal on the right peg">
+              <rect class="pegs__base" x="8" y="58" width="184" height="6" rx="2"/>
+              <rect class="pegs__peg" x="38" y="14" width="4" height="44" rx="2"/>
+              <rect class="pegs__peg" x="98" y="14" width="4" height="44" rx="2"/>
+              <rect class="pegs__peg" x="158" y="14" width="4" height="44" rx="2"/>
+              <rect x="16" y="48" width="48" height="10" rx="5" fill="#e5484d"/>
+              <rect x="22" y="38" width="36" height="10" rx="5" fill="#30a46c"/>
+              <rect x="28" y="28" width="24" height="10" rx="5" fill="#3e8bf0"/>
+              <rect class="pegs__goal" x="136" y="28.5" width="48" height="29" rx="5"/>
+              <text class="pegs__t pegs__t--start" x="40" y="80" text-anchor="middle">start</text>
+              <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
+            </svg>
+            <div>
+              <p class="pair__name">Rollout layout</p>
+              <p class="pair__sub">Tower starts on the left peg</p>
+            </div>
+          </div>
+          <video id="pair-a" playsinline muted preload="none"
+                 poster="static/images/poster-hanoi-rollout-layout.jpg"
+                 src="static/videos/hanoi-rollout-layout.mp4"></video>
+        </figure>
+
+        <figure class="pair__side pair__side--test">
+          <div class="pair__label">
+            <svg class="pegs" viewBox="0 0 200 86" role="img" aria-label="Tower starts on the middle peg, goal on the right peg">
+              <rect class="pegs__base" x="8" y="58" width="184" height="6" rx="2"/>
+              <rect class="pegs__peg" x="38" y="14" width="4" height="44" rx="2"/>
+              <rect class="pegs__peg" x="98" y="14" width="4" height="44" rx="2"/>
+              <rect class="pegs__peg" x="158" y="14" width="4" height="44" rx="2"/>
+              <rect x="76" y="48" width="48" height="10" rx="5" fill="#e5484d"/>
+              <rect x="82" y="38" width="36" height="10" rx="5" fill="#30a46c"/>
+              <rect x="88" y="28" width="24" height="10" rx="5" fill="#3e8bf0"/>
+              <rect class="pegs__goal" x="136" y="28.5" width="48" height="29" rx="5"/>
+              <text class="pegs__t pegs__t--start" x="100" y="80" text-anchor="middle">start</text>
+              <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
+            </svg>
+            <div>
+              <p class="pair__name">Test layout <span class="tag">not practised</span></p>
+              <p class="pair__sub">Tower starts on the middle peg</p>
+            </div>
+          </div>
+          <video id="pair-b" playsinline muted preload="none"
+                 poster="static/images/poster-hanoi-test-layout.jpg"
+                 src="static/videos/hanoi-test-layout.mp4"></video>
+        </figure>
+      </div>
+
+      <div class="pair__ctl">
+        <button type="button" class="btn btn--light" id="pair-play">Play both</button>
+        <button type="button" class="btn btn--ghost" id="pair-restart">Restart</button>
+        <div class="speed" role="group" aria-label="Playback speed for both videos" id="pair-speed">
+          <button type="button" data-speed="1" aria-pressed="false">1×</button>
+          <button type="button" data-speed="4" aria-pressed="true">4×</button>
+          <button type="button" data-speed="8" aria-pressed="false">8×</button>
+        </div>
+        <span class="pair__clock" id="pair-clock" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Idea ───────────── -->
+<section class="sec" id="idea" aria-labelledby="idea-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="idea-h">Fix each failure at the smallest scope that can fix it</h2>
+      <div class="prose">
+        <p>Coding agents learn robot programs the way programmers debug: write code, run a rollout, read the logs, revise. When every trial is a whole episode, a long task gets expensive twice. Every retest replays the stages that already work, and every failure goes back to the model, even a slipped grasp that an immediate retry would fix.</p>
+        <p>Failures differ in how much of the task they touch. Drill sorts them into three kinds and re-runs only what each one needs.</p>
+      </div>
+    </div>
+
+    <div class="kinds" role="table" aria-label="Three kinds of failure">
+      <div class="kinds__head" role="row">
+        <span role="columnheader">Failure</span>
+        <span role="columnheader">What Drill does</span>
+        <span role="columnheader">What runs again</span>
+        <span role="columnheader">Model call</span>
+      </div>
+
+      <div class="kind kind--retry" role="row">
+        <div role="cell">
+          <p class="kind__name">Retryable</p>
+          <p class="kind__eg">A grasp slips.</p>
+        </div>
+        <p role="cell">The runtime retries the grasp in place, a bounded number of times.</p>
+        <div role="cell">
+          <div class="strip strip--show" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span class="is-grasp"></span><span></span><span></span>
+          </div>
+          <p class="kind__scope">One grasp inside move 5</p>
+        </div>
+        <p role="cell" class="kind__call">None</p>
+      </div>
+
+      <div class="kind kind--local" role="row">
+        <div role="cell">
+          <p class="kind__name">Local</p>
+          <p class="kind__eg">The code for one stage is wrong.</p>
+        </div>
+        <p role="cell">The agent edits that stage and retests it from the rest state just before it.</p>
+        <div role="cell">
+          <div class="strip strip--show" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span class="is-drill"></span><span></span><span></span>
+          </div>
+          <p class="kind__scope">Move 5 only</p>
+        </div>
+        <p role="cell" class="kind__call"><span class="coin coin--sm" aria-hidden="true"></span>For the edit</p>
+      </div>
+
+      <div class="kind kind--whole" role="row">
+        <div role="cell">
+          <p class="kind__name">Composition</p>
+          <p class="kind__eg">A stage passes alone but fails after a live prefix.</p>
+        </div>
+        <p role="cell">Only a whole episode can show it, so Drill interleaves whole-rollout checks.</p>
+        <div role="cell">
+          <div class="strip strip--show" aria-hidden="true">
+            <span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span>
+          </div>
+          <p class="kind__scope">The whole episode</p>
+        </div>
+        <p role="cell" class="kind__call"><span class="coin coin--sm" aria-hidden="true"></span>For the fix</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Method ───────────── -->
+<section class="sec sec--bench" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="method-h">How Drill works</h2>
+      <div class="prose">
+        <p>From one or a few demos, a coding agent writes a program made of checked phases. The stages of that program define where the task can be paused, checked and resumed. Those boundaries are what make the two local fixes possible.</p>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <button type="button" class="fig__zoom" data-zoom="static/images/fig1.webp" aria-label="Enlarge Figure 1">
+        <img src="static/images/fig1.webp" width="2800" height="1563" loading="lazy"
+             alt="Overview of Drill. From a few demos a coding agent writes spec.json, params.json and verify.py. When move 4 fails, a whole-run retry replays moves 1 to 3 and spends tokens; local drilling restarts from the last rest state; in-rollout recovery retries the missed grasp in place with no LLM call.">
+      </button>
+      <figcaption><b>Figure 1.</b> Drill resolves each failure at the smallest scope that can fix it. After a late failure, local drilling patches the code and restarts from the preceding rest state. In-rollout recovery retries a missed grasp in place without a model call.</figcaption>
+    </figure>
+
+    <div class="parts">
+      <article class="part part--check">
+        <h3>Checked-phase programs</h3>
+        <p>The agent fills a five-part template: camera grounding, phase primitives, checks that only read observations, parameters, and an ordered stage list. Each move runs from one rest state to the next and is closed by checks written as code.</p>
+        <p class="files"><code>ground.py</code> <code>primitives.py</code> <code>verify.py</code> <code>params.json</code> <code>spec.json</code></p>
+      </article>
+      <article class="part part--drill">
+        <h3>Local drilling</h3>
+        <p>A failed move reruns with new code from the saved rest state, not from the start. On the real robot the operator puts the objects back; in simulation the harness restores the state. The cost of reaching that state is counted: a one-move drill is charged its share of the task.</p>
+      </article>
+      <article class="part part--retry">
+        <h3>In-rollout recovery</h3>
+        <p>A missed grasp is retried in place with the next value from a search list, for example 3 mm lower per try, and no model call. If the tries run out, the run stops and the agent is told.</p>
+      </article>
+    </div>
+
+    <figure class="fig">
+      <button type="button" class="fig__zoom" data-zoom="static/images/fig2.webp" aria-label="Enlarge Figure 2">
+        <img src="static/images/fig2.webp" width="2800" height="1395" loading="lazy"
+             alt="Learning a task with Drill. Demos, task text and a five-part template go to a coding agent, which tests its program through a practice service: a one-move drill costs a third of a unit, a whole run one unit. Photo strips show checked phases, local drilling and in-rollout recovery on the real robot and in DexJoCo.">
+      </button>
+      <figcaption><b>Figure 2.</b> Learning a task with Drill. The agent tests its program through a practice service and chooses, within a budget, between a whole rollout and a one-move local drill. The photo strips come from a real-robot Hanoi session and from DexJoCo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── Results ───────────── -->
+<section class="sec" id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="results-h">Preliminary results</h2>
+      <div class="prose">
+        <p>The paper is a Stage 1 report: controlled diagnostics of both mechanisms, plus first end-to-end learning runs on 19 simulated tasks from DexJoCo, RoboTwin 2.0 and RoboDojo. The baseline is RAX at matched budgets.</p>
+      </div>
+    </div>
+
+    <dl class="evidence">
+      <div>
+        <dt>10.3×</dt>
+        <dd>faster back at move 7 of Hanoi7 from a saved state than from the start. Amortising the rollouts that harvest those states, local access is still 3.24× faster.</dd>
+      </div>
+      <div>
+        <dt>71.0 <span class="to">to</span> 92.5%</dt>
+        <dd>held-out success on four RoboTwin tasks when in-rollout recovery is switched on, over 200 layouts and with no model call (p &lt; 10<sup>−10</sup>).</dd>
+      </div>
+      <div>
+        <dt>5.8× <span class="to">and</span> 3.2×</dt>
+        <dd>less wall time and fewer tokens than RAX to learn Hanoi7, at higher test success, for one Codex seed at a budget of about 76 units.</dd>
+      </div>
+      <div>
+        <dt>83.3%</dt>
+        <dd>mean held-out success on Hanoi7 after extending three Claude runs to 76 budget units with targeted drilling.</dd>
+      </div>
+    </dl>
+
+    <figure class="fig">
+      <button type="button" class="fig__zoom" data-zoom="static/images/fig3.webp" aria-label="Enlarge Figure 3">
+        <img src="static/images/fig3.webp" width="2600" height="782" loading="lazy"
+             alt="Four bar charts. Retrying from the start of Hanoi7 takes 70 to 408 seconds for moves 2 to 7, against 34 to 43 seconds from a saved state. For six-layer stacking, 77 to 232 seconds against 40. Fixing a faulty step needs 3.1 to 5.2 times fewer robot steps from the saved state.">
+      </button>
+      <figcaption><b>Figure 3.</b> Trying a failed step again from the saved state costs the same at every depth, while trying from the start grows with depth (a, b). A parameter search that fixes a faulty step needs several times fewer robot steps when each trial starts at the saved state (c, d).</figcaption>
+    </figure>
+
+    <div class="tables">
+      <figure class="tbl">
+        <figcaption><b>In-rollout recovery, off and on.</b> Frozen programs on identical unseen layouts. Wins and losses count layouts where only one setting succeeds.</figcaption>
+        <div class="tbl__scroll">
+          <table class="recov">
+            <thead>
+              <tr><th scope="col">Task</th><th scope="col" class="num">Layouts</th><th scope="col">Success, off <span class="arrow">to</span> on (%)</th><th scope="col" class="num">Wins / losses</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Hanoi7</th><td class="num">60</td><td><span class="bell" style="--a:36.7;--b:43.3"><i></i></span><span class="bell__n">36.7 <b>43.3</b></span></td><td class="num">4 / 0</td></tr>
+              <tr><th scope="row"><code>put_bottles_dustbin</code></th><td class="num">50</td><td><span class="bell" style="--a:40;--b:90"><i></i></span><span class="bell__n">40.0 <b>90.0</b></span></td><td class="num">25 / 0</td></tr>
+              <tr><th scope="row"><code>stack_bowls_three</code></th><td class="num">50</td><td><span class="bell" style="--a:64;--b:88"><i></i></span><span class="bell__n">64.0 <b>88.0</b></span></td><td class="num">13 / 1</td></tr>
+              <tr><th scope="row"><code>stack_blocks_three</code></th><td class="num">50</td><td><span class="bell" style="--a:92;--b:100"><i></i></span><span class="bell__n">92.0 <b>100.0</b></span></td><td class="num">4 / 0</td></tr>
+              <tr><th scope="row"><code>place_dual_shoes</code></th><td class="num">50</td><td><span class="bell" style="--a:88;--b:92"><i></i></span><span class="bell__n">88.0 <b>92.0</b></span></td><td class="num">4 / 2</td></tr>
+              <tr class="recov__pool"><th scope="row">RoboTwin, pooled</th><td class="num">200</td><td><span class="bell" style="--a:71;--b:92.5"><i></i></span><span class="bell__n">71.0 <b>92.5</b></span></td><td class="num">46 / 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+
+      <figure class="tbl">
+        <figcaption><b>By benchmark.</b> Upper rows: learning from scratch at matched budget (Hanoi7 with Claude at 32 units), time and tokens to submission. Lower rows: frozen Drill programs. Bold marks a value at least 5 points better or 1.5× cheaper.</figcaption>
+        <div class="tbl__scroll">
+          <table class="bench">
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="colgroup" colspan="2">RoboTwin 2.0</th>
+                <th scope="colgroup" colspan="2">RoboDojo</th>
+                <th scope="colgroup" colspan="2">Hanoi7</th>
+                <th scope="colgroup" colspan="2">Stack6</th>
+              </tr>
+              <tr class="bench__arms">
+                <td></td>
+                <th scope="col">Drill</th><th scope="col">RAX</th>
+                <th scope="col">Drill</th><th scope="col">RAX</th>
+                <th scope="col">Drill</th><th scope="col">RAX</th>
+                <th scope="col">Drill</th><th scope="col">RAX</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Stages</th><td colspan="2">1–3</td><td colspan="2">3–6</td><td colspan="2">7</td><td colspan="2">6</td></tr>
+              <tr><th scope="row">Tasks / runs</th><td colspan="2">15 / 25</td><td colspan="2">3 / 5</td><td colspan="2">1 / 3</td><td colspan="2">1 / 3</td></tr>
+              <tr><th scope="row">Success (%)</th><td>88.2</td><td>87.4</td><td>84.0</td><td><b>89.9</b></td><td><b>53.9</b></td><td>31.1<sup>a</sup></td><td>98.3</td><td>100.0</td></tr>
+              <tr><th scope="row">Time (h)</th><td>1.3</td><td>1.2</td><td>10.5</td><td>7.5</td><td><b>7.1</b></td><td>17.2<sup>b</sup></td><td><b>2.1</b></td><td>3.6</td></tr>
+              <tr><th scope="row">Tokens (M)</th><td>8.7</td><td>7.7</td><td>11.9</td><td>10.9</td><td><b>156.9</b></td><td>258.8</td><td>24.9</td><td>33.4</td></tr>
+              <tr class="bench__rule"><th scope="row">Local attempt</th><td colspan="2">3.6×<sup>c</sup></td><td colspan="2">–</td><td colspan="2"><b>10.3×</b></td><td colspan="2"><b>5.8×</b></td></tr>
+              <tr><th scope="row">Steps to fix</th><td colspan="2">–</td><td colspan="2">–</td><td colspan="2"><b>3.6×</b></td><td colspan="2"><b>3.1×</b></td></tr>
+              <tr><th scope="row">Recovery, off to on</th><td colspan="2">71.0 to 92.5</td><td colspan="2">–</td><td colspan="2">36.7 to 43.3</td><td colspan="2">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine"><sup>a</sup> One run scored 0%. <sup>b</sup> Active time. <sup>c</sup> <code>put_bottles_dustbin</code>.</p>
+      </figure>
+    </div>
+
+    <div class="split split--limits">
+      <h3>What is not shown yet</h3>
+      <ul class="limits">
+        <li>At a budget of 32 units, drilling on fixed layouts has not yet beaten whole-episode Drill. Whether targeted drilling does so at matched budget is the main test for Stage 2.</li>
+        <li>A rebuilt rest state leaves out live contact history (77 of 88 agreement on Hanoi7).</li>
+        <li>Start states for late moves are scarce: 2 of 8 at move 7.</li>
+        <li>Putting objects back by hand on the real robot takes longer than the 0.5 s restore in simulation.</li>
+        <li>Without drilling, Drill trails RAX on six-stage <code>build_tower</code> and on two DexJoCo tasks without repeated stages.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Cite ───────────── -->
+<section class="sec sec--bench" id="cite" aria-labelledby="cite-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="cite-h">Cite</h2>
+      <div class="bib">
+        <pre id="bibtex">@misc{jing2026drill,
+  title  = {Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling},
+  author = {Jing, Junqi and Wang, Yuyang and Jia, Mingyuan and Xie, Yuxiang and {Liangliang} and Sheng, Pingyue and Fang, Jiaxin and Cong, Xiaoyan and Wan, Weikang and Gao, Yuxiang},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+        <button type="button" class="btn" id="bib-copy">Copy BibTeX</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="foot__mark">Drill</span>
+    <span>Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling</span>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+  <form method="dialog"><button class="zoom__close" aria-label="Close">Close</button></form>
+  <img id="zoom-img" alt="">
+</dialog>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
