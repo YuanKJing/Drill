@@ -4,6 +4,11 @@
 Python's built-in http.server ignores Range requests, so videos cannot be
 dragged to a new position. This one answers them (GitHub Pages does too).
 
+It also reloads the open page when the checkout moves to a new commit (for
+example after the auto-pull job fast-forwards it): /__version returns the
+current commit, and a small script added to index.html (here only, not in
+the file) polls it every few seconds.
+
     python3 serve.py [port]
 """
 import os
@@ -12,11 +17,48 @@ import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+RELOAD = b"""<script>/* added by serve.py: reload when the checkout moves to a new commit */
+(function(){var v=null;setInterval(function(){fetch('/__version',{cache:'no-store'}).then(function(r){return r.text()})
+.then(function(t){if(v!==null&&t!==v)location.reload();v=t}).catch(function(){})},4000)})();</script>
+"""
+
+
+def head_commit():
+    git = os.path.join(ROOT, ".git")
+    try:
+        ref = open(os.path.join(git, "HEAD")).read().strip()
+        if ref.startswith("ref: "):
+            name = ref[5:]
+            path = os.path.join(git, name)
+            if os.path.exists(path):
+                return open(path).read().strip()
+            for line in open(os.path.join(git, "packed-refs")):
+                if line.rstrip().endswith(" " + name):
+                    return line.split()[0]
+        return ref
+    except OSError:
+        return ""
 
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
+
+    def do_GET(self):
+        page = self.path.split("?")[0]
+        if page == "/__version":
+            return self._send(head_commit().encode(), "text/plain")
+        if page in ("/", "/index.html"):
+            html = open(os.path.join(ROOT, "index.html"), "rb").read()
+            return self._send(html.replace(b"</body>", RELOAD + b"</body>", 1), "text/html; charset=utf-8")
+        return super().do_GET()
+
+    def _send(self, body, kind):
+        self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def send_head(self):
         rng = self.headers.get("Range")

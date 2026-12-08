@@ -44,3 +44,13 @@ ffmpeg -i static/videos/hanoi-rollout-layout.mp4 -an -map_metadata -1 -map_chapt
 ```
 
 带面板的视频是先在原片上叠好面板再压到这里的：汉诺塔两段的制作文件在 `~/Movies/hanoi3-tower-2arm-demo/edit`，叠毛巾那段（`towel-fold-live-drill.mp4`，Drill 会话 towel-fold-drill-008 的实时录像）在 `~/Movies/towel-fold-demo/edit`，擦黑板那段（`whiteboard-erase-live-drill.mp4`，whiteboard-erase-drill-002 的 L2）在 `~/Movies/whiteboard-erase-demo/edit`，方法见各自的 `project.md`。
+
+## 自动同步
+
+Mac 上有一个 launchd 任务 `com.junqi.drill-autopull`，每 2 分钟检查一次 `origin/main`，有新提交就快进拉到这里（脚本 `~/.local/bin/drill-autopull.sh`，日志 `~/Library/Logs/drill-autopull.log`）。本地有没提交的修改或没推送的提交时它只记一条日志、不动文件，要手动合并。`serve.py` 预览时页面每 4 秒查一次当前提交，变了就自动刷新。
+
+```bash
+launchctl bootout gui/$(id -u)/com.junqi.drill-autopull    # 停用
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.junqi.drill-autopull.plist    # 启用
+```
+
