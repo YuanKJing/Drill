@@ -315,7 +315,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="sim">Simulation</h2>
-      <p>Programs the coding agent wrote with Drill, one task per clip. Each clip replays an evaluation episode of the submitted program, with no model calls, on a cluttered table with random textures and lighting. Clips loop sped up; click one to watch it in real time with the program&rsquo;s success rate.</p>
+      <p>Programs the coding agent wrote with Drill on RoboTwin 2.0 and RoboDojo. Each clip replays an evaluation episode of the submitted program, with no model calls; most tables are cluttered, with random textures and lighting. Clips loop sped up; click one to watch it in real time with the program&rsquo;s evaluation score.</p>
     </div>
 
     <div class="bench">
@@ -435,6 +435,57 @@
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_a2b_left.jpg" data-loop="static/videos/sim/place_a2b_left-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Place one object left of another</span><span class="tile__sub">Set down left of the other object</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="bench">
+      <div class="bench__head">
+        <h3>RoboDojo</h3>
+        <p>3 tasks, two layouts each</p>
+      </div>
+      <div class="tiles">
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Build a wooden tower"
+                  data-src="static/videos/sim/rd-build_tower.mp4" data-title="Build a wooden tower. The two arms stand two pillars up, lift the long board onto them together, add two more pillars, lift the short board on top together, then place a plate and the roof. Real time, 40 s. This program scored 82% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-build_tower.jpg" data-loop="static/videos/sim/rd-build_tower-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Build a wooden tower</span><span class="tile__sub">Six stages: pillars, long board, pillars, short board, plate, roof</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Build a wooden tower"
+                  data-src="static/videos/sim/rd-build_tower-2.mp4" data-title="Build a wooden tower. The two arms stand two pillars up, lift the long board onto them together, add two more pillars, lift the short board on top together, then place a plate and the roof. Real time, 40 s. This program scored 82% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-build_tower-2.jpg" data-loop="static/videos/sim/rd-build_tower-2-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Build a wooden tower</span><span class="tile__sub">The same program on another layout</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
+                  data-src="static/videos/sim/rd-stack_blocks_random.mp4" data-title="Stack three blocks. One arm picks up the three blocks one at a time and stacks them in the middle of the cluttered table. Real time, 16 s. This program scored 87% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_blocks_random.jpg" data-loop="static/videos/sim/rd-stack_blocks_random-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Stack three blocks</span><span class="tile__sub">One arm, on a cluttered table</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
+                  data-src="static/videos/sim/rd-stack_blocks_random-2.mp4" data-title="Stack three blocks. The left arm picks up two blocks one at a time and stacks them in the middle of the cluttered table; the right arm adds the third. Real time, 17 s. This program scored 87% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_blocks_random-2.jpg" data-loop="static/videos/sim/rd-stack_blocks_random-2-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Stack three blocks</span><span class="tile__sub">Left arm stacks two, right arm adds the third</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
+                  data-src="static/videos/sim/rd-stack_bowls_random.mp4" data-title="Stack three bowls. Both arms move the bowls one at a time and nest all three into a single stack on the cluttered table. Real time, 26 s. This program scored 97% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_bowls_random.jpg" data-loop="static/videos/sim/rd-stack_bowls_random-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Stack three bowls</span><span class="tile__sub">Both arms, on a cluttered table</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
+                  data-src="static/videos/sim/rd-stack_bowls_random-2.mp4" data-title="Stack three bowls. Both arms move the bowls one at a time and nest all three into a single stack on the cluttered table. Real time, 26 s. This program scored 97% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_bowls_random-2.jpg" data-loop="static/videos/sim/rd-stack_bowls_random-2-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Stack three bowls</span><span class="tile__sub">The same program on another layout</span></figcaption>
         </figure>
       </div>
     </div>
