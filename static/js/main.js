@@ -43,7 +43,7 @@
   /* ── Player and playlist ── */
   var player = $('#player');
   var clips = $$('.clip');
-  var speedBtns = $$('.player .speed button');
+  var speedBtns = $$('#player-speed button');
   var speed = 1;
   var activeClip = $('.clip.is-on');
   var sourceSpeed = 1;

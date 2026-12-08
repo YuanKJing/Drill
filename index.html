@@ -79,112 +79,91 @@
 <!-- ───────────── Real robot ───────────── -->
 <section class="theater" aria-labelledby="demos">
   <div class="wrap">
-    <div class="sec-head">
+    <header class="demo-head">
       <h2 id="demos">Real-robot demos</h2>
-      <p>Programs written by the coding agent, running on a bimanual robot: first in the scene it practised in, then in an out-of-distribution (OOD) scene. Three clips follow Drill sessions live: a refused trial that the agent patches, and fresh layouts tested right after a fix. The panel in the corner shows the phase, the agent's words and the line of the program being executed.</p>
-    </div>
+      <div class="speed" id="player-speed" role="group" aria-label="Playback speed">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="2" aria-pressed="false">2×</button>
+        <button type="button" data-speed="4" aria-pressed="false">4×</button>
+      </div>
+    </header>
+    <p class="demo-intro">Programs written by the coding agent, running on a bimanual robot. The Tower of Hanoi clips show finished programs; the other three follow Drill sessions live: a refused trial that the agent patches, and fresh layouts tested right after a fix. The panel in the corner shows the phase, the agent's words and the line of the program being executed.</p>
 
     <div class="stage">
-      <div class="player">
+      <figure class="player">
         <video id="player" controls playsinline muted preload="metadata"
                poster="static/images/poster-hanoi-rollout-layout.jpg"
                src="static/videos/hanoi-rollout-layout.mp4"></video>
-        <div class="player__meta">
-          <div class="player__text">
-            <h3 id="clip-title">Two-arm Tower of Hanoi, seen scene</h3>
-            <p id="clip-text">Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.</p>
-          </div>
-          <div class="speed" role="group" aria-label="Playback speed">
-            <button type="button" data-speed="1" aria-pressed="true">1×</button>
-            <button type="button" data-speed="2" aria-pressed="false">2×</button>
-            <button type="button" data-speed="4" aria-pressed="false">4×</button>
-          </div>
-        </div>
-      </div>
+        <figcaption class="player__meta">
+          <h3 id="clip-title">Two-arm Tower of Hanoi</h3>
+          <p id="clip-text">Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.</p>
+        </figcaption>
+      </figure>
 
-      <div class="playlist" aria-label="Videos">
-        <p class="playlist__group"><span class="tag tag--seen">Seen scene</span></p>
-        <button type="button" class="clip is-on" aria-current="true"
+      <nav class="playlist" aria-label="Videos">
+        <div class="playlist__group">
+          <h3 class="playlist__title">Tower of Hanoi</h3>
+          <button type="button" class="clip is-on" aria-current="true"
                 data-src="static/videos/hanoi-rollout-layout.mp4"
                 data-src4x="static/videos/hanoi-rollout-layout-4x.mp4"
                 data-poster="static/images/poster-hanoi-rollout-layout.jpg"
-                data-title="Two-arm Tower of Hanoi, seen scene"
+                data-title="Two-arm Tower of Hanoi"
                 data-text="Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.">
-          <img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="160" height="90">
-          <span class="clip__body">
-            <span class="clip__title">Two-arm Tower of Hanoi</span>
-            <span class="clip__sub">Tower on the left peg, as in the rollout</span>
-          </span>
-          <span class="clip__time">6:12</span>
-        </button>
-        <p class="playlist__group"><span class="tag tag--new">OOD scene</span></p>
-        <button type="button" class="clip"
-                data-src="static/videos/hanoi-test-layout.mp4"
-                data-poster="static/images/poster-hanoi-test-layout.jpg"
-                data-title="Two-arm Tower of Hanoi, OOD scene"
-                data-text="The same program in a scene it never practised: the tower now starts on the middle peg.">
-          <img src="static/images/poster-hanoi-test-layout.jpg" alt="" loading="lazy" width="160" height="90">
-          <span class="clip__body">
-            <span class="clip__title">Two-arm Tower of Hanoi</span>
-            <span class="clip__sub">Tower moved to the middle peg</span>
-          </span>
-          <span class="clip__time">5:50</span>
-        </button>
-
-        <p class="playlist__group"><span class="tag tag--drill">Live Drill session</span></p>
-        <button type="button" class="clip"
-                data-src="static/videos/towel-fold-live-drill.mp4"
-                data-poster="static/images/poster-towel-fold-live-drill.jpg"
-                data-title="Two-arm towel folding, live Drill session"
-                data-text="Drill at work in real time. The first trial is refused at the far-edge waypoint. The agent checks reachability without moving, patches the fold stage, and the retry from the rest state folds the towel.">
-          <img src="static/images/poster-towel-fold-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-          <span class="clip__body">
-            <span class="clip__title">Two-arm towel folding</span>
-            <span class="clip__sub">Trial refused, agent patches, retry folds</span>
-          </span>
-          <span class="clip__time">3:38</span>
-        </button>
-
-        <button type="button" class="clip"
-                data-src="static/videos/whiteboard-erase-live-drill.mp4"
-                data-poster="static/images/poster-whiteboard-erase-live-drill.jpg"
-                data-title="One-arm whiteboard wiping, live Drill session"
-                data-text="A fresh layout in the middle of a Drill session. The program the agent just fixed runs unchanged: the right arm picks up the eraser, wipes the writing in three strokes and puts the eraser back.">
-          <img src="static/images/poster-whiteboard-erase-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-          <span class="clip__body">
-            <span class="clip__title">One-arm whiteboard wiping</span>
-            <span class="clip__sub">Unchanged program on a fresh layout</span>
-          </span>
-          <span class="clip__time">1:25</span>
-        </button>
-
-        <button type="button" class="clip"
-                data-src="static/videos/pen-holder-live-drill.mp4"
-                data-poster="static/images/poster-pen-holder-live-drill.jpg"
-                data-title="Two-arm pen into holder, live Drill session"
-                data-text="A fresh layout right after the agent fixed the retreat that failed on the previous layout. The left arm picks up the pen and hands it over; the right arm puts it in the holder and backs away along the new upward retreat.">
-          <img src="static/images/poster-pen-holder-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-          <span class="clip__body">
-            <span class="clip__title">Two-arm pen into holder</span>
-            <span class="clip__sub">Retreat fixed, then a fresh layout</span>
-          </span>
-          <span class="clip__time">1:46</span>
-        </button>
-
-        <p class="playlist__group"><span class="tag tag--plain">Single arm</span></p>
-        <button type="button" class="clip"
+            <img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Two-arm Tower of Hanoi</span>
+              <span class="clip__time">6:12</span>
+            </span>
+          </button>
+          <button type="button" class="clip"
                 data-src="static/videos/single-arm-hanoi.mp4"
                 data-poster="static/images/poster-single-arm-hanoi.jpg"
                 data-title="One-arm Tower of Hanoi"
                 data-text="One arm rebuilds the tower on another peg, disk by disk.">
-          <img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="160" height="90">
-          <span class="clip__body">
-            <span class="clip__title">One-arm Tower of Hanoi</span>
-            <span class="clip__sub">One gripper, disk by disk</span>
-          </span>
-          <span class="clip__time">2:29</span>
-        </button>
-      </div>
+            <img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">One-arm Tower of Hanoi</span>
+              <span class="clip__time">2:29</span>
+            </span>
+          </button>
+        </div>
+        <div class="playlist__group">
+          <h3 class="playlist__title">Live Drill sessions</h3>
+          <button type="button" class="clip"
+                data-src="static/videos/towel-fold-live-drill.mp4"
+                data-poster="static/images/poster-towel-fold-live-drill.jpg"
+                data-title="Two-arm towel folding, live Drill session"
+                data-text="Drill at work in real time. The first trial is refused at the far-edge waypoint. The agent checks reachability without moving, patches the fold stage, and the retry from the rest state folds the towel.">
+            <img src="static/images/poster-towel-fold-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Two-arm towel folding</span>
+              <span class="clip__time">3:38</span>
+            </span>
+          </button>
+          <button type="button" class="clip"
+                data-src="static/videos/whiteboard-erase-live-drill.mp4"
+                data-poster="static/images/poster-whiteboard-erase-live-drill.jpg"
+                data-title="One-arm whiteboard wiping, live Drill session"
+                data-text="A fresh layout in the middle of a Drill session. The program the agent just fixed runs unchanged: the right arm picks up the eraser, wipes the writing in three strokes and puts the eraser back.">
+            <img src="static/images/poster-whiteboard-erase-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">One-arm whiteboard wiping</span>
+              <span class="clip__time">1:25</span>
+            </span>
+          </button>
+          <button type="button" class="clip"
+                data-src="static/videos/pen-holder-live-drill.mp4"
+                data-poster="static/images/poster-pen-holder-live-drill.jpg"
+                data-title="Two-arm pen into holder, live Drill session"
+                data-text="A fresh layout right after the agent fixed the retreat that failed on the previous layout. The left arm picks up the pen and hands it over; the right arm puts it in the holder and backs away along the new upward retreat.">
+            <img src="static/images/poster-pen-holder-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Two-arm pen into holder</span>
+              <span class="clip__time">1:46</span>
+            </span>
+          </button>
+        </div>
+      </nav>
     </div>
 
     <!-- Generalisation: rollout layout vs test layout -->
