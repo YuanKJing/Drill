@@ -162,6 +162,70 @@
       </nav>
     </div>
 
+    <!-- Local retry: simulation and real robot, three clips each -->
+    <div class="retry" id="local-retry">
+      <h2>Local retry</h2>
+      <div class="retry__grid">
+      <div class="retry__label">
+        <span class="retry__pill">Sim demo</span>
+        <p>RoboTwin 2.0. Drill (ours) and RAX get the same coding agent and the same three demonstrations. Scores: final test, mean of 2 runs.</p>
+      </div>
+      <figure class="rcard">
+        <div class="rcard__media rcard__media--soon">
+          <span class="rcard__tag">Stack three blocks</span>
+          <span class="rcard__soon">Simulation video coming soon</span>
+          <span class="rcard__badge">DRILL VS RAX</span>
+        </div>
+        <figcaption>Every stage is checked; a failed stage is retried in place. Drill 99% vs RAX 92%.</figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media rcard__media--soon">
+          <span class="rcard__tag">Bottles into the dustbin</span>
+          <span class="rcard__soon">Simulation video coming soon</span>
+          <span class="rcard__badge">DRILL VS RAX</span>
+        </div>
+        <figcaption>Failures are fixed inside the episode, without a model call. Drill 85% vs RAX 84%.</figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media rcard__media--soon">
+          <span class="rcard__tag">Two bottles, both arms</span>
+          <span class="rcard__soon">Simulation video coming soon</span>
+          <span class="rcard__badge">DRILL VS RAX</span>
+        </div>
+        <figcaption>Ready after 5 practice episodes (RAX: 15) on 5.9&nbsp;M tokens (RAX: 10.7&nbsp;M).</figcaption>
+      </figure>
+
+      <div class="retry__label">
+        <span class="retry__pill">Real demo</span>
+        <p>Drill on a real Piper arm. Played at 4×, with idle stretches cut.</p>
+      </div>
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-hanoi.jpg" src="static/videos/retry-real-hanoi.mp4" aria-label="Tower of Hanoi"></video>
+          <span class="rcard__tag">Tower of Hanoi</span>
+          <span class="rcard__badge">AUTONOMOUS, 4×</span>
+        </div>
+        <figcaption>Restacks three rings onto one peg, largest at the bottom.</figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-ring-dropped.jpg" src="static/videos/retry-real-ring-dropped.mp4" aria-label="Ring dropped"></video>
+          <span class="rcard__tag">Ring dropped</span>
+          <span class="rcard__badge">AUTONOMOUS, 4×</span>
+        </div>
+        <figcaption>A ring falls; a person puts it back, and the robot finishes the stack.</figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-block-stacking.jpg" src="static/videos/retry-real-block-stacking.mp4" aria-label="Block stacking"></video>
+          <span class="rcard__tag">Block stacking</span>
+          <span class="rcard__badge">AUTONOMOUS, 4×</span>
+        </div>
+        <figcaption>Builds a four-block tower: yellow and red, then blue, then green.</figcaption>
+      </figure>
+      </div>
+    </div>
+
     <!-- Generalisation: rollout layout vs test layout -->
     <div class="layouts" id="generalisation">
       <div class="layouts__head">

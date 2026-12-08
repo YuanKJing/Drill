@@ -111,6 +111,21 @@
     player.addEventListener('play', function () { pausePair(); });
   }
 
+  /* ── Local retry clips: loop silently while on screen ── */
+  var retryClips = $$('.retry video');
+  if (retryClips.length && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.35 });
+    retryClips.forEach(function (v) { seen.observe(v); });
+  } else {
+    retryClips.forEach(function (v) { v.controls = true; });
+  }
+
   /* ── Rollout layout and test layout, side by side ── */
   var a = $('#pair-a'), b = $('#pair-b');
   var playBtn = $('#pair-play');
