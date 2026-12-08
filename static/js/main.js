@@ -43,7 +43,7 @@
   /* ── Player and playlist ── */
   var player = $('#player');
   var clips = $$('.clip');
-  var speedBtns = $$('.player .speed button');
+  var speedBtns = $$('#player-speed button');
   var speed = 1;
   var activeClip = $('.clip.is-on');
   var sourceSpeed = 1;
@@ -109,6 +109,21 @@
       }
     });
     player.addEventListener('play', function () { pausePair(); });
+  }
+
+  /* ── Local retry clips: loop silently while on screen ── */
+  var retryClips = $$('.retry video');
+  if (retryClips.length && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.35 });
+    retryClips.forEach(function (v) { seen.observe(v); });
+  } else {
+    retryClips.forEach(function (v) { v.controls = true; });
   }
 
   /* ── Rollout layout and test layout, side by side ── */
@@ -202,10 +217,10 @@
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   };
   if (!calm && 'IntersectionObserver' in window) {
-    var seen = new IntersectionObserver(function (en) {
+    var tileSeen = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) loopOn(e.target); else e.target.pause(); });
     }, { rootMargin: '120px 0px' });
-    tiles.forEach(function (v) { seen.observe(v); });
+    tiles.forEach(function (v) { tileSeen.observe(v); });
   } else {
     tiles.forEach(function (v) {
       v.parentNode.addEventListener('mouseenter', function () { loopOn(v); });
