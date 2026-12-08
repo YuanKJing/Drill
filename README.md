@@ -54,3 +54,11 @@ launchctl bootout gui/$(id -u)/com.junqi.drill-autopull    # 停用
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.junqi.drill-autopull.plist    # 启用
 ```
 
+预览服务器也常驻：launchd 任务 `com.junqi.drill-serve` 开机即起，进程退出会被自动拉起，随时可开 http://localhost:4317（只监听本机，日志 `~/Library/Logs/drill-serve.log`）。自动拉取带来的 `serve.py` 改动会顺手重启它；在本地改 `serve.py` 要自己重启，改页面文件不用。Claude 的预览配置 "drill" 直接连这个端口，不再自己起服务。
+
+```bash
+launchctl kickstart -k gui/$(id -u)/com.junqi.drill-serve    # 重启
+launchctl bootout gui/$(id -u)/com.junqi.drill-serve    # 停用
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.junqi.drill-serve.plist    # 启用
+```
+
