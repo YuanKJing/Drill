@@ -43,4 +43,4 @@ ffmpeg -i in.mp4 -an -map_metadata -1 -map_chapters -1 -vf "fps=30,scale=1280:72
 ffmpeg -i static/videos/hanoi-rollout-layout.mp4 -an -map_metadata -1 -map_chapters -1 -vf "setpts=(PTS-STARTPTS)/4,fps=60" -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -g 120 -movflags +faststart static/videos/hanoi-rollout-layout-4x.mp4
 ```
 
-带面板的视频是先在原片上叠好面板再压到这里的：汉诺塔两段的制作文件在 `~/Movies/hanoi3-tower-2arm-demo/edit`，叠毛巾那段（`towel-fold-live-drill.mp4`，Drill 会话 towel-fold-drill-008 的实时录像）在 `~/Movies/towel-fold-demo/edit`，方法见各自的 `project.md`。
+带面板的视频是先在原片上叠好面板再压到这里的：汉诺塔两段的制作文件在 `~/Movies/hanoi3-tower-2arm-demo/edit`，叠毛巾那段（`towel-fold-live-drill.mp4`，Drill 会话 towel-fold-drill-008 的实时录像）在 `~/Movies/towel-fold-demo/edit`，擦黑板那段（`whiteboard-erase-live-drill.mp4`，whiteboard-erase-drill-002 的 L2）在 `~/Movies/whiteboard-erase-demo/edit`，方法见各自的 `project.md`。
