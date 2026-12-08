@@ -194,6 +194,40 @@
   });
   if (zoom) zoom.addEventListener('click', function (e) { if (e.target === zoom || e.target === zoomImg) zoom.close(); });
 
+  /* ── Simulation gallery: tiles loop while on screen (on hover under reduced motion);
+        a click opens the full clip. ── */
+  var tiles = $$('.tile video');
+  var loopOn = function (v) {
+    if (!v.getAttribute('src')) v.src = v.dataset.loop;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  };
+  if (!calm && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) loopOn(e.target); else e.target.pause(); });
+    }, { rootMargin: '120px 0px' });
+    tiles.forEach(function (v) { seen.observe(v); });
+  } else {
+    tiles.forEach(function (v) {
+      v.parentNode.addEventListener('mouseenter', function () { loopOn(v); });
+      v.parentNode.addEventListener('mouseleave', function () { v.pause(); });
+    });
+  }
+  var watch = $('#watch'), watchVid = $('#watch-video'), watchCap = $('#watch-cap');
+  $$('.tile__btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!watch.showModal) { window.open(b.dataset.src, '_blank'); return; }
+      watchVid.poster = $('video', b).poster;
+      watchVid.src = b.dataset.src;
+      watchCap.textContent = b.dataset.title;
+      watch.showModal();
+      var p = watchVid.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+  if (watch) {
+    watch.addEventListener('close', function () { watchVid.pause(); watchVid.removeAttribute('src'); watchVid.load(); });
+    watch.addEventListener('click', function (e) { if (e.target === watch) watch.close(); });
+  }
+
   /* ── Copy BibTeX ── */
   var copyBtn = $('#bib-copy');
   if (copyBtn) {

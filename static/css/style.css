@@ -292,6 +292,25 @@ td b { font-weight: 700; }
 .zoom img { max-width: 100%; max-height: calc(100dvh - 76px); width: auto; height: auto; }
 .zoom__close { position: fixed; top: 12px; right: 16px; font-size: .95rem; font-weight: 700; padding: .55em 1.1em; background: var(--ink); color: #fff; border: 0; border-radius: 999px; }
 
+/* ── Simulation gallery ── */
+.gallery { padding-block: clamp(56px, 7vw, 96px); }
+.bench { margin-top: clamp(40px, 5vw, 64px); }
+.bench__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.bench__head h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.02em; }
+.bench__head p { font-size: .98rem; color: var(--mute); }
+.tiles { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 24px 18px; }
+.tile__btn { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: 12px; }
+.tile video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #10131f; border-radius: 12px; box-shadow: var(--shadow); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.tile__btn:hover video { transform: translateY(-3px); box-shadow: 0 0 0 2px color-mix(in srgb, var(--drill) 55%, transparent), var(--shadow); }
+.tile figcaption { margin-top: 10px; display: grid; gap: 2px; }
+.tile__name { font-size: .98rem; font-weight: 700; line-height: 1.25; }
+.tile__sub { font-size: .84rem; line-height: 1.35; color: var(--mute); }
+.watch, .watch::backdrop { background: #10131f; }
+.watch__fig { width: min(100%, calc((100dvh - 130px) * 16 / 9)); }
+.watch video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
+.watch figcaption { margin-top: 12px; color: #d9ddea; font-size: .98rem; }
+.watch .zoom__close { background: #fff; color: var(--ink); }
+
 /* ── Smaller screens ── */
 @media (max-width: 1080px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
@@ -313,6 +332,8 @@ td b { font-weight: 700; }
   .kind__call::before { content: "Model call: "; font-weight: 400; color: var(--mute); }
 }
 @media (max-width: 600px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .tile__sub { display: none; }
   .playlist { grid-template-columns: minmax(0, 1fr); }
   .player__meta { flex-direction: column; gap: 14px; }
   .clip { grid-template-columns: 96px minmax(0, 1fr) auto; }

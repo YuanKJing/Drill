@@ -19,6 +19,7 @@
     <a class="bar__mark" href="#top">Drill</a>
     <nav class="bar__nav" aria-label="Page">
       <a href="#demos">Watch demos</a>
+      <a href="#sim">Simulation</a>
       <a href="#abstract">Read the article</a>
     </nav>
   </div>
@@ -246,6 +247,137 @@
   </div>
 </section>
 
+<!-- ───────────── Simulation ───────────── -->
+<section class="gallery" aria-labelledby="sim">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="sim">Simulation</h2>
+      <p>Programs the coding agent wrote with Drill, one task per clip. Each clip replays an evaluation episode of the submitted program, with no model calls, on a cluttered table with random textures and lighting. Clips loop sped up; click one to watch it in real time with the program&rsquo;s success rate.</p>
+    </div>
+
+    <div class="bench">
+      <div class="bench__head">
+        <h3>RoboTwin 2.0</h3>
+        <p>16 tasks, one or two arms</p>
+      </div>
+      <div class="tiles">
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
+                  data-src="static/videos/sim/stack_bowls_three.mp4" data-title="Stack three bowls. One arm moves the bowls one at a time and nests all three into a single stack. Real time, 26 s. This program succeeded on 84% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/stack_bowls_three.jpg" data-loop="static/videos/sim/stack_bowls_three-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Stack three bowls</span><span class="tile__sub">Three bowls nested into one stack</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Order blocks red-green-blue"
+                  data-src="static/videos/sim/blocks_ranking_rgb.mp4" data-title="Order blocks red-green-blue. Moving one block at a time, the arms line up the red, green and blue blocks in a row, red to blue from the robot&#x27;s left to right. Real time, 24 s. This program succeeded on 100% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/blocks_ranking_rgb.jpg" data-loop="static/videos/sim/blocks_ranking_rgb-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Order blocks red-green-blue</span><span class="tile__sub">Red, green, blue in a row</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Throw the bottles away"
+                  data-src="static/videos/sim/put_bottles_dustbin.mp4" data-title="Throw the bottles away. The arm beside the dustbin drops the first bottle in; the other arm picks up the two remaining bottles one by one and hands each over, and both go into the bin too. Real time, 37 s. This program succeeded on 90% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/put_bottles_dustbin.jpg" data-loop="static/videos/sim/put_bottles_dustbin-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Throw the bottles away</span><span class="tile__sub">Three bottles in the bin, two handed across</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Hang the mug"
+                  data-src="static/videos/sim/hanging_mug.mp4" data-title="Hang the mug. One arm picks up the mug, turns it and sets it down mid-table; the other arm picks it up again and hangs it on the rack. Real time, 20 s. This program succeeded on 92% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/hanging_mug.jpg" data-loop="static/videos/sim/hanging_mug-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Hang the mug</span><span class="tile__sub">Regrasped by the other arm, hung on the rack</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
+                  data-src="static/videos/sim/stack_blocks_three.mp4" data-title="Stack three blocks. The arms build a tower at the table center: the red block first, then green on red, then blue on green. Real time, 27 s. This program succeeded on 100% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/stack_blocks_three.jpg" data-loop="static/videos/sim/stack_blocks_three-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Stack three blocks</span><span class="tile__sub">Red, then green, then blue</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Order blocks by size"
+                  data-src="static/videos/sim/blocks_ranking_size.mp4" data-title="Order blocks by size. Moving one block at a time, the arms bring the three blocks to the middle and line them up from largest to smallest, robot&#x27;s left to right. Real time, 25 s. This program succeeded on 100% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/blocks_ranking_size.jpg" data-loop="static/videos/sim/blocks_ranking_size-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Order blocks by size</span><span class="tile__sub">Largest to smallest in a row</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Pack two shoes in the box"
+                  data-src="static/videos/sim/place_dual_shoes.mp4" data-title="Pack two shoes in the box. Both arms pick up a shoe at the same time and place them one after the other in the shoebox, toes pointing left. Real time, 14 s. This program succeeded on 92% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_dual_shoes.jpg" data-loop="static/videos/sim/place_dual_shoes-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Pack two shoes in the box</span><span class="tile__sub">One shoe in each hand, into the box</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Put two cans in the box"
+                  data-src="static/videos/sim/place_cans_plasticbox.mp4" data-title="Put two cans in the box. Both arms grasp a can at the same time, then drop the cans into the plastic box one after the other. Real time, 12 s. This program succeeded on 100% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_cans_plasticbox.jpg" data-loop="static/videos/sim/place_cans_plasticbox-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Put two cans in the box</span><span class="tile__sub">Grasped together, dropped in turn</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Hand over the block"
+                  data-src="static/videos/sim/handover_block.mp4" data-title="Hand over the block. One arm lifts the tall red block and hands it to the other arm, which sets it down on the blue pad. Real time, 12 s. This program succeeded on 62% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/handover_block.jpg" data-loop="static/videos/sim/handover_block-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Hand over the block</span><span class="tile__sub">From one arm to the other, onto the pad</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Put the object in the basket"
+                  data-src="static/videos/sim/place_object_basket.mp4" data-title="Put the object in the basket. One arm drops a small object into the basket; the other arm then grasps the basket and lifts it away. Real time, 15 s. This program succeeded on 88% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_object_basket.jpg" data-loop="static/videos/sim/place_object_basket-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Put the object in the basket</span><span class="tile__sub">Drop it in, then lift the basket</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Lift two bottles at once"
+                  data-src="static/videos/sim/pick_dual_bottles.mp4" data-title="Lift two bottles at once. Each arm grasps one bottle and both lift them off the table together. Real time, 7 s. This program succeeded on 100% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/pick_dual_bottles.jpg" data-loop="static/videos/sim/pick_dual_bottles-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Lift two bottles at once</span><span class="tile__sub">One bottle in each gripper</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Hit the block with a hammer"
+                  data-src="static/videos/sim/beat_block_hammer.mp4" data-title="Hit the block with a hammer. One arm picks up the hammer and brings its head down on the red block. Real time, 8 s. This program succeeded on 94% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/beat_block_hammer.jpg" data-loop="static/videos/sim/beat_block_hammer-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Hit the block with a hammer</span><span class="tile__sub">Pick up the hammer, strike the block</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Pick up the bottle upright"
+                  data-src="static/videos/sim/adjust_bottle.mp4" data-title="Pick up the bottle upright. One arm grasps the bottle lying on its side and lifts it upright, cap pointing up. Real time, 8 s. This program succeeded on 96% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/adjust_bottle.jpg" data-loop="static/videos/sim/adjust_bottle-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Pick up the bottle upright</span><span class="tile__sub">From lying down to upright</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Place the bowl on the plate"
+                  data-src="static/videos/sim/place_container_plate.mp4" data-title="Place the bowl on the plate. One arm grasps the bowl by its rim and sets it down on the plate. Real time, 8 s. This program succeeded on 90% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_container_plate.jpg" data-loop="static/videos/sim/place_container_plate-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Place the bowl on the plate</span><span class="tile__sub">Grasped by the rim, set on the plate</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Place the cup on the coaster"
+                  data-src="static/videos/sim/place_empty_cup.mp4" data-title="Place the cup on the coaster. One arm picks up the empty cup and sets it down on the coaster. Real time, 7 s. This program succeeded on 100% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_empty_cup.jpg" data-loop="static/videos/sim/place_empty_cup-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Place the cup on the coaster</span><span class="tile__sub">Set down on the coaster</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Place one object left of another"
+                  data-src="static/videos/sim/place_a2b_left.mp4" data-title="Place one object left of another. One arm picks up a small object and sets it down just to the left of the reference object (robot&#x27;s view). Real time, 8 s. This program succeeded on 84% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_a2b_left.jpg" data-loop="static/videos/sim/place_a2b_left-loop.mp4"></video>
+          </button>
+          <figcaption><span class="tile__name">Place one object left of another</span><span class="tile__sub">Set down left of the other object</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ───────────── Article with a contents rail ───────────── -->
 <div class="wrap page">
   <nav class="toc" aria-label="Contents">
@@ -253,6 +385,7 @@
       <summary>Contents</summary>
       <ul>
         <li><a href="#demos">Real-robot demos</a></li>
+        <li><a href="#sim">Simulation</a></li>
         <li><a href="#abstract">Abstract</a></li>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#method">Method</a></li>
@@ -498,6 +631,14 @@
     <span>Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling</span>
   </div>
 </footer>
+
+<dialog class="zoom watch" id="watch" aria-label="Video">
+  <form method="dialog"><button class="zoom__close" aria-label="Close">Close</button></form>
+  <figure class="watch__fig">
+    <video id="watch-video" controls playsinline muted preload="none"></video>
+    <figcaption id="watch-cap"></figcaption>
+  </figure>
+</dialog>
 
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <form method="dialog"><button class="zoom__close" aria-label="Close">Close</button></form>
