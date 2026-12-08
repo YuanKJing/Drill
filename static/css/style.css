@@ -147,7 +147,6 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 /* ── Real robot ── */
 .theater { --rail: clamp(15rem, 25vw, 20rem); --gap: clamp(20px, 2.6vw, 34px); }
 .demo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
-.demo-intro { margin-top: 12px; max-width: 46em; color: var(--mute); }
 .stage { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--gap); align-items: start; }
 .player { margin: 0; }
 .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #10131f; border-radius: 8px; }
@@ -298,7 +297,7 @@ td b { font-weight: 700; }
 
 /* ── Smaller screens ── */
 @media (min-width: 861px) {
-  .demo-head, .demo-intro { margin-right: calc(var(--rail) + var(--gap)); }
+  .demo-head { margin-right: calc(var(--rail) + var(--gap)); }
 }
 @media (max-width: 860px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
