@@ -80,10 +80,11 @@ sup { font-size: .68em; line-height: 0; }
 .ava { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; background: var(--card); box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(22, 26, 46, .16); }
 .ava--mono { display: grid; place-items: center; font-size: .9rem; font-weight: 700; letter-spacing: .01em; background: color-mix(in srgb, var(--c) 16%, #fff); color: color-mix(in srgb, var(--c) 78%, #161a2e); }
 .author sup { margin-left: 1px; font-size: .62em; font-weight: 500; color: var(--mute); }
-.affils { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(18px, 2.4vw, 34px); margin: clamp(22px, 3vw, 32px) auto 0; padding: 0; list-style: none; }
-.affils li { display: inline-flex; align-items: center; font-size: clamp(.78rem, 1.06vw, 1.02rem); color: var(--mute); white-space: nowrap; }
-.affils img { height: clamp(28px, 2.4vw, 34px); width: auto; margin-right: clamp(7px, .7vw, 10px); }
-.affils .affils__break { flex-basis: 100%; height: 0; }
+/* Affiliations: two fixed rows on desktop; type, logos and gaps scale with the block's own width so a row never breaks */
+.affils { container-type: inline-size; display: grid; gap: 14px; margin: clamp(22px, 3vw, 32px) auto 0; }
+.affils__row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0 clamp(14px, 2.6cqi, 34px); margin: 0; padding: 0; list-style: none; }
+.affils li { display: inline-flex; align-items: center; font-size: clamp(.7rem, 1.28cqi, 1.02rem); color: var(--mute); white-space: nowrap; }
+.affils img { height: clamp(24px, 2.8cqi, 34px); width: auto; margin-right: clamp(6px, .8cqi, 10px); }
 .affils sup { align-self: flex-start; margin: -2px 2px 0 0; font-size: .7em; }
 .soon { margin-top: clamp(22px, 3vw, 32px); font-size: 1.02rem; color: var(--mute); }
 
@@ -328,7 +329,10 @@ td b { font-weight: 700; }
 }
 @media (max-width: 1000px) {
   .authors { grid-template-columns: repeat(2, max-content); }
-  .affils .affils__break { display: none; }
+  .affils { gap: 10px; }
+  .affils__row { flex-wrap: wrap; gap: 10px 26px; }
+  .affils li { font-size: .95rem; }
+  .affils img { height: 30px; margin-right: 9px; }
   .page { grid-template-columns: minmax(0, 1fr); }
   .toc { position: static; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 14px 20px; }
   .toc ul { margin-bottom: 6px; }
@@ -347,7 +351,7 @@ td b { font-weight: 700; }
   .authors { grid-template-columns: repeat(2, max-content); gap: 12px 22px; }
   .author { font-size: 1rem; }
   .ava { width: 40px; height: 40px; }
-  .affils { gap: 10px 22px; }
+  .affils__row { gap: 10px 20px; }
   .affils li { font-size: .92rem; white-space: normal; }
   .affils img { height: 28px; }
   .pair__label { gap: 12px; }
