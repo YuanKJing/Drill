@@ -145,7 +145,7 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .prose p + p { margin-top: .9em; }
 
 /* ── Real robot ── */
-.theater { --rail: clamp(15rem, 24vw, 19.5rem); --gap: clamp(20px, 2.6vw, 34px); }
+.theater { --rail: clamp(15rem, 25vw, 20rem); --gap: clamp(20px, 2.6vw, 34px); }
 .demo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
 .demo-intro { margin-top: 12px; max-width: 46em; color: var(--mute); }
 .stage { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--gap); align-items: start; }
@@ -163,17 +163,17 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 
 /* playlist: a narrow rail of thumbnails beside the player */
 .playlist { display: grid; gap: 12px; align-content: start; }
-.playlist__group { display: grid; gap: 3px; }
+.playlist__group { display: grid; gap: 6px; }
 .playlist__group + .playlist__group { border-top: 1px solid var(--rule); padding-top: 12px; }
-.playlist__title { margin: 0 0 5px 2px; font-size: .9rem; font-weight: 700; line-height: 1.2; letter-spacing: 0; color: var(--mute); }
-.clip { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 11px; align-items: center; width: 100%; padding: 6px 8px; text-align: left; background: transparent; color: var(--ink); border: 0; border-radius: 4px; }
+.playlist__title { margin: 0 0 6px 2px; font-size: 1rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+.clip { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 6px 8px; text-align: left; background: transparent; color: var(--ink); border: 0; border-radius: 4px; }
 .clip:hover { background: var(--tint); }
 .clip.is-on { background: var(--tint); box-shadow: inset 3px 0 var(--drill); }
-.clip img { display: block; width: 88px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.clip img { display: block; width: 100px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
 .clip__body { display: grid; gap: 2px; min-width: 0; }
-.clip__title { font-size: .93rem; font-weight: 600; line-height: 1.28; }
+.clip__title { font-size: 1rem; font-weight: 600; line-height: 1.28; }
 .clip.is-on .clip__title { color: var(--drill); font-weight: 700; }
-.clip__time { font-size: .78rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.clip__time { font-size: .84rem; font-weight: 600; color: var(--mute); font-variant-numeric: tabular-nums; }
 
 /* Rollout layout vs test layout */
 .layouts { margin-top: clamp(48px, 6vw, 80px); padding: clamp(22px, 3.4vw, 44px); background: var(--tint); border-radius: 22px; }
