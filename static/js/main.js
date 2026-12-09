@@ -109,24 +109,32 @@
     });
   }
 
-  /* ── Video wall: the 4× clips load and loop only while the wall is on screen.
+  /* ── Video wall: the 8× clips load and loop only while the wall is on screen.
         A real-robot tile opens its full clip in the player (or jumps to Local retry). ── */
   var wall = $('#wall');
   if (wall) {
     var wallVids = $$('video', wall);
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wallSeen = false;
     var wallOn = function (on) {
       wallVids.forEach(function (v) {
-        if (!on) { v.pause(); return; }
+        // tiles hidden at this width (outer rings on small screens) are never loaded
+        if (!on || !v.offsetParent) { v.pause(); return; }
         if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
         var p = v.play();
         if (p && p.catch) p.catch(function () {});
       });
     };
+    var wallResize;
+    window.addEventListener('resize', function () {
+      clearTimeout(wallResize);
+      wallResize = setTimeout(function () { if (wallSeen && !still) wallOn(true); }, 250);
+    });
     wall.classList.add('js');
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
+          wallSeen = e.isIntersecting;
           if (e.isIntersecting) wall.classList.add('is-in');
           if (!still) wallOn(e.isIntersecting);
         });

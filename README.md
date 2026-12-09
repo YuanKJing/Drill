@@ -19,7 +19,7 @@ python3 serve.py
 | `index.html` | 全部页面内容 |
 | `static/css/style.css` | 样式 |
 | `static/js/main.js` | 艺术字重播与循环、视频墙、播放列表、Local retry 循环、图片放大、BibTeX 复制 |
-| `static/videos/` | 真机视频（720p、无音轨、已去元数据）；`wall/` 是视频墙的 4× 小片段（640×360） |
+| `static/videos/` | 真机视频（720p、无音轨、已去元数据）；`wall/` 是视频墙的 8× 小片段（384×216） |
 | `static/images/` | 论文 Fig. 1–3（WebP）、视频封面（`wall/` 是墙面封面）、`authors/` 作者头像、`drill-logo.svg`（无留白的 Drill 标志） |
 | `serve.py` | 本地预览服务器（支持视频拖动） |
 
@@ -28,7 +28,7 @@ python3 serve.py
 - **作者与单位**：`index.html` 里的 `<p class="authors">`，每位都链到 OpenReview。有头像的用 `static/images/authors/*.jpg`（192×192），没有的用姓名首字母圆形占位（`ava--mono`）。单位还没写。
 - **Drill 艺术字**：`index.html` 首屏的内联 SVG，七笔对应七个阶段，白点是 rest state；动画在 `style.css` 的 `wm-*` 关键帧里，第 6 笔会失败一次再从自己的白点重画；空闲时只有白点依次跳动、硬币翻转（`main.js`，用 Web Animations，不改笔画）。颜色是每笔的 `--c`。
 - **加视频**：在 `.playlist` 里复制一个 `<button class="clip">`，改 `data-src`、`data-poster`、`data-title`、`data-text` 和时长。
-- **视频墙**：首屏下方的 `#wall`，4×4 网格，中间 2×2 是 Drill 标志（内联 SVG，与 `static/images/drill-logo.svg` 同形，viewBox 已裁到笔画外沿）。每格是 `<figure class="wt">`；真机格的 `data-src` 只在墙进入视口时才加载，离开就暂停。`button.wt__cap` 的 `data-open` 写播放列表里某段视频的地址（点了在播放器里放完整版）或 `#local-retry`。仿真格是 `wt--sim` 占位卡，有视频后换成真机格同样的写法即可。`--r` 是入场时离中心的圈数（1 紧挨标志，2 是四角）。片段用 `~/Movies/video-wall/make_wall.sh` 生成（干净底片、4×、640×360、CRF 30）。
+- **视频墙**：首屏下方的 `#wall`，8 列 × 7 行的横向长方形：Drill 标志占正中一行的两格（内联 SVG，与 `static/images/drill-logo.svg` 同形，viewBox 已裁到笔画外沿），真机 8× 片段围它两圈（28 格），最外一圈 26 格是仿真占位（`wt--sim`）。≤1000 px 去掉仿真圈（6×5），≤700 px 再去掉第二圈（4×3），标志始终居中；隐藏的格子不加载。这一块 HTML 由 `~/Movies/video-wall/make_wall8.py` 生成（`encode` 切段压片，`install` 拷文件并重写 index.html 里的整块），要换片段或补仿真视频就改脚本里的 `SRC`、`RING1` 再跑一遍，不要手改。`button.wt__cap` 的 `data-open` 指向播放列表里的完整视频或 `#local-retry`。
 - **表格数字**：直接改 `index.html` 里的两张表，数值来自论文 Table I、Table II。
 
 ## 视频处理
