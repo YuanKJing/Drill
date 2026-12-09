@@ -18,7 +18,7 @@
   <div class="wrap bar__in">
     <a class="bar__mark" href="#top">Drill</a>
     <nav class="bar__nav" aria-label="Page">
-      <a href="#demos">Watch demos</a>
+      <a href="#wall">Watch demos</a>
       <a href="#abstract">Read the article</a>
     </nav>
   </div>
@@ -88,6 +88,80 @@
 
     <p class="soon">Paper and code coming soon</p>
   </div>
+</section>
+
+<!-- ───────────── Video wall: 4× clips around the wordmark ───────────── -->
+<section class="wallsec" aria-label="Real-robot and simulation clips">
+  <div class="wall" id="wall">
+      <figure class="wt" style="--r:2">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-hanoi-left.jpg" data-src="static/videos/wall/wall-hanoi-left.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="static/videos/hanoi-rollout-layout.mp4" aria-label="Watch Tower of Hanoi in full">Tower of Hanoi</button>
+      </figure>
+      <figure class="wt" style="--r:1">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-towel.jpg" data-src="static/videos/wall/wall-towel.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="static/videos/towel-fold-live-drill.mp4" aria-label="Watch Towel folding in full">Towel folding</button>
+      </figure>
+      <figure class="wt wt--sim" style="--r:1">
+        <div class="wt__soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6l-8 4.4-8-4.4V7.2z M4 7.2l8 4.4 8-4.4 M12 11.6v9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Stack three blocks</b><span>Simulation clip coming soon</span></div>
+      </figure>
+      <figure class="wt" style="--r:2">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-pen.jpg" data-src="static/videos/wall/wall-pen.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="static/videos/pen-holder-live-drill.mp4" aria-label="Watch Pen into holder in full">Pen into holder</button>
+      </figure>
+      <figure class="wt" style="--r:1">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-tube.jpg" data-src="static/videos/wall/wall-tube.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="static/videos/tube-rack-live-drill.mp4" aria-label="Watch Tubes into rack in full">Tubes into rack</button>
+      </figure>
+      <figure class="wt" style="--r:1">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-ring.jpg" data-src="static/videos/wall/wall-ring.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="#local-retry" aria-label="Watch Dropped ring, put back and placed in full">Dropped ring, put back and placed</button>
+      </figure>
+      <div class="wall__logo">
+        <svg class="wl" viewBox="20 11 415 180" role="img" aria-label="Drill">
+          <path class="s s1" pathLength="1" d="M35,176 L35,26" style="--c:#11b8a4"/>
+          <path class="s s2" pathLength="1" d="M35,26 H68 A75,75 0 0 1 68,176 H35" style="--c:#12a5c6"/>
+          <path class="s s3" pathLength="1" d="M203,76 L203,176" style="--c:#2e8cf2"/>
+          <path class="s s4" pathLength="1" d="M203,128 A52,52 0 0 1 255,76 H262" style="--c:#3f72f6"/>
+          <path class="s s5" pathLength="1" d="M310,80 L310,176" style="--c:#5f5cf3"/>
+          <path class="s s6" pathLength="1" d="M365,26 L365,176" style="--c:#8150ee"/>
+          <path class="s s7" pathLength="1" d="M420,26 L420,176" style="--c:#a045e9"/>
+          <circle class="dot d1" cx="35" cy="176" r="5.5"/>
+          <circle class="dot d2" cx="35" cy="26" r="5.5"/>
+          <circle class="dot d3" cx="203" cy="76" r="5.5"/>
+          <circle class="dot d4" cx="203" cy="128" r="5.5"/>
+          <circle class="dot d5" cx="310" cy="80" r="5.5"/>
+          <circle class="dot d6" cx="365" cy="26" r="5.5"/>
+          <circle class="dot d7" cx="420" cy="26" r="5.5"/>
+          <g class="tok">
+            <circle cx="310" cy="34" r="17" fill="#f7a80a"/>
+            <circle cx="310" cy="34" r="9.5" fill="none" stroke="#fff" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <figure class="wt wt--sim" style="--r:1">
+        <div class="wt__soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6l-8 4.4-8-4.4V7.2z M4 7.2l8 4.4 8-4.4 M12 11.6v9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Bottles into the dustbin</b><span>Simulation clip coming soon</span></div>
+      </figure>
+      <figure class="wt" style="--r:1">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-whiteboard.jpg" data-src="static/videos/wall/wall-whiteboard.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="static/videos/whiteboard-erase-live-drill.mp4" aria-label="Watch Whiteboard wiping in full">Whiteboard wiping</button>
+      </figure>
+      <figure class="wt" style="--r:2">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-retry.jpg" data-src="static/videos/wall/wall-retry.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="#local-retry" aria-label="Watch Retry in place in full">Retry in place</button>
+      </figure>
+      <figure class="wt" style="--r:1">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-hanoi-onearm.jpg" data-src="static/videos/wall/wall-hanoi-onearm.mp4" aria-hidden="true"></video>
+        <button type="button" class="wt__cap" data-open="static/videos/single-arm-hanoi.mp4" aria-label="Watch One-arm Tower of Hanoi in full">One-arm Tower of Hanoi</button>
+      </figure>
+      <figure class="wt" style="--r:1">
+        <video muted loop playsinline preload="none" poster="static/images/wall/wall-hanoi-middle.jpg" data-src="static/videos/wall/wall-hanoi-middle.mp4" aria-hidden="true"></video>
+        <span class="wt__cap">Tower of Hanoi, new start peg</span>
+      </figure>
+      <figure class="wt wt--sim" style="--r:2">
+        <div class="wt__soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6l-8 4.4-8-4.4V7.2z M4 7.2l8 4.4 8-4.4 M12 11.6v9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Two bottles, both arms</b><span>Simulation clip coming soon</span></div>
+      </figure>
+  </div>
+  <p class="wall__note">Every clip plays at 4×.</p>
 </section>
 
 <!-- ───────────── Real robot ───────────── -->
@@ -245,76 +319,6 @@
           <span class="rcard__badge">4×</span>
         </div>
       </figure>
-      </div>
-    </div>
-
-    <!-- Generalisation: rollout layout vs test layout -->
-    <div class="layouts" id="generalisation">
-      <div class="layouts__head">
-        <h3>From the seen scene to an OOD scene</h3>
-        <p>During the rollout the agent practised with the tower on the left peg. In the OOD scene the tower starts on the middle peg, so each of the seven moves picks up or puts down at a different peg. The program is the same one.</p>
-      </div>
-
-      <div class="pair">
-        <figure class="pair__side">
-          <div class="pair__label">
-            <svg class="pegs" viewBox="0 0 200 86" role="img" aria-label="Tower starts on the left peg, goal on the right peg">
-              <rect class="pegs__base" x="8" y="58" width="184" height="6" rx="2"/>
-              <rect class="pegs__peg" x="38" y="14" width="4" height="44" rx="2"/>
-              <rect class="pegs__peg" x="98" y="14" width="4" height="44" rx="2"/>
-              <rect class="pegs__peg" x="158" y="14" width="4" height="44" rx="2"/>
-              <rect x="16" y="48" width="48" height="10" rx="5" fill="#e5484d"/>
-              <rect x="22" y="38" width="36" height="10" rx="5" fill="#30a46c"/>
-              <rect x="28" y="28" width="24" height="10" rx="5" fill="#3e8bf0"/>
-              <rect class="pegs__goal" x="136" y="28.5" width="48" height="29" rx="5"/>
-              <text class="pegs__t pegs__t--start" x="40" y="80" text-anchor="middle">start</text>
-              <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
-            </svg>
-            <div>
-              <p class="pair__name">Seen scene <span class="tag tag--seen">practised in the rollout</span></p>
-              <p class="pair__sub">Tower starts on the left peg</p>
-            </div>
-          </div>
-          <video id="pair-a" playsinline muted preload="none"
-                 poster="static/images/poster-hanoi-rollout-layout.jpg"
-                 src="static/videos/hanoi-rollout-layout.mp4"></video>
-        </figure>
-
-        <figure class="pair__side pair__side--test">
-          <div class="pair__label">
-            <svg class="pegs" viewBox="0 0 200 86" role="img" aria-label="Tower starts on the middle peg, goal on the right peg">
-              <rect class="pegs__base" x="8" y="58" width="184" height="6" rx="2"/>
-              <rect class="pegs__peg" x="38" y="14" width="4" height="44" rx="2"/>
-              <rect class="pegs__peg" x="98" y="14" width="4" height="44" rx="2"/>
-              <rect class="pegs__peg" x="158" y="14" width="4" height="44" rx="2"/>
-              <rect x="76" y="48" width="48" height="10" rx="5" fill="#e5484d"/>
-              <rect x="82" y="38" width="36" height="10" rx="5" fill="#30a46c"/>
-              <rect x="88" y="28" width="24" height="10" rx="5" fill="#3e8bf0"/>
-              <rect class="pegs__goal" x="136" y="28.5" width="48" height="29" rx="5"/>
-              <text class="pegs__t pegs__t--start" x="100" y="80" text-anchor="middle">start</text>
-              <text class="pegs__t" x="160" y="80" text-anchor="middle">goal</text>
-            </svg>
-            <div>
-              <p class="pair__name">OOD scene <span class="tag tag--new">never practised</span></p>
-              <p class="pair__sub">Tower starts on the middle peg</p>
-            </div>
-          </div>
-          <video id="pair-b" playsinline muted preload="none"
-                 poster="static/images/poster-hanoi-test-layout.jpg"
-                 src="static/videos/hanoi-test-layout.mp4"></video>
-        </figure>
-      </div>
-
-      <div class="pair__ctl">
-        <button type="button" class="btn btn--go" id="pair-play">Play both</button>
-        <button type="button" class="btn btn--quiet" id="pair-restart">Restart</button>
-        <div class="speed" role="group" aria-label="Playback speed for both videos" id="pair-speed">
-          <button type="button" data-speed="1" aria-pressed="false">1×</button>
-          <button type="button" data-speed="4" aria-pressed="true">4×</button>
-          <button type="button" data-speed="8" aria-pressed="false">8×</button>
-        </div>
-        <input type="range" class="seek" id="pair-seek" min="0" max="372" step="0.1" value="0" aria-label="Position in both videos">
-        <span class="pair__clock" id="pair-clock" aria-hidden="true">0:00 / 6:12</span>
       </div>
     </div>
   </div>
