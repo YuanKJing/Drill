@@ -28,7 +28,7 @@ python3 serve.py
 - **作者与单位**：`index.html` 里的 `<p class="authors">`，每位都链到 OpenReview。有头像的用 `static/images/authors/*.jpg`（192×192），没有的用姓名首字母圆形占位（`ava--mono`）。单位还没写。
 - **Drill 艺术字**：`index.html` 首屏的内联 SVG，七笔对应七个阶段，白点是 rest state；动画在 `style.css` 的 `wm-*` 关键帧里，第 6 笔会失败一次再从自己的白点重画；空闲时只有白点依次跳动、硬币翻转（`main.js`，用 Web Animations，不改笔画）。颜色是每笔的 `--c`。
 - **加视频**：在 `.playlist` 里复制一个 `<button class="clip">`，改 `data-src`、`data-poster`、`data-title`、`data-text` 和时长。
-- **视频墙**：首屏下方的 `#wall`，8 列 × 7 行的横向长方形：Drill 标志占正中一行的两格（内联 SVG，与 `static/images/drill-logo.svg` 同形，viewBox 已裁到笔画外沿）。里面两圈留给真机：每个任务只放一段 8× 全程视频（现在 6 个任务，十字形排在标志四周），其余是白底“Real demo”占位；最外一圈 26 格是浅蓝“Sim demo”占位。≤1000 px 去掉仿真圈（6×5），≤700 px 再去掉第二圈（4×3），标志始终居中；隐藏的格子不加载。这一块 HTML 由 `~/Movies/video-wall/make_wall8.py` 生成：加真机任务就在脚本的 `SRC` 里加一行（原片、长度、名字、完整视频、格子位置），再跑 `encode` 和 `install`，不要手改。`button.wt__cap` 的 `data-open` 指向播放列表里的完整视频。
+- **视频墙**：首屏下方的 `#wall`，8 列 × 7 行的横向长方形：Drill 标志占正中一行的两格（内联 SVG，与 `static/images/drill-logo.svg` 同形，viewBox 已裁到笔画外沿）。里面两圈留给真机：每个任务只放一段 8× 全程视频（现在 7 个任务，排在标志四周；倒水用的是剪掉第一次滑脱后的版本），其余是白底“Real demo”占位；最外一圈 26 格是浅蓝“Sim demo”占位。≤1000 px 去掉仿真圈（6×5），≤700 px 再去掉第二圈（4×3），标志始终居中；隐藏的格子不加载。这一块 HTML 由 `~/Movies/video-wall/make_wall8.py` 生成：加真机任务就在脚本的 `SRC` 里加一行（原片、长度、名字、完整视频、格子位置），再跑 `encode` 和 `install`，不要手改。`button.wt__cap` 的 `data-open` 指向播放列表里的完整视频。
 - **参考文献**：正文最后的 `#references`（照 Fast-RUA：圆点列表，每条只放题目、链到 arXiv），顺序和题目按论文 PDF 的 References 一节，链接都对过 arXiv 上的题目。论文参考文献有增减时同步改这里和目录栏。
 - **表格数字**：直接改 `index.html` 里的两张表，数值来自论文 Table I、Table II。
 
