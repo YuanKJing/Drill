@@ -323,6 +323,12 @@ td b { font-weight: 700; }
 /* ── Limits ── */
 .limits li { padding: 13px 0; border-top: 1px solid var(--rule); font-size: 1rem; max-width: 44em; }
 .limits li:first-child { border-top: 0; padding-top: 0; }
+/* References: one linked title per line, as on Fast-RUA */
+.refs { margin-top: 18px; padding-left: 1.25em; list-style: disc; max-width: 52em; }
+.refs li { padding: 4px 0; font-size: 1rem; line-height: 1.6; }
+.refs li::marker { color: var(--mute); }
+.refs a { color: #34405e; text-decoration-line: underline; }
+.refs a:hover { color: var(--drill); }
 
 /* ── Cite ── */
 .bib pre { font: .82rem/1.6 var(--mono); background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
