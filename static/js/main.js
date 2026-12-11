@@ -158,7 +158,7 @@
   }
 
   /* ── Local retry clips: loop silently while on screen ── */
-  var retryClips = $$('.retry video');
+  var retryClips = $$('.retry video, .simsec video');
   if (retryClips.length && 'IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var seen = new IntersectionObserver(function (entries) {

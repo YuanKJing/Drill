@@ -365,6 +365,84 @@
   </div>
 </section>
 
+<!-- sim-demos:begin (written by patch_site_sim.py) -->
+<section class="simsec" aria-labelledby="sim-demos">
+  <div class="wrap">
+    <header class="simsec__head">
+      <h2 id="sim-demos">Learned in simulation</h2>
+      <p>DexJoCo, two arms with dexterous hands. Each clip is the program a coding agent wrote with Drill, running frozen on a layout it never saw.</p>
+    </header>
+
+    <div class="simgrid simgrid--3">
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/sim/result-hanoi.jpg" src="static/videos/sim/result-hanoi.mp4" aria-label="Tower of Hanoi, the submitted program on an evaluation layout"></video>
+          <span class="rcard__tag">Tower of Hanoi</span>
+          <span class="rcard__badge">16×</span>
+        </div>
+        <figcaption><span class="simscore">42<small>/60</small></span><span class="simscore__what">unseen layouts completed<br>learned in 7 h 07 min</span><span class="simtext">Seven moves in a row. The board moves and turns on every layout.</span></figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/sim/result-stack.jpg" src="static/videos/sim/result-stack.mp4" aria-label="Block stacking, the submitted program on an evaluation layout"></video>
+          <span class="rcard__tag">Block stacking</span>
+          <span class="rcard__badge">24×</span>
+        </div>
+        <figcaption><span class="simscore">60<small>/60</small></span><span class="simscore__what">unseen layouts completed<br>learned in 2 h 15 min</span><span class="simtext">Six cubes, fixed colour order. No demonstration was given.</span></figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/sim/result-cook.jpg" src="static/videos/sim/result-cook.mp4" aria-label="Cook and pack, the submitted program on an evaluation layout"></video>
+          <span class="rcard__tag">Cook and pack</span>
+          <span class="rcard__badge">8×</span>
+        </div>
+        <figcaption><span class="simscore">38<small>/60</small></span><span class="simscore__what">unseen layouts completed<br>learned in 4 h 03 min</span><span class="simtext">Microwave the hot dog, pack the box, lift the basket: six sub-goals.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="practice">
+      <h3>How it practises</h3>
+      <p class="practice__lead">The agent writes the task as a program of steps, each closed by a check written as code. So a run can stop where it breaks, and practice can start where it broke.</p>
+      <div class="simgrid simgrid--4">
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-part.jpg" src="static/videos/sim/practice-part.mp4" aria-label="Run one part"></video>
+            <span class="rcard__tag">Cook and pack</span>
+            <span class="rcard__badge">3×</span>
+          </div>
+          <figcaption><b class="simstep"><i>1</i>Run one part</b>The program runs its first step only, the door. The state it ends in is saved.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-stop.jpg" src="static/videos/sim/practice-stop.mp4" aria-label="A check stops the run"></video>
+            <span class="rcard__tag">Tower of Hanoi</span>
+            <span class="rcard__badge">8×</span>
+          </div>
+          <figcaption><b class="simstep"><i>2</i>A check stops the run</b>The pick of the large disk is blocked on all three tries. The run stops at move 4 and reports it.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-saved.jpg" src="static/videos/sim/practice-saved.mp4" aria-label="Restart from the saved state"></video>
+            <span class="rcard__tag">Tower of Hanoi</span>
+            <span class="rcard__badge">7×</span>
+          </div>
+          <figcaption><b class="simstep"><i>3</i>Restart from the saved state</b>The next run starts after move 3 with a new grasp. Moves 1 to 3 are not replayed.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-whole.jpg" src="static/videos/sim/practice-whole.mp4" aria-label="Whole task, new layout"></video>
+            <span class="rcard__tag">Tower of Hanoi</span>
+            <span class="rcard__badge">16×</span>
+          </div>
+          <figcaption><b class="simstep"><i>4</i>Whole task, new layout</b>With the repairs in, all seven moves pass on a layout the program has not seen.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="fine simsec__fine">One learning session per task, cut from its own recordings. Scores: the submitted program on 60 evaluation layouts, no model call. Cook and pack is a new task without a baseline run.</p>
+  </div>
+</section>
+<!-- sim-demos:end -->
+
 <!-- ───────────── Article with a contents rail ───────────── -->
 <div class="wrap page">
   <nav class="toc" aria-label="Contents">
@@ -372,6 +450,7 @@
       <summary>Contents</summary>
       <ul>
         <li><a href="#demos">Real-robot demos</a></li>
+        <li><a href="#sim-demos">Simulation</a></li>
         <li><a href="#abstract">Abstract</a></li>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#method">Method</a></li>
