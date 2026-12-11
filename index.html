@@ -365,6 +365,139 @@
   </div>
 </section>
 
+<!-- sim-demos:begin (written by build_site_sim.py) -->
+<section class="simsec" aria-labelledby="sim-demos">
+  <div class="wrap">
+    <header class="simsec__head">
+      <h2 id="sim-demos">Learned in simulation</h2>
+      <p>DexJoCo, two arms with dexterous hands. Each clip in this row is the program a coding agent wrote with Drill, running frozen on a layout it never saw.</p>
+    </header>
+
+    <div class="simgrid simgrid--3">
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/sim/result-hanoi.jpg" src="static/videos/sim/result-hanoi.mp4" aria-label="Tower of Hanoi, the submitted program on an evaluation layout"></video>
+          <span class="rcard__tag">Tower of Hanoi</span>
+          <span class="rcard__badge">16×</span>
+        </div>
+        <figcaption>Seven moves in a row. The board moves and turns on every layout.</figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/sim/result-stack.jpg" src="static/videos/sim/result-stack.mp4" aria-label="Block stacking, the submitted program on an evaluation layout"></video>
+          <span class="rcard__tag">Block stacking</span>
+          <span class="rcard__badge">24×</span>
+        </div>
+        <figcaption>Six cubes, fixed colour order. No demonstration was given.</figcaption>
+      </figure>
+      <figure class="rcard">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/sim/result-cook.jpg" src="static/videos/sim/result-cook.mp4" aria-label="Cook and pack, the submitted program on an evaluation layout"></video>
+          <span class="rcard__tag">Cook and pack</span>
+          <span class="rcard__badge">8×</span>
+        </div>
+        <figcaption>Microwave the hot dog, pack the box, lift the basket by its handle.</figcaption>
+      </figure>
+    </div>
+
+    <div class="practice">
+      <h3>Every step ends with a check</h3>
+      <p class="practice__lead">The agent writes the task as a program of steps. Each step ends with a check, written as code on camera images and joint readings. The bar under a clip is that program, following the clip.<p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p></p>
+      <div class="simgrid simgrid--2">
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/mech-retry.jpg" src="static/videos/sim/mech-retry.mp4" aria-label="A failed check gets another try"></video>
+            <span class="rcard__tag">Tower of Hanoi</span>
+            <span class="rcard__badge">4×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[1.92,2,"is-retry","m3_pick · check failed → try 2"],[7.28,2,"is-run","m3_pick · check passed on try 2"],[9.44,2,"is-ok","move 3 · checks passed"],[10.61,3,"is-run","m4_pick · running"]]'>
+            <ol class="steps__bar"><li class="is-ok">1</li><li class="is-ok">2</li><li class="is-run">3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+            <p class="steps__msg">m3_pick · running</p>
+          </div>
+          <figcaption><b class="simstep">A failed check gets another try</b>The pick of the small disk fails its check. The program tries again in the same run, passes, and goes on.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/mech-stop.jpg" src="static/videos/sim/mech-stop.mp4" aria-label="When the tries run out, the run stops there"></video>
+            <span class="rcard__tag">Tower of Hanoi</span>
+            <span class="rcard__badge">8×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[1.64,3,"is-retry","m4_pick · check failed → try 2"],[4.19,3,"is-retry","m4_pick · check failed → try 3 (squeeze_gain 1.8)"],[6.75,3,"is-retry","m4_pick · check failed → try 4 (grasp_dz 0.014)"],[9.3,3,"is-no","m4_pick · check failed → the run stops at move 4"]]'>
+            <ol class="steps__bar"><li class="is-ok">1</li><li class="is-ok">2</li><li class="is-ok">3</li><li class="is-run">4</li><li>5</li><li>6</li><li>7</li></ol>
+            <p class="steps__msg">m4_pick · running</p>
+          </div>
+          <figcaption><b class="simstep">When the tries run out, the run stops there</b>Three more tries, two of them with changed grasp parameters, fail as well. The run ends at move 4 and reports that step.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="practice">
+      <h3>Practice starts where the run broke</h3>
+      <p class="practice__lead">Every step that passes leaves a saved state behind. The next run restores the state after move 3 and begins at move 4. Same layout, same robot time in both clips.</p>
+      <div class="simgrid simgrid--2">
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/mech-start.jpg" src="static/videos/sim/mech-start.mp4" aria-label="From the start"></video>
+            <span class="rcard__tag simtag--a">From the start</span>
+            <span class="rcard__badge">6×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[0.89,0,"is-run","m1_pick · running"],[4.91,0,"is-ok","move 1 · checks passed"],[5.68,1,"is-run","m2_pick · running"],[9.09,1,"is-ok","move 2 · checks passed"]]'>
+            <ol class="steps__bar"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+            <p class="steps__msg">survey · running</p>
+          </div>
+          <figcaption>The run from the start spends the time on moves 1 and 2, which already worked.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/mech-saved.jpg" src="static/videos/sim/mech-saved.mp4" aria-label="From the saved state"></video>
+            <span class="rcard__tag simtag--b">From the saved state</span>
+            <span class="rcard__badge">6×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[4.91,3,"is-ok","move 4 · checks passed"],[5.68,4,"is-run","m5_pick · running"],[9.14,4,"is-ok","move 5 · checks passed"]]'>
+            <ol class="steps__bar"><li class="is-saved">1</li><li class="is-saved">2</li><li class="is-saved">3</li><li class="is-run">4</li><li>5</li><li>6</li><li>7</li></ol>
+            <p class="steps__msg">state after move 3 restored · m4_pick · running</p>
+          </div>
+          <figcaption>The next run, from the saved state, spends it on moves 4 and 5.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="practice">
+      <h3>One part alone, then the whole task on a new layout</h3>
+      <p class="practice__lead">A part of the program can be practised without the rest. A repair counts only after the whole program passes on a layout it has not run before.</p>
+      <div class="simgrid simgrid--2">
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/mech-part.jpg" src="static/videos/sim/mech-part.mp4" aria-label="One part can run alone"></video>
+            <span class="rcard__tag">Cook and pack</span>
+            <span class="rcard__badge">3×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[7.58,0,"is-ok","open_door · check passed · state saved"]]'>
+            <ol class="steps__bar"><li class="is-run">door</li><li class="is-skip">hot dog</li><li class="is-skip">close</li><li class="is-skip">start</li><li class="is-skip">box</li><li class="is-skip">basket</li></ol>
+            <p class="steps__msg">steps 1 to 3 of 14 · open_door · running</p>
+          </div>
+          <figcaption><b class="simstep">One part can run alone</b>Only the door steps of the 14-step program run. Their end state is saved for the steps after them.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/mech-whole.jpg" src="static/videos/sim/mech-whole.mp4" aria-label="Every fix faces a new layout"></video>
+            <span class="rcard__tag">Tower of Hanoi</span>
+            <span class="rcard__badge">16×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[0.33,0,"is-run","m1_pick · running"],[1.67,0,"is-ok","move 1 · checks passed"],[1.96,1,"is-run","m2_pick · running"],[3.24,1,"is-ok","move 2 · checks passed"],[3.53,2,"is-run","m3_pick · running"],[4.89,2,"is-ok","move 3 · checks passed"],[5.19,3,"is-run","m4_pick · running"],[6.65,3,"is-ok","move 4 · checks passed"],[6.94,4,"is-run","m5_pick · running"],[8.22,4,"is-ok","move 5 · checks passed"],[8.51,5,"is-run","m6_pick · running"],[9.81,5,"is-ok","move 6 · checks passed"],[10.1,6,"is-run","m7_pick · running"],[11.65,6,"is-ok","all 7 moves · every check passed"]]'>
+            <ol class="steps__bar"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+            <p class="steps__msg">survey · running</p>
+          </div>
+          <figcaption><b class="simstep">Every fix faces a new layout</b>With the repairs in, the whole program runs on a layout it has not seen. All seven moves pass.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <p class="fine simsec__fine">One learning session per task. Top row: the recorded evaluation of the submitted program, no model call. Practice clips: runs of those sessions, run again from the logged program version, layout and object poses to render them sharper; every step result equals the session&rsquo;s log.</p>
+  </div>
+</section>
+<!-- sim-demos:end -->
+
 <!-- ───────────── Article with a contents rail ───────────── -->
 <div class="wrap page">
   <nav class="toc" aria-label="Contents">
@@ -372,6 +505,7 @@
       <summary>Contents</summary>
       <ul>
         <li><a href="#demos">Real-robot demos</a></li>
+        <li><a href="#sim-demos">Simulation</a></li>
         <li><a href="#abstract">Abstract</a></li>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#method">Method</a></li>
