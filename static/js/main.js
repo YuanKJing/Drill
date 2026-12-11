@@ -172,6 +172,21 @@
     retryClips.forEach(function (v) { v.controls = true; });
   }
 
+  /* ── Simulation clips: the step bar under a clip follows the clip's time ── */
+  $$('.steps[data-track]').forEach(function (box) {
+    var video = $('video', box.parentNode), chips = $$('li', box), msg = $('.steps__msg', box);
+    if (!video || !msg) return;
+    var track = JSON.parse(box.dataset.track), text0 = msg.textContent;
+    var first = chips.map(function (c) { return c.className; });
+    var draw = function () {
+      var t = video.currentTime, state = first.slice(), text = text0;
+      track.forEach(function (e) { if (t >= e[0]) { state[e[1]] = e[2]; if (e[3]) text = e[3]; } });
+      chips.forEach(function (c, i) { if (c.className !== state[i]) c.className = state[i]; });
+      if (msg.textContent !== text) msg.textContent = text;
+    };
+    ['timeupdate', 'seeked', 'play'].forEach(function (n) { video.addEventListener(n, draw); });
+  });
+
   /* ── Figure zoom ── */
   var zoom = $('#zoom'), zoomImg = $('#zoom-img');
   $$('.fig__zoom').forEach(function (btn) {
