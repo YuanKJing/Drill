@@ -235,7 +235,8 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .mech .steps__msg { min-height: 2.7em; white-space: normal; text-wrap: balance; }
 .mech .steps + figcaption { margin-top: 5px; }
 @media (max-width: 999px) { .mech__row { grid-template-columns: minmax(0, .74fr) repeat(2, minmax(0, 1fr)); column-gap: 16px; } .mech__say h4 { font-size: 1.1rem; } .mech__say p { font-size: .92rem; } .mech .steps__bar { gap: 3px; } .mech .steps__bar li { font-size: .66rem; letter-spacing: -.01em; } }
-@media (max-width: 760px) { .mech__row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 759px) { .mech__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mech__say { grid-column: 1 / -1; } }  /* text above, the pair still side by side */
+@media (max-width: 559px) { .mech__row { grid-template-columns: minmax(0, 1fr); } }
 .simsec__fine { margin-top: 34px; max-width: 62em; }
 @media (max-width: 760px) { .simgrid--3, .simgrid--2 { grid-template-columns: minmax(0, 1fr); } }
 
