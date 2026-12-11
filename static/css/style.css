@@ -195,12 +195,12 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .clip__time { font-size: .84rem; font-weight: 600; color: var(--mute); font-variant-numeric: tabular-nums; }
 
 
-/* ── Learned in simulation: three result loops, four practice loops ── */
+/* ── Learned in simulation: three result loops, one side-by-side pair, three practice loops ── */
 .simsec { padding-block: clamp(56px, 7vw, 96px); }
 .simsec__head p, .practice__lead { margin-top: 14px; max-width: 44em; color: var(--mute); }
 .simgrid { margin-top: 26px; display: grid; gap: 26px clamp(16px, 2vw, 26px); align-items: start; }
 .simgrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.simgrid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.simgrid--more { margin-top: 34px; }
 .simsec .rcard__media { aspect-ratio: 4 / 3; }
 .simsec .rcard figcaption { margin-top: 12px; }
 .simscore { float: left; margin-right: 12px; font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -209,12 +209,17 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .simtext { display: block; clear: both; padding-top: 10px; }
 .practice { margin-top: clamp(44px, 5.5vw, 72px); }
 .practice h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.02em; }
-.simstep { display: flex; align-items: center; gap: .5em; margin-bottom: 4px; font-size: 1rem; line-height: 1.25; color: var(--ink); }
-.simstep i { flex: none; display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; font: 700 .8rem/1 var(--font); font-style: normal; color: #fff; background: var(--drill); border-radius: 50%; }
+.simstep { display: block; margin-bottom: 4px; font-size: 1rem; line-height: 1.25; color: var(--ink); }
+.simpair { margin-top: 26px; }
+.simsec .simpair .rcard__media { aspect-ratio: 964 / 360; }
+.simpair figcaption { max-width: 60em; }
+.simpair__l::before { background: var(--replay); }
+.simpair__r { left: calc(50% + 9px); }
+.simpair .rcard__tag span { font-weight: 400; color: var(--mute); }
+.simpair__r::before { background: var(--drill); }
 .simsec__fine { margin-top: 28px; max-width: 60em; }
-@media (max-width: 1000px) { .simgrid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .simpair .rcard__tag span { display: none; } }
 @media (max-width: 700px) { .simgrid--3 { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { .simgrid--4 { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Video wall: 8 columns × 7 rows. The wordmark takes the two middle cells of the middle row,
       two rings for real-robot clips (one per task, the rest placeholders) surround it, the outer ring is for simulation.

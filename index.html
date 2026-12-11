@@ -401,40 +401,41 @@
     </div>
 
     <div class="practice">
-      <h3>How it practises</h3>
-      <p class="practice__lead">The agent writes the task as a program of steps, each closed by a check written as code. So a run can stop where it breaks, and practice can start where it broke.</p>
-      <div class="simgrid simgrid--4">
+      <h3>Practice starts where the run broke</h3>
+      <p class="practice__lead">The agent writes the task as a program of steps. Each step ends with a check written as code and leaves a saved state behind. When move 4 fails, the next run starts at move 4.</p>
+      <figure class="rcard simpair">
+        <div class="rcard__media">
+          <video muted loop playsinline preload="none" poster="static/images/sim/practice-pair.jpg" src="static/videos/sim/practice-pair.mp4" aria-label="Two runs on one layout, side by side: from the start, and from the saved state"></video>
+          <span class="rcard__tag simpair__l">From the start<span>moves 1 to 3 again</span></span>
+          <span class="rcard__tag simpair__r">From the saved state<span>straight to move 4</span></span>
+          <span class="rcard__badge">8×</span>
+        </div>
+        <figcaption>Tower of Hanoi, one layout, the same robot time on both sides. Left: the run from the start is only back at the large disk when the clip ends. Right: the next run starts from the state saved after move 3, tries a new grasp at once and finishes moves 4 and 5.</figcaption>
+      </figure>
+      <div class="simgrid simgrid--3 simgrid--more">
         <figure class="rcard">
           <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-part.jpg" src="static/videos/sim/practice-part.mp4" aria-label="Run one part"></video>
-            <span class="rcard__tag">Cook and pack</span>
-            <span class="rcard__badge">3×</span>
-          </div>
-          <figcaption><b class="simstep"><i>1</i>Run one part</b>The program runs its first step only, the door. The state it ends in is saved.</figcaption>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-stop.jpg" src="static/videos/sim/practice-stop.mp4" aria-label="A check stops the run"></video>
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-stop.jpg" src="static/videos/sim/practice-stop.mp4" aria-label="A failed check stops the run"></video>
             <span class="rcard__tag">Tower of Hanoi</span>
             <span class="rcard__badge">8×</span>
           </div>
-          <figcaption><b class="simstep"><i>2</i>A check stops the run</b>The pick of the large disk is blocked on all three tries. The run stops at move 4 and reports it.</figcaption>
+          <figcaption><b class="simstep">A failed check stops the run</b>The pick of the large disk is blocked on all three tries. The run stops at move 4 and reports it.</figcaption>
         </figure>
         <figure class="rcard">
           <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-saved.jpg" src="static/videos/sim/practice-saved.mp4" aria-label="Restart from the saved state"></video>
-            <span class="rcard__tag">Tower of Hanoi</span>
-            <span class="rcard__badge">7×</span>
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-part.jpg" src="static/videos/sim/practice-part.mp4" aria-label="One part can run alone"></video>
+            <span class="rcard__tag">Cook and pack</span>
+            <span class="rcard__badge">3×</span>
           </div>
-          <figcaption><b class="simstep"><i>3</i>Restart from the saved state</b>The next run starts after move 3 with a new grasp. Moves 1 to 3 are not replayed.</figcaption>
+          <figcaption><b class="simstep">One part can run alone</b>The program runs its first step only, the door. The state it ends in is saved.</figcaption>
         </figure>
         <figure class="rcard">
           <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-whole.jpg" src="static/videos/sim/practice-whole.mp4" aria-label="Whole task, new layout"></video>
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-whole.jpg" src="static/videos/sim/practice-whole.mp4" aria-label="Every fix faces a new layout"></video>
             <span class="rcard__tag">Tower of Hanoi</span>
             <span class="rcard__badge">16×</span>
           </div>
-          <figcaption><b class="simstep"><i>4</i>Whole task, new layout</b>With the repairs in, all seven moves pass on a layout the program has not seen.</figcaption>
+          <figcaption><b class="simstep">Every fix faces a new layout</b>With the repairs in, all seven moves pass on a layout the program has not seen.</figcaption>
         </figure>
       </div>
     </div>
