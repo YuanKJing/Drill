@@ -166,6 +166,11 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .speed button:hover { color: var(--ink); }
 .speed button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(22, 26, 46, .16); }
 
+/* dexterous hands: one clip of its own; its title and text sit in the rail beside it */
+.dex { margin-top: clamp(56px, 7vw, 88px); }
+.dex .player__meta { margin-top: 0; }
+@media (max-width: 860px) { .dex .player__meta { margin-top: 14px; } }
+
 /* local retry: a label column, then three clips per row */
 .retry { margin-top: clamp(56px, 7vw, 88px); }
 .retry__grid { margin-top: 26px; display: grid; grid-template-columns: minmax(150px, .78fr) repeat(3, minmax(0, 1fr)); gap: 30px clamp(16px, 2vw, 26px); align-items: start; }
