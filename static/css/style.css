@@ -169,6 +169,7 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 /* dexterous hands: one clip of its own; its title and text sit in the rail beside it */
 .dex { margin-top: clamp(56px, 7vw, 88px); }
 .dex .player__meta { margin-top: 0; }
+.dex .stage + .stage { margin-top: clamp(30px, 4vw, 48px); }
 @media (max-width: 860px) { .dex .player__meta { margin-top: 14px; } }
 
 /* local retry: a label column, then three clips per row */
