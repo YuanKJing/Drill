@@ -302,62 +302,64 @@
       </nav>
     </div>
 
-    <!-- Dexterous hands: one clip of its own, outside the playlist -->
+    <!-- Dexterous hands: five clips outside the playlist, three on top and two below -->
     <div class="dex" id="dexterous-hands">
       <h2>Dexterous hands</h2>
-      <div class="stage">
-        <figure class="player">
-          <video id="dex-player" controls playsinline muted preload="metadata"
-                 poster="static/images/poster-table-to-box-hand-types.jpg"
-                 src="static/videos/table-to-box-hand-types.mp4"></video>
-        </figure>
-        <div class="player__meta">
-          <h3>Clearing the table</h3>
-          <p>The right hand puts the snack bag and the Rubik’s cube into the box, one call per object. Each object gets a hand type from the library: Medium Wrap for the soft bag, Adducted Thumb for the cube. Real time.</p>
+      <div class="dex__grid">
+        <div class="dex__item">
+          <figure class="player">
+            <video id="dex-player" controls playsinline muted preload="metadata"
+                   poster="static/images/poster-table-to-box-hand-types.jpg"
+                   src="static/videos/table-to-box-hand-types.mp4"></video>
+          </figure>
+          <div class="player__meta">
+            <h3>Clearing the table</h3>
+            <p>The right hand puts the snack bag and the Rubik’s cube into the box, one call per object. Each object gets a hand type from the library: Medium Wrap for the soft bag, Adducted Thumb for the cube. Real time.</p>
+          </div>
         </div>
-      </div>
-      <div class="stage">
-        <figure class="player">
-          <video id="dex-player-2" controls playsinline muted preload="metadata"
-                 poster="static/images/poster-bottle-into-box-hand-change.jpg"
-                 src="static/videos/bottle-into-box-hand-change.mp4"></video>
-        </figure>
-        <div class="player__meta">
-          <h3>Changing the hand type</h3>
-          <p>The right hand puts a clear bottle into the box. Small Diameter comes up empty twice: the first try, then a local retry a little lower. The agent looks at the scene again, switches to Tripod, and the bottle goes in on the next try. The agent’s thinking is sped up 8×; everything else is real time.</p>
+        <div class="dex__item">
+          <figure class="player">
+            <video id="dex-player-2" controls playsinline muted preload="metadata"
+                   poster="static/images/poster-bottle-into-box-hand-change.jpg"
+                   src="static/videos/bottle-into-box-hand-change.mp4"></video>
+          </figure>
+          <div class="player__meta">
+            <h3>Changing the hand type</h3>
+            <p>The right hand puts a clear bottle into the box. Small Diameter comes up empty twice: the first try, then a local retry a little lower. The agent looks at the scene again, switches to Tripod, and the bottle goes in on the next try. The agent’s thinking is sped up 8×; everything else is real time.</p>
+          </div>
         </div>
-      </div>
-      <div class="stage">
-        <figure class="player">
-          <video id="dex-player-3" controls playsinline muted preload="metadata"
-                 poster="static/images/poster-cola-into-box-between-bottles.jpg"
-                 src="static/videos/cola-into-box-between-bottles.mp4"></video>
-        </figure>
-        <div class="player__meta">
-          <h3>Between the bottles</h3>
-          <p>The right hand takes a cola can from between three tea bottles and puts it in the box on the first try; all three bottles stay upright. Before moving, the agent checks how high the bottle caps stand around the can and picks Tripod from the hand library. The wait before the first motion is shown as an animation of the agent’s plan, and the pauses between motions are shortened; the motions are real time.</p>
+        <div class="dex__item">
+          <figure class="player">
+            <video id="dex-player-3" controls playsinline muted preload="metadata"
+                   poster="static/images/poster-cola-into-box-between-bottles.jpg"
+                   src="static/videos/cola-into-box-between-bottles.mp4"></video>
+          </figure>
+          <div class="player__meta">
+            <h3>Between the bottles</h3>
+            <p>The right hand takes a cola can from between three tea bottles and puts it in the box on the first try; all three bottles stay upright. Before moving, the agent checks how high the bottle caps stand around the can and picks Tripod from the hand library. The wait before the first motion is shown as an animation of the agent’s plan, and the pauses between motions are shortened; the motions are real time.</p>
+          </div>
         </div>
-      </div>
-      <div class="stage">
-        <figure class="player">
-          <video id="dex-player-4" controls playsinline muted preload="metadata"
-                 poster="static/images/poster-cola-into-box-replan.jpg"
-                 src="static/videos/cola-into-box-replan.mp4"></video>
-        </figure>
-        <div class="player__meta">
-          <h3>Replanning after two misses</h3>
-          <p>Another round of the cola task. On the first try the hand stops short above the can and stays open; on the second the can slips and ends up leaning on the bottles. The agent asks the operator to stand the can back up, measures all four objects again, and plans a deeper grasp at the centre of the can; the third try puts it in the box. The long waits are shown as animations of what the agent did and said, and most of the reset is cut; the motions are real time.</p>
+        <div class="dex__item">
+          <figure class="player">
+            <video id="dex-player-4" controls playsinline muted preload="metadata"
+                   poster="static/images/poster-cola-into-box-replan.jpg"
+                   src="static/videos/cola-into-box-replan.mp4"></video>
+          </figure>
+          <div class="player__meta">
+            <h3>Replanning after two misses</h3>
+            <p>Another round of the cola task. On the first try the hand stops short above the can and stays open; on the second the can slips and ends up leaning on the bottles. The agent asks the operator to stand the can back up, measures all four objects again, and plans a deeper grasp at the centre of the can; the third try puts it in the box. The long waits are shown as animations of what the agent did and said, and most of the reset is cut; the motions are real time.</p>
+          </div>
         </div>
-      </div>
-      <div class="stage">
-        <figure class="player">
-          <video id="dex-player-5" controls playsinline muted preload="metadata"
-                 poster="static/images/poster-small-into-box-over-budget.jpg"
-                 src="static/videos/small-into-box-over-budget.mp4"></video>
-        </figure>
-        <div class="player__meta">
-          <h3>Two objects, one over budget</h3>
-          <p>The right hand has to put a pill bottle and its cap in the box. In the first run the palm stops short of the bottle twice and both lifts of the cap come up empty. After the operator resets the scene, the agent plans a higher Tripod grasp for the bottle, which goes in the box. The cap keeps failing through two more resets: the palm stops short, a Tripod lift pushes it out of view, and a Medium Wrap at a new wrist angle closes past it twice. The round then stops over budget with the cap not placed, ready to be resumed. The long waits are shown as animations of what the agent did and said, and most of each reset is cut; the motions are real time.</p>
+        <div class="dex__item">
+          <figure class="player">
+            <video id="dex-player-5" controls playsinline muted preload="metadata"
+                   poster="static/images/poster-small-into-box-over-budget.jpg"
+                   src="static/videos/small-into-box-over-budget.mp4"></video>
+          </figure>
+          <div class="player__meta">
+            <h3>Two objects, one over budget</h3>
+            <p>The right hand has to put a pill bottle and its cap in the box. In the first run the palm stops short of the bottle twice and both lifts of the cap come up empty. After the operator resets the scene, the agent plans a higher Tripod grasp for the bottle, which goes in the box. The cap keeps failing through two more resets: the palm stops short, a Tripod lift pushes it out of view, and a Medium Wrap at a new wrist angle closes past it twice. The round then stops over budget with the cap not placed, ready to be resumed. The long waits are shown as animations of what the agent did and said, and most of each reset is cut; the motions are real time.</p>
+          </div>
         </div>
       </div>
     </div>

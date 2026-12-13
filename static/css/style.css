@@ -166,11 +166,22 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .speed button:hover { color: var(--ink); }
 .speed button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(22, 26, 46, .16); }
 
-/* dexterous hands: one clip of its own; its title and text sit in the rail beside it */
+/* dexterous hands: five clips, three on top and two below (six columns: 2+2+2, 3+3); title and text under each clip */
 .dex { margin-top: clamp(56px, 7vw, 88px); }
-.dex .player__meta { margin-top: 0; }
-.dex .stage + .stage { margin-top: clamp(30px, 4vw, 48px); }
-@media (max-width: 860px) { .dex .player__meta { margin-top: 14px; } }
+.dex__grid { --cg: clamp(16px, 2vw, 26px); margin-top: 26px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 40px) var(--cg); align-items: start; }
+.dex__item { grid-column: span 2; min-width: 0; }
+.dex__item:nth-child(n + 4) { grid-column: span 3; }
+.dex .player__meta { margin-top: 12px; }
+.dex .player__meta p { font-size: .93rem; line-height: 1.5; }
+@media (max-width: 860px) {   /* two per row; an odd last clip keeps the same width, centred */
+  .dex__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dex__item, .dex__item:nth-child(n + 4) { grid-column: auto; }
+  .dex__item:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--cg) / 2); }
+}
+@media (max-width: 600px) {
+  .dex__grid { grid-template-columns: minmax(0, 1fr); }
+  .dex__item:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
+}
 
 /* local retry: a label column, then three clips per row */
 .retry { margin-top: clamp(56px, 7vw, 88px); }
