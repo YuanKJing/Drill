@@ -94,7 +94,6 @@
       player.poster = clip.dataset.poster;
       $('#clip-title').textContent = clip.dataset.title;
       $('#clip-text').textContent = clip.dataset.text;
-      pausePair();
       loadPlayer(0, true);
     });
   });
@@ -108,11 +107,58 @@
         if (pending.resume) playPlayer();
       }
     });
-    player.addEventListener('play', function () { pausePair(); });
+  }
+
+  /* ── Video wall: the 8× clips load and loop only while the wall is on screen.
+        A real-robot tile opens its full clip in the player (or jumps to Local retry). ── */
+  var wall = $('#wall');
+  if (wall) {
+    var wallVids = $$('video', wall);
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wallSeen = false;
+    var wallOn = function (on) {
+      wallVids.forEach(function (v) {
+        // tiles hidden at this width (outer rings on small screens) are never loaded
+        if (!on || !v.offsetParent) { v.pause(); return; }
+        if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    };
+    var wallResize;
+    window.addEventListener('resize', function () {
+      clearTimeout(wallResize);
+      wallResize = setTimeout(function () { if (wallSeen && !still) wallOn(true); }, 250);
+    });
+    wall.classList.add('js');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          wallSeen = e.isIntersecting;
+          if (e.isIntersecting) wall.classList.add('is-in');
+          if (!still) wallOn(e.isIntersecting);
+        });
+      }, { threshold: 0.1 }).observe(wall);
+    } else {
+      wall.classList.add('is-in');
+      if (!still) wallOn(true);
+    }
+    $$('button.wt__cap', wall).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var to = btn.dataset.open;
+        var how = still ? 'auto' : 'smooth';
+        if (to.charAt(0) === '#') { $(to).scrollIntoView({ behavior: how, block: 'start' }); return; }
+        var clip = $('.clip[data-src="' + to + '"]');
+        if (!clip) return;
+        $('#demos').scrollIntoView({ behavior: how, block: 'start' });
+        if (!clip.classList.contains('is-on')) clip.click();
+        else if (player && player.paused) playPlayer();
+      });
+    });
   }
 
   /* ── Local retry clips: loop silently while on screen ── */
-  var retryClips = $$('.retry video');
+  var retryClips = $$('.retry video, .simsec video');
   if (retryClips.length && 'IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var seen = new IntersectionObserver(function (entries) {
@@ -126,75 +172,20 @@
     retryClips.forEach(function (v) { v.controls = true; });
   }
 
-  /* ── Rollout layout and test layout, side by side ── */
-  var a = $('#pair-a'), b = $('#pair-b');
-  var playBtn = $('#pair-play');
-  var pairSpeedBtns = $$('#pair-speed button');
-  var pairSpeed = 4;
-  var clock = $('#pair-clock');
-
-  function fmt(t) {
-    t = Math.max(0, Math.floor(t || 0));
-    return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
-  }
-  function pairPlaying() { return a && b && (!a.paused || !b.paused); }
-  function pausePair() {
-    if (!a || !b) return;
-    a.pause(); b.pause();
-  }
-  function playPair() {
-    if (player) player.pause();
-    [a, b].forEach(function (v) {
-      if (v.ended) v.currentTime = 0;
-      v.playbackRate = pairSpeed;
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-    });
-  }
-  function syncLabel() {
-    if (playBtn) playBtn.textContent = pairPlaying() ? 'Pause both' : 'Play both';
-  }
-  if (a && b) {
-    playBtn.addEventListener('click', function () { if (pairPlaying()) pausePair(); else playPair(); });
-    $('#pair-restart').addEventListener('click', function () {
-      a.currentTime = 0; b.currentTime = 0;
-      playPair();
-    });
-    [a, b].forEach(function (v) {
-      v.addEventListener('click', function () { if (pairPlaying()) pausePair(); else playPair(); });
-      v.addEventListener('play', syncLabel);
-      v.addEventListener('pause', syncLabel);
-      v.addEventListener('ended', syncLabel);
-      v.addEventListener('loadedmetadata', function () { v.playbackRate = pairSpeed; });
-    });
-    var seek = $('#pair-seek');
-    var scrubbing = false;
-    function longest() { return Math.max(a.duration || 0, b.duration || 0) || +seek.max; }
-    function showTime(t) { if (clock) clock.textContent = fmt(t) + ' / ' + fmt(longest()); }
-    function seekBoth(t) {
-      [a, b].forEach(function (v) {
-        if (v.readyState === 0) { v.preload = 'auto'; v.load(); v.addEventListener('loadedmetadata', function once() { v.removeEventListener('loadedmetadata', once); v.currentTime = Math.min(t, v.duration - 0.05); }); }
-        else v.currentTime = Math.min(t, (v.duration || t) - 0.05);
-      });
-    }
-    [a, b].forEach(function (v) {
-      v.addEventListener('loadedmetadata', function () { seek.max = longest().toFixed(1); });
-      v.addEventListener('timeupdate', function () {
-        if (scrubbing) return;
-        var t = Math.max(a.currentTime || 0, b.currentTime || 0);
-        seek.value = t; showTime(t);
-      });
-    });
-    seek.addEventListener('input', function () { scrubbing = true; showTime(+seek.value); seekBoth(+seek.value); });
-    seek.addEventListener('change', function () { scrubbing = false; });
-    pairSpeedBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        pairSpeed = +btn.dataset.speed;
-        a.playbackRate = pairSpeed; b.playbackRate = pairSpeed;
-        setSpeed(pairSpeedBtns, pairSpeed);
-      });
-    });
-  }
+  /* ── Simulation clips: the step bar under a clip follows the clip's time ── */
+  $$('.steps[data-track]').forEach(function (box) {
+    var video = $('video', box.parentNode), chips = $$('li', box), msg = $('.steps__msg', box);
+    if (!video || !msg) return;
+    var track = JSON.parse(box.dataset.track), text0 = msg.textContent;
+    var first = chips.map(function (c) { return c.className; });
+    var draw = function () {
+      var t = video.currentTime, state = first.slice(), text = text0;
+      track.forEach(function (e) { if (t >= e[0]) { state[e[1]] = e[2]; if (e[3]) text = e[3]; } });
+      chips.forEach(function (c, i) { if (c.className !== state[i]) c.className = state[i]; });
+      if (msg.textContent !== text) msg.textContent = text;
+    };
+    ['timeupdate', 'seeked', 'play'].forEach(function (n) { video.addEventListener(n, draw); });
+  });
 
   /* ── Figure zoom ── */
   var zoom = $('#zoom'), zoomImg = $('#zoom-img');

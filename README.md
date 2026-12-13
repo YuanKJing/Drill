@@ -18,9 +18,10 @@ python3 serve.py
 |---|---|
 | `index.html` | 全部页面内容 |
 | `static/css/style.css` | 样式 |
-| `static/js/main.js` | 艺术字重播与循环、播放列表、两路视频同步、图片放大、BibTeX 复制 |
-| `static/videos/` | 真机视频（720p、无音轨、已去元数据） |
-| `static/images/` | 论文 Fig. 1–3（WebP）、视频封面、`authors/` 作者头像 |
+| `static/js/main.js` | 艺术字重播与循环、视频墙、播放列表、Local retry 循环、图片放大、BibTeX 复制 |
+| `static/videos/` | 真机视频（720p、无音轨、已去元数据）；`wall/` 是视频墙的 8× 小片段（384×216） |
+| `static/images/` | 论文 Fig. 1–3（WebP）、视频封面（`wall/` 是墙面封面）、`authors/` 作者头像、`drill-logo.svg`（无留白的 Drill 标志） |
+| `static/videos/sim/`、`static/images/sim/` | 仿真短片（DexJoCo，无声循环，每段 8–13 秒）和封面：`result-*`（640×480）是提交的程序在评测布局上的一次运行；`mech-*`（960×720）是学习过程中的练习，按原记录的程序版本、布局和物体位置重跑后以 1280 像素渲染，每一步的检查结果与原日志一致 |
 | `serve.py` | 本地预览服务器（支持视频拖动） |
 
 ## 常见修改
@@ -28,7 +29,9 @@ python3 serve.py
 - **作者与单位**：`index.html` 里的 `<p class="authors">`，每位都链到 OpenReview。有头像的用 `static/images/authors/*.jpg`（192×192），没有的用姓名首字母圆形占位（`ava--mono`）。单位还没写。
 - **Drill 艺术字**：`index.html` 首屏的内联 SVG，七笔对应七个阶段，白点是 rest state；动画在 `style.css` 的 `wm-*` 关键帧里，第 6 笔会失败一次再从自己的白点重画；空闲时只有白点依次跳动、硬币翻转（`main.js`，用 Web Animations，不改笔画）。颜色是每笔的 `--c`。
 - **加视频**：在 `.playlist` 里复制一个 `<button class="clip">`，改 `data-src`、`data-poster`、`data-title`、`data-text` 和时长。
-- **Seen scene / OOD scene 对比**：`#generalisation` 一节，两个视频是 `#pair-a` 和 `#pair-b`，柱子示意图是内联 SVG。
+- **视频墙**：首屏下方的 `#wall`，8 列 × 7 行的横向长方形：Drill 标志占正中一行的两格（内联 SVG，与 `static/images/drill-logo.svg` 同形，viewBox 已裁到笔画外沿）。里面两圈留给真机：每个任务只放一段 8× 全程视频（现在 7 个任务，排在标志四周；倒水是完整原片，含第一次滑脱和原地重试），其余是白底“Real demo”占位；最外一圈 26 格是浅蓝“Sim demo”占位。≤1000 px 去掉仿真圈（6×5），≤700 px 再去掉第二圈（4×3），标志始终居中；隐藏的格子不加载。这一块 HTML 由 `~/Movies/video-wall/make_wall8.py` 生成：加真机任务就在脚本的 `SRC` 里加一行（原片、长度、名字、完整视频、格子位置），再跑 `encode` 和 `install`，不要手改。`button.wt__cap` 的 `data-open` 指向播放列表里的完整视频。
+- **仿真一节（Learned in simulation）**：`index.html` 里 `<!-- sim-demos:begin -->` 到 `<!-- sim-demos:end -->`。上排三张卡是三个任务的效果（汉诺塔 7 步、搭 6 块积木、热饭装篮），不放分数和用时。下面是一整块机制演示（`.mech`，12-11 手工重排并改写文案）：一个总标题 “Each failure is fixed where it happens”、一段说明和图例，然后三行排在一起，每行左边是这一行要说的意思（`.mech__say`：Retry in place / Practise from the failed step / Then pass the whole task），右边两段短片。≥760 px 都是“文字在左、两段短片在右”（≥1000 px 三列等宽，和上排三张卡对齐）；560–760 px 文字在上、两段短片仍并排；<560 px 单列。每段短片下面有一条步骤条（`.steps`），随视频时间变化：`data-track` 是 `[秒, 第几格, 状态, 文字]` 的列表，由该次运行的事件日志算出，`main.js` 里 “Simulation clips” 一段按 `currentTime` 更新；步骤条下的文字留两行高。每个任务只有一个 session。短片进入视口才循环播放（`main.js` 的 `retryClips`）。样式在 `style.css` 的 “Learned in simulation” 一段。注意：这一节最初由 ywang 的 `build_site_sim.py` 生成（脚本不在仓库里），再用那个脚本重新生成会冲掉 `.mech` 这块的排版和文案，需要先把脚本同步成现在的结构。
+- **参考文献**：正文最后的 `#references`（照 Fast-RUA：圆点列表，每条只放题目、链到 arXiv），顺序和题目按论文 PDF 的 References 一节，链接都对过 arXiv 上的题目。论文参考文献有增减时同步改这里和目录栏。
 - **表格数字**：直接改 `index.html` 里的两张表，数值来自论文 Table I、Table II。
 
 ## 视频处理
