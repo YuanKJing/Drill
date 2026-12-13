@@ -242,18 +242,27 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .steps__legend .is-ok { background: var(--check); box-shadow: none; }
 .steps__legend .is-retry { background: var(--coin); box-shadow: none; }
 .steps__legend .is-no { background: var(--no); box-shadow: none; }
-/* mechanism block: one heading, then three rows kept together; a row says what it shows at the left and shows it in two clips */
+/* mechanism block: one heading, then one column per mechanism, its name and text on top and its two clips below
+   (2-2-2: six clips in three columns and two rows; subgrid keeps the text and the clips level across the columns) */
 .mech { margin-top: clamp(48px, 6vw, 76px); --sg: clamp(16px, 2.4vw, 30px); }
 .mech__head h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.15; letter-spacing: -.02em; }
 .mech__lead { margin-top: 12px; max-width: 46em; color: var(--mute); }
-.mech__row { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px var(--sg); align-items: start; }
-.mech__say h4 { margin: 0; font-size: 1.24rem; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
-.mech__say p { margin-top: 9px; font-size: .98rem; line-height: 1.5; color: var(--mute); }
+.mech__grid { margin-top: 22px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); gap: 18px var(--sg); align-items: start; }
+.mech__col { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; min-width: 0; }
+.mech__say h4 { margin: 0; font-size: 1.16rem; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.mech__say p { margin-top: 6px; font-size: .92rem; line-height: 1.45; color: var(--mute); }
+.mech .steps__bar { gap: 3px; }
+.mech .steps__bar li { height: 26px; font-size: .72rem; letter-spacing: -.01em; }
 .mech .steps__msg { min-height: 2.7em; white-space: normal; text-wrap: balance; }
-.mech .steps + figcaption { margin-top: 5px; }
-@media (max-width: 999px) { .mech__row { grid-template-columns: minmax(0, .74fr) repeat(2, minmax(0, 1fr)); column-gap: 16px; } .mech__say h4 { font-size: 1.1rem; } .mech__say p { font-size: .92rem; } .mech .steps__bar { gap: 3px; } .mech .steps__bar li { font-size: .66rem; letter-spacing: -.01em; } }
-@media (max-width: 759px) { .mech__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mech__say { grid-column: 1 / -1; } }  /* text above, the pair still side by side */
-@media (max-width: 559px) { .mech__row { grid-template-columns: minmax(0, 1fr); } }
+.mech .steps + figcaption { margin-top: 4px; font-size: .88rem; line-height: 1.4; }
+.mech .simstep { margin-bottom: 2px; font-size: .97rem; }
+@media (max-width: 860px) {   /* one mechanism per row: its text above, the pair side by side */
+  .mech__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; }
+  .mech__col { grid-row: auto; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--sg); }
+  .mech__say { grid-column: 1 / -1; }
+  .mech__col + .mech__col { padding-top: 24px; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 559px) { .mech__col { grid-template-columns: minmax(0, 1fr); } }
 .simsec__fine { margin-top: 34px; max-width: 62em; }
 @media (max-width: 760px) { .simgrid--3, .simgrid--2 { grid-template-columns: minmax(0, 1fr); } }
 
