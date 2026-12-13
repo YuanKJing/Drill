@@ -148,6 +148,8 @@
         var to = btn.dataset.open;
         var how = still ? 'auto' : 'smooth';
         if (to.charAt(0) === '#') { $(to).scrollIntoView({ behavior: how, block: 'start' }); return; }
+        var tile = $('.tile__btn[data-src="' + to + '"]');  // a simulation tile opens its gallery clip
+        if (tile) { tile.click(); return; }
         var clip = $('.clip[data-src="' + to + '"]');
         if (!clip) return;
         $('#demos').scrollIntoView({ behavior: how, block: 'start' });
@@ -158,7 +160,7 @@
   }
 
   /* ── Local retry clips: loop silently while on screen ── */
-  var retryClips = $$('.retry video, .simsec video');
+  var retryClips = $$('.retry video, .simsec video, .cases video');
   if (retryClips.length && 'IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var seen = new IntersectionObserver(function (entries) {

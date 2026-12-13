@@ -419,6 +419,8 @@ td b { font-weight: 700; }
 
 /* ── Simulation gallery ── */
 .gallery { padding-block: clamp(56px, 7vw, 96px); }
+.cases { margin-top: clamp(48px, 6vw, 76px); }
+.cases .simgrid { padding-top: 24px; border-top: 1px solid var(--rule); }
 .bench { margin-top: clamp(40px, 5vw, 64px); }
 .bench__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
 .bench__head h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.02em; }
