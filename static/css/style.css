@@ -421,10 +421,11 @@ td b { font-weight: 700; }
 .gallery { padding-block: clamp(56px, 7vw, 96px); }
 .cases { margin-top: clamp(48px, 6vw, 76px); }
 .cases .simgrid { padding-top: 24px; border-top: 1px solid var(--rule); }
-.bench { margin-top: clamp(40px, 5vw, 64px); }
-.bench__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
-.bench__head h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.02em; }
-.bench__head p { font-size: .98rem; color: var(--mute); }
+.simbench { margin-top: clamp(40px, 5vw, 64px); }
+.simbench__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.simbench__head h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.02em; }
+.simbench__head p { font-size: .98rem; color: var(--mute); }
+.bench__how { display: block; font-size: .78rem; font-weight: 400; color: var(--mute); }
 .tiles { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 24px 18px; }
 .tile__btn { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: 12px; }
 .tile video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #10131f; border-radius: 12px; box-shadow: var(--shadow); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }

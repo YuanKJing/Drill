@@ -654,8 +654,8 @@
       <p>Programs the coding agent wrote with Drill on RoboTwin 2.0, LIBERO and RoboDojo. Each clip replays an evaluation episode of the submitted program, with no model calls; most tables are cluttered, with random textures and lighting. Clips loop sped up; click one to watch it in real time with the program&rsquo;s evaluation score.</p>
     </div>
 
-    <div class="bench">
-      <div class="bench__head">
+    <div class="simbench">
+      <div class="simbench__head">
         <h3>RoboTwin 2.0</h3>
         <p>16 tasks, one or two arms</p>
       </div>
@@ -775,8 +775,8 @@
       </div>
     </div>
 
-    <div class="bench">
-      <div class="bench__head">
+    <div class="simbench">
+      <div class="simbench__head">
         <h3>LIBERO</h3>
         <p>All 10 LIBERO-10 tasks, one arm</p>
       </div>
@@ -854,8 +854,8 @@
       </div>
     </div>
 
-    <div class="bench">
-      <div class="bench__head">
+    <div class="simbench">
+      <div class="simbench__head">
         <h3>RoboDojo</h3>
         <p>3 tasks, two layouts each</p>
       </div>
@@ -1099,7 +1099,7 @@
     <section class="psec" aria-labelledby="experiments">
       <h2 id="experiments">Experiments</h2>
       <div class="prose">
-        <p>The paper is a Stage 1 report: controlled diagnostics of both mechanisms, plus first end-to-end learning runs. The simulation suite spans 19 tasks of one to seven stages from DexJoCo, RoboTwin 2.0 and RoboDojo. Hanoi7 is a harder version of DexJoCo's bimanual Tower of Hanoi: all seven moves, with the board anywhere in an 18 × 30 cm area.</p>
+        <p>The paper is a Stage 1 report: controlled diagnostics of both mechanisms, plus first end-to-end learning runs. The simulation suite spans 33 tasks of one to ten stages from LIBERO, RoboTwin 2.0, RoboDojo and DexJoCo. Hanoi7 is a harder version of DexJoCo's bimanual Tower of Hanoi: all seven moves, with the board anywhere in an 18 × 30 cm area.</p>
         <p>Drill and the baseline, RAX, learn from scratch with the same coding agent, prompt and demonstrations, at matched budgets. Held-out success is measured on frozen programs with zero model calls, on layouts the agent never saw.</p>
       </div>
     <dl class="evidence">
@@ -1150,38 +1150,41 @@
       </figure>
 
       <figure class="tbl">
-        <figcaption><b>By benchmark.</b> Upper rows: learning from scratch at matched budget (Hanoi7 with Claude at 32 units), time and tokens to submission. Lower rows: frozen Drill programs. Bold marks a value at least 5 points better or 1.5× cheaper.</figcaption>
+        <figcaption><b>By benchmark.</b> Learning from scratch with the same coding agent, prompt and demonstrations at matched budgets; held-out success of the frozen programs, with no model call, on layouts the agent never saw (LIBERO: its 50 official initial states). Mean over tasks of the per-task mean; only tasks run with both methods. Time: first to last model call of a run; tokens per run. Bold marks a value at least 5 points better or 1.5&times; cheaper.</figcaption>
         <div class="tbl__scroll">
           <table class="bench">
             <thead>
-              <tr>
-                <td></td>
-                <th scope="colgroup" colspan="2">RoboTwin 2.0</th>
-                <th scope="colgroup" colspan="2">RoboDojo</th>
-                <th scope="colgroup" colspan="2">Hanoi7</th>
-                <th scope="colgroup" colspan="2">Stack6</th>
-              </tr>
-              <tr class="bench__arms">
-                <td></td>
-                <th scope="col">Drill</th><th scope="col">RAX</th>
-                <th scope="col">Drill</th><th scope="col">RAX</th>
-                <th scope="col">Drill</th><th scope="col">RAX</th>
-                <th scope="col">Drill</th><th scope="col">RAX</th>
-              </tr>
+              <tr><td></td><td></td><td></td><th scope="colgroup" colspan="2">Success (%)</th><th scope="colgroup" colspan="2">Time (h)</th><th scope="colgroup" colspan="2">Tokens (M)</th></tr>
+              <tr class="bench__arms"><td>Benchmark</td><th scope="col">Stages</th><th scope="col">Tasks / runs</th><th scope="col">Drill</th><th scope="col">RAX</th><th scope="col">Drill</th><th scope="col">RAX</th><th scope="col">Drill</th><th scope="col">RAX</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Stages</th><td colspan="2">1–3</td><td colspan="2">3–6</td><td colspan="2">7</td><td colspan="2">6</td></tr>
-              <tr><th scope="row">Tasks / runs</th><td colspan="2">15 / 25</td><td colspan="2">3 / 5</td><td colspan="2">1 / 3</td><td colspan="2">1 / 3</td></tr>
-              <tr><th scope="row">Success (%)</th><td>88.2</td><td>87.4</td><td>84.0</td><td><b>89.9</b></td><td><b>53.9</b></td><td>31.1<sup>a</sup></td><td>98.3</td><td>100.0</td></tr>
-              <tr><th scope="row">Time (h)</th><td>1.3</td><td>1.2</td><td>10.5</td><td>7.5</td><td><b>7.1</b></td><td>17.2<sup>b</sup></td><td><b>2.1</b></td><td>3.6</td></tr>
-              <tr><th scope="row">Tokens (M)</th><td>8.7</td><td>7.7</td><td>11.9</td><td>10.9</td><td><b>156.9</b></td><td>258.8</td><td>24.9</td><td>33.4</td></tr>
-              <tr class="bench__rule"><th scope="row">Local attempt</th><td colspan="2">3.6×<sup>c</sup></td><td colspan="2">–</td><td colspan="2"><b>10.3×</b></td><td colspan="2"><b>5.8×</b></td></tr>
-              <tr><th scope="row">Steps to fix</th><td colspan="2">–</td><td colspan="2">–</td><td colspan="2"><b>3.6×</b></td><td colspan="2"><b>3.1×</b></td></tr>
-              <tr><th scope="row">Recovery, off to on</th><td colspan="2">71.0 to 92.5</td><td colspan="2">–</td><td colspan="2">36.7 to 43.3</td><td colspan="2">–</td></tr>
+              <tr><th scope="row">LIBERO-10<span class="bench__how">with local drilling</span></th><td>1–2</td><td>10 / 20</td><td>97.5</td><td>97.3</td><td>0.6</td><td>0.6</td><td>6.8</td><td>5.8</td></tr>
+              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">template and recovery</span></th><td>1–3</td><td>16 / 33</td><td>90.4</td><td>91.2</td><td>1.2</td><td>1.1</td><td>8.5</td><td>7.4</td></tr>
+              <tr><th scope="row">RoboTwin 2.0, six tasks<span class="bench__how">with local drilling</span></th><td>1–3</td><td>6 / 13</td><td>79.6</td><td><b>89.8</b></td><td>1.1</td><td>1.4</td><td>11.4</td><td>9.6</td></tr>
+              <tr><th scope="row">RoboDojo<span class="bench__how">template and recovery</span></th><td>3–10</td><td>4 / 6<sup>a</sup></td><td><b>85.3</b></td><td>77.9</td><td>9.0</td><td>6.4</td><td>12.6</td><td>12.0</td></tr>
+              <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">with local drilling, Claude</span></th><td>7</td><td>1 / 3</td><td><b>53.9</b></td><td>31.1<sup>b</sup></td><td><b>7.1</b></td><td>17.2<sup>c</sup></td><td><b>156.9</b></td><td>258.8</td></tr>
+              <tr><th scope="row">DexJoCo Stack6</th><td>6</td><td>1 / 3</td><td>98.3</td><td>100.0</td><td><b>2.1</b></td><td>3.6</td><td>24.9</td><td>33.4</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine"><sup>a</sup> One run scored 0%. <sup>b</sup> Active time. <sup>c</sup> <code>put_bottles_dustbin</code>.</p>
+        <p class="fine"><sup>a</sup> RAX: 7 runs. <sup>b</sup> One run scored 0%. <sup>c</sup> Active time. Hanoi7 at a budget of 32 units; LIBERO, RoboTwin and RoboDojo at 16 episodes.</p>
+      </figure>
+
+      <figure class="tbl">
+        <figcaption><b>Frozen Drill programs.</b> Trying the last stage again from its saved state against from the start, robot steps to fix a faulty step from the saved state, and held-out success with in-rollout recovery off and on.</figcaption>
+        <div class="tbl__scroll">
+          <table class="bench">
+            <thead>
+              <tr class="bench__arms"><td>Benchmark</td><th scope="col">Local attempt</th><th scope="col">Steps to fix</th><th scope="col">Recovery, off to on (%)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">RoboTwin 2.0</th><td>3.6&times;<sup>d</sup></td><td>–</td><td>71.0 to 92.5</td></tr>
+              <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.6&times;</b></td><td>36.7 to 43.3</td></tr>
+              <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>3.1&times;</b></td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine"><sup>d</sup> <code>put_bottles_dustbin</code>.</p>
       </figure>
     </div>
 
