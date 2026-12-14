@@ -964,6 +964,53 @@
       </div>
     </div>
 <!-- sim-cases:end -->
+<!-- sim-practice:begin (written by drill-site-build/add_practice.py) -->
+    <div class="cases">
+      <header class="mech__head">
+        <h3>Practise from the saved state</h3>
+        <p class="mech__lead">One LIBERO-10 learning session: put the mug on the plate, then the pudding to its right. A whole run fails at the pudding and knocks the mug over. The next episode restores the state saved after stage 1 (on another layout, mug already on the plate) and tries only the failed step. The first two clips show the same robot time.</p>
+        <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p>
+      </header>
+      <div class="simgrid simgrid--3">
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-start.jpg" src="static/videos/sim/practice-lb-living6-from-start.mp4" aria-label="The whole run, from the start"></video>
+            <span class="rcard__tag simtag--a">From the start</span>
+            <span class="rcard__badge">3×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[3.8, 0, "is-ok", "place_mug · check passed"], [3.8, 1, "is-run", "place_pudding · running"], [8.71, 1, "is-retry", "place_pudding · check failed → try 2 (right 0.1035)"], [11.94, 1, "is-no", "mug knocked off the plate: 1 of 2, run stopped"]]'>
+            <ol class="steps__bar"><li>mug</li><li>pudding</li></ol>
+            <p class="steps__msg">place_mug · running</p>
+          </div>
+          <figcaption><b class="simstep">The whole run, from the start</b>The mug takes the first 11 s; the pudding step fails, and its retry knocks the mug off the plate.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved.jpg" src="static/videos/sim/practice-lb-living6-from-saved.mp4" aria-label="Only the failed step, again and again"></video>
+            <span class="rcard__tag simtag--b">From the saved state</span>
+            <span class="rcard__badge">3×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[5.13, 1, "is-retry", "try 1 failed (1 of 2) → restore, try 2 (right 0.132)"], [9.54, 1, "is-retry", "try 2 failed (0 of 2) → restore, try 3 (right 0.139)"], [11.94, 1, "is-retry", "same robot time: three tries of the failed step"]]'>
+            <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
+            <p class="steps__msg">stage 1 state restored · try 1</p>
+          </div>
+          <figcaption><b class="simstep">Only the failed step, again and again</b>The saved state already has the mug on the plate, so the same time buys three tries.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved-all6.jpg" src="static/videos/sim/practice-lb-living6-from-saved-all6.mp4" aria-label="Until it passes"></video>
+            <span class="rcard__tag simtag--b">From the saved state</span>
+            <span class="rcard__badge">4×</span>
+          </div>
+          <div class="steps" aria-hidden="true" data-track='[[3.85, 1, "is-retry", "try 1 failed (1 of 2) → try 2"], [7.16, 1, "is-retry", "try 2 failed (0 of 2) → try 3"], [9.73, 1, "is-retry", "try 3: check passed, but the mug fell (1 of 2) → try 4, new release height"], [12.12, 1, "is-ok", "try 4 passed (2 of 2)"], [14.35, 1, "is-ok", "try 5 passed (2 of 2)"], [16.73, 1, "is-ok", "try 6 passed (2 of 2): the new values go into the program"]]'>
+            <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
+            <p class="steps__msg">stage 1 state restored · try 1</p>
+          </div>
+          <figcaption><b class="simstep">Until it passes</b>Tries 4 to 6 use a new release height and pass. With it, 11 of 12 whole runs on new layouts pass.</figcaption>
+        </figure>
+      </div>
+    </div>
+<!-- sim-practice:end -->
   </div>
 </section>
 
