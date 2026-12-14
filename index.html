@@ -886,15 +886,15 @@
       <div class="simgrid simgrid--2">
       <figure class="rcard">
         <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-dustbin.jpg" src="static/videos/sim/case-rt-dustbin.mp4" aria-label="A wrong grasp, caught by its check"></video>
-          <span class="rcard__tag">RoboTwin · Throw the bottles away</span>
-          <span class="rcard__badge">3×</span>
+          <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-handover.jpg" src="static/videos/sim/case-rt-handover.mp4" aria-label="A missed grasp, tried again deeper"></video>
+          <span class="rcard__tag">RoboTwin · Hand over the block</span>
+          <span class="rcard__badge">2×</span>
         </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.2, 0, "is-run", "pick1 · running"], [2.43, 0, "is-ok", "pick1 · check passed"], [2.43, 1, "is-run", "place1 · running"], [3.54, 1, "is-ok", "place1 · check passed"], [3.54, 2, "is-run", "pick2 · running"], [6.21, 2, "is-ok", "pick2 · check passed"], [6.21, 3, "is-run", "place2 · running"], [7.3, 3, "is-ok", "place2 · check passed"], [7.3, 4, "is-run", "pick3 · running"], [9.67, 4, "is-retry", "pick3 · check failed → try 2 (body_height 0.108)"], [12.74, 4, "is-ok", "pick3 · check passed on try 2"], [12.74, 5, "is-run", "place3 · running"], [14.97, 5, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pick 1</li><li>place 1</li><li>pick 2</li><li>place 2</li><li>pick 3</li><li>place 3</li></ol>
-          <p class="steps__msg">pick1 · running</p>
+        <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pick · running"], [2.93, 0, "is-retry", "pick · check failed → try 2 (pick_depth 0.036)"], [5.0, 0, "is-ok", "pick · check passed on try 2"], [5.0, 1, "is-run", "present · running"], [5.88, 1, "is-ok", "present · check passed"], [5.88, 2, "is-run", "transfer · running"], [7.6, 2, "is-ok", "transfer · check passed"], [7.6, 3, "is-run", "place · running"], [8.63, 3, "is-ok", "task check passed: success"]]'>
+          <ol class="steps__bar"><li>pick</li><li>present</li><li>transfer</li><li>place</li></ol>
+          <p class="steps__msg">pick · running</p>
         </div>
-        <figcaption><b class="simstep">A wrong grasp, caught by its check</b>For the third bottle the arm goes for the black thermos, knocks it over and comes back empty. The grasp check sees nothing in the gripper; the second try, lower on the body, takes the bottle.</figcaption>
+        <figcaption><b class="simstep">A missed grasp, tried again deeper</b>The first grasp closes on the top of the block and rises without it, so the held check fails. The second try grasps 6 mm deeper; the block is lifted, handed to the other arm and set on the blue pad.</figcaption>
       </figure>
       <figure class="rcard">
         <div class="rcard__media">
