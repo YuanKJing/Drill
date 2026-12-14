@@ -185,9 +185,10 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 
 /* local retry: a label column, then three clips per row */
 .retry { margin-top: clamp(56px, 7vw, 88px); }
-.retry__grid { margin-top: 26px; display: grid; grid-template-columns: minmax(150px, .78fr) repeat(3, minmax(0, 1fr)); gap: 30px clamp(16px, 2vw, 26px); align-items: start; }
+.retry__grid { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); align-items: start; }
 .retry__pill { display: inline-block; padding: .42em 1.05em; font-size: 1.02rem; font-weight: 700; line-height: 1.2; color: #fff; background: var(--ink); border-radius: 999px; }
-.retry__label p { margin-top: 14px; font-size: .95rem; line-height: 1.5; color: var(--mute); }
+.retry__label { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; }
+.retry__label p { flex: 1 1 36ch; max-width: 78ch; font-size: 1.05rem; line-height: 1.65; color: var(--mute); }
 .rcard { margin: 0; min-width: 0; }
 .rcard__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #151821; }
 .rcard__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -445,8 +446,6 @@ td b { font-weight: 700; }
 }
 @media (max-width: 860px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
-  .retry__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .retry__label { grid-column: 1 / -1; }
   .playlist__group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 12px; }
   .playlist__title { grid-column: 1 / -1; }
 }

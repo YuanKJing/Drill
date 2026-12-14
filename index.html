@@ -443,64 +443,35 @@
       </div>
     </div>
 
-    <!-- Local retry: simulation and real robot, three clips each -->
+    <!-- Local retry: one real-robot run in three parts (simulation runs are in the gallery) -->
     <div class="retry" id="local-retry">
       <h2>Local retry</h2>
-      <div class="retry__grid">
-      <div class="retry__label">
-        <span class="retry__pill">Sim demo</span>
-        <p>RoboTwin 2.0. Drill (ours) and RAX get the same coding agent and the same three demonstrations. Scores: final test, mean of 2 runs.</p>
-      </div>
-      <figure class="rcard">
-        <div class="rcard__media rcard__media--soon">
-          <span class="rcard__tag">Stack three blocks</span>
-          <span class="rcard__soon">Simulation video coming soon</span>
-          <span class="rcard__badge">DRILL VS RAX</span>
-        </div>
-        <figcaption>Every stage is checked; a failed stage is retried in place. Drill 99% vs RAX 92%.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media rcard__media--soon">
-          <span class="rcard__tag">Bottles into the dustbin</span>
-          <span class="rcard__soon">Simulation video coming soon</span>
-          <span class="rcard__badge">DRILL VS RAX</span>
-        </div>
-        <figcaption>Failures are fixed inside the episode, without a model call. Drill 85% vs RAX 84%.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media rcard__media--soon">
-          <span class="rcard__tag">Two bottles, both arms</span>
-          <span class="rcard__soon">Simulation video coming soon</span>
-          <span class="rcard__badge">DRILL VS RAX</span>
-        </div>
-        <figcaption>Ready after 5 practice episodes (RAX: 15) on 5.9&nbsp;M tokens (RAX: 10.7&nbsp;M).</figcaption>
-      </figure>
-
       <div class="retry__label">
         <span class="retry__pill">Real demo</span>
-        <p>One run of Drill on a real Piper arm, in three parts. Played at 4×.</p>
+        <p>One run of Drill on a real Piper arm restacking a ring tower, in three parts, played at 4×. When a ring drops, the program picks up again at the step that failed. When a grasp misses, that step is tried again in place, without calling the model, until the tower is restacked. Runs in simulation are in the <a href="#sim">gallery below</a>.</p>
       </div>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
-          <span class="rcard__tag">Failure</span>
-          <span class="rcard__badge">4×</span>
-        </div>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
-          <span class="rcard__tag">Retry in place</span>
-          <span class="rcard__badge">4×</span>
-        </div>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
-          <span class="rcard__tag">Success</span>
-          <span class="rcard__badge">4×</span>
-        </div>
-      </figure>
+      <div class="retry__grid">
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
+            <span class="rcard__tag">Failure</span>
+            <span class="rcard__badge">4×</span>
+          </div>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
+            <span class="rcard__tag">Retry in place</span>
+            <span class="rcard__badge">4×</span>
+          </div>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
+            <span class="rcard__tag">Success</span>
+            <span class="rcard__badge">4×</span>
+          </div>
+        </figure>
       </div>
     </div>
   </div>
