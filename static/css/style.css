@@ -244,11 +244,13 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .steps__legend .is-no { background: var(--no); box-shadow: none; }
 /* mechanism block: one heading, then one column per mechanism, its name and text on top and its two clips below
    (2-2-2: six clips in three columns and two rows; subgrid keeps the text and the clips level across the columns) */
-.mech { margin-top: clamp(48px, 6vw, 76px); --sg: clamp(16px, 2.4vw, 30px); }
+.mech { margin-top: clamp(48px, 6vw, 76px); --sg: clamp(24px, 3.2vw, 44px); }
 .mech__head h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.15; letter-spacing: -.02em; }
 .mech__lead { margin-top: 12px; max-width: 46em; color: var(--mute); }
 .mech__grid { margin-top: 22px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); gap: 18px var(--sg); align-items: start; }
-.mech__col { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; min-width: 0; }
+.mech__col { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; min-width: 0; }
+/* a dark vertical rule in the middle of each column gap */
+.mech__col + .mech__col::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--sg) / -2); width: 1px; background: var(--ink); }
 .mech__say h4 { margin: 0; font-size: 1.16rem; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
 .mech__say p { margin-top: 6px; font-size: .92rem; line-height: 1.45; color: var(--mute); }
 .mech .steps__bar { gap: 3px; }
@@ -261,6 +263,7 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
   .mech__col { grid-row: auto; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--sg); }
   .mech__say { grid-column: 1 / -1; }
   .mech__col + .mech__col { padding-top: 24px; border-top: 1px solid var(--rule); }
+  .mech__col + .mech__col::before { content: none; }
 }
 @media (max-width: 559px) { .mech__col { grid-template-columns: minmax(0, 1fr); } }
 .simsec__fine { margin-top: 34px; max-width: 62em; }
