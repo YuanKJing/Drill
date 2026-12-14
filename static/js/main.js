@@ -148,6 +148,8 @@
         var to = btn.dataset.open;
         var how = still ? 'auto' : 'smooth';
         if (to.charAt(0) === '#') { $(to).scrollIntoView({ behavior: how, block: 'start' }); return; }
+        var tile = $('.tile__btn[data-src="' + to + '"]');  // a simulation tile opens its gallery clip
+        if (tile) { tile.click(); return; }
         var clip = $('.clip[data-src="' + to + '"]');
         if (!clip) return;
         $('#demos').scrollIntoView({ behavior: how, block: 'start' });
@@ -158,7 +160,7 @@
   }
 
   /* ── Local retry clips: loop silently while on screen ── */
-  var retryClips = $$('.retry video, .simsec video');
+  var retryClips = $$('.retry video, .simsec video, .cases video');
   if (retryClips.length && 'IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var seen = new IntersectionObserver(function (entries) {
@@ -199,6 +201,40 @@
     });
   });
   if (zoom) zoom.addEventListener('click', function (e) { if (e.target === zoom || e.target === zoomImg) zoom.close(); });
+
+  /* ── Simulation gallery: tiles loop while on screen (on hover under reduced motion);
+        a click opens the full clip. ── */
+  var tiles = $$('.tile video');
+  var loopOn = function (v) {
+    if (!v.getAttribute('src')) v.src = v.dataset.loop;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  };
+  if (!calm && 'IntersectionObserver' in window) {
+    var tileSeen = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) loopOn(e.target); else e.target.pause(); });
+    }, { rootMargin: '120px 0px' });
+    tiles.forEach(function (v) { tileSeen.observe(v); });
+  } else {
+    tiles.forEach(function (v) {
+      v.parentNode.addEventListener('mouseenter', function () { loopOn(v); });
+      v.parentNode.addEventListener('mouseleave', function () { v.pause(); });
+    });
+  }
+  var watch = $('#watch'), watchVid = $('#watch-video'), watchCap = $('#watch-cap');
+  $$('.tile__btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!watch.showModal) { window.open(b.dataset.src, '_blank'); return; }
+      watchVid.poster = $('video', b).poster;
+      watchVid.src = b.dataset.src;
+      watchCap.textContent = b.dataset.title;
+      watch.showModal();
+      var p = watchVid.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+  if (watch) {
+    watch.addEventListener('close', function () { watchVid.pause(); watchVid.removeAttribute('src'); watchVid.load(); });
+    watch.addEventListener('click', function (e) { if (e.target === watch) watch.close(); });
+  }
 
   /* ── Copy BibTeX ── */
   var copyBtn = $('#bib-copy');
