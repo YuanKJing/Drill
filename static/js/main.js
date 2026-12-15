@@ -109,6 +109,41 @@
     });
   }
 
+  /* ── Tabs (robot, mechanism, example, benchmark): one panel of each tab list is shown ── */
+  function select(tab) {
+    $$('[role="tab"]', tab.parentNode).forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  $$('[role="tablist"]').forEach(function (list) {
+    var tabs = $$('[role="tab"]', list);
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+  });
+  // a link to a panel (from the wall, or #sim-libero in the address) opens it and every panel around it
+  function showPanel(el) {
+    for (; el; el = el.parentElement) {
+      if (el.getAttribute && el.getAttribute('role') === 'tabpanel') {
+        var tab = $('[aria-controls="' + el.id + '"]');
+        if (tab) select(tab);
+      }
+    }
+  }
+  var fromHash = function () { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el) showPanel(el); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
   /* ── Video wall: the 8× clips load and loop only while the wall is on screen.
         A real-robot tile opens its full clip in the player (or jumps to Local retry). ── */
   var wall = $('#wall');
@@ -147,11 +182,12 @@
       btn.addEventListener('click', function () {
         var to = btn.dataset.open;
         var how = still ? 'auto' : 'smooth';
-        if (to.charAt(0) === '#') { $(to).scrollIntoView({ behavior: how, block: 'start' }); return; }
+        if (to.charAt(0) === '#') { showPanel($(to)); $(to).scrollIntoView({ behavior: how, block: 'start' }); return; }
         var tile = $('.tile__btn[data-src="' + to + '"]');  // a simulation tile opens its gallery clip
         if (tile) { tile.click(); return; }
         var clip = $('.clip[data-src="' + to + '"]');
         if (!clip) return;
+        showPanel(clip);
         $('#demos').scrollIntoView({ behavior: how, block: 'start' });
         if (!clip.classList.contains('is-on')) clip.click();
         else if (player && player.paused) playPlayer();
@@ -159,8 +195,8 @@
     });
   }
 
-  /* ── Local retry clips: loop silently while on screen ── */
-  var retryClips = $$('.retry video, .simsec video, .cases video');
+  /* ── Clips with a step bar or a tag: loop silently while on screen (a hidden tab is never on screen) ── */
+  var retryClips = $$('.rcard video');
   if (retryClips.length && 'IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var seen = new IntersectionObserver(function (entries) {
@@ -255,14 +291,18 @@
     });
   }
 
-  /* ── Mark the current section in the contents rail ── */
-  var links = $$('.toc a');
-  if (links.length) {
-    var targets = links.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
+  /* ── Mark the current section in the contents rail and the top bar ── */
+  var spies = [$$('.toc a'), $$('.bar__nav a')].filter(function (l) { return l.length; }).map(function (links) {
+    return { links: links, targets: links.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); }) };
+  });
+  if (spies.length) {
     var mark = function () {
-      var line = window.innerHeight * 0.35, here = 0;
-      targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) here = i; });
-      links.forEach(function (l, i) { l.classList.toggle('is-here', i === here); });
+      var line = window.innerHeight * 0.35;
+      spies.forEach(function (sp) {
+        var here = -1;
+        sp.targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) here = i; });
+        sp.links.forEach(function (l, i) { l.classList.toggle('is-here', i === here); });
+      });
     };
     var ticking = false;
     window.addEventListener('scroll', function () {

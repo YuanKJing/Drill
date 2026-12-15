@@ -18,9 +18,11 @@
   <div class="wrap bar__in">
     <a class="bar__mark" href="#top">Drill</a>
     <nav class="bar__nav" aria-label="Page">
-      <a href="#wall">Watch demos</a>
-      <a href="#sim-demos">Simulation</a>
-      <a href="#abstract">Read the article</a>
+      <a href="#demos">Real robots</a>
+      <a href="#how">How it works</a>
+      <a href="#sim">Simulation</a>
+      <a href="#experiments">Results</a>
+      <a href="#abstract">Paper</a>
     </nav>
   </div>
 </header>
@@ -132,7 +134,7 @@
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/dj-result-hanoi.jpg" data-src="static/videos/wall/dj-result-hanoi.mp4" aria-hidden="true"></video>
-        <button type="button" class="wt__cap" data-open="#sim-demos" aria-label="Watch Tower of Hanoi, two hands in full">Tower of Hanoi, two hands</button>
+        <button type="button" class="wt__cap" data-open="#sim-dexjoco" aria-label="Watch Tower of Hanoi, two hands in full">Tower of Hanoi, two hands</button>
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/rd-stack_bowls_random.jpg" data-src="static/videos/wall/rd-stack_bowls_random.mp4" aria-hidden="true"></video>
@@ -140,7 +142,7 @@
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/dj-mech-retry.jpg" data-src="static/videos/wall/dj-mech-retry.mp4" aria-hidden="true"></video>
-        <button type="button" class="wt__cap" data-open="#sim-demos" aria-label="Watch A retry in place in full">A retry in place</button>
+        <button type="button" class="wt__cap" data-open="#sim-dexjoco" aria-label="Watch A retry in place in full">A retry in place</button>
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/rd-stack_blocks_random-2.jpg" data-src="static/videos/wall/rd-stack_blocks_random-2.mp4" aria-hidden="true"></video>
@@ -148,7 +150,7 @@
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/dj-result-cook.jpg" data-src="static/videos/wall/dj-result-cook.mp4" aria-hidden="true"></video>
-        <button type="button" class="wt__cap" data-open="#sim-demos" aria-label="Watch Heat the food, pack it in full">Heat the food, pack it</button>
+        <button type="button" class="wt__cap" data-open="#sim-dexjoco" aria-label="Watch Heat the food, pack it in full">Heat the food, pack it</button>
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/rd-build_tower.jpg" data-src="static/videos/wall/rd-build_tower.mp4" aria-hidden="true"></video>
@@ -266,7 +268,7 @@
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/dj-result-stack.jpg" data-src="static/videos/wall/dj-result-stack.mp4" aria-hidden="true"></video>
-        <button type="button" class="wt__cap" data-open="#sim-demos" aria-label="Watch Stack six blocks in full">Stack six blocks</button>
+        <button type="button" class="wt__cap" data-open="#sim-dexjoco" aria-label="Watch Stack six blocks in full">Stack six blocks</button>
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/rd-stack_blocks_random.jpg" data-src="static/videos/wall/rd-stack_blocks_random.mp4" aria-hidden="true"></video>
@@ -274,7 +276,7 @@
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/dj-mech-whole.jpg" data-src="static/videos/wall/dj-mech-whole.mp4" aria-hidden="true"></video>
-        <button type="button" class="wt__cap" data-open="#sim-demos" aria-label="Watch The whole run in full">The whole run</button>
+        <button type="button" class="wt__cap" data-open="#sim-dexjoco" aria-label="Watch The whole run in full">The whole run</button>
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/rd-build_tower-2.jpg" data-src="static/videos/wall/rd-build_tower-2.mp4" aria-hidden="true"></video>
@@ -282,7 +284,7 @@
       </figure>
       <figure class="wt wt--r2" style="--r:2">
         <video muted loop playsinline preload="none" poster="static/images/wall/dj-mech-start.jpg" data-src="static/videos/wall/dj-mech-start.mp4" aria-hidden="true"></video>
-        <button type="button" class="wt__cap" data-open="#sim-demos" aria-label="Watch Practice from the start in full">Practice from the start</button>
+        <button type="button" class="wt__cap" data-open="#sim-dexjoco" aria-label="Watch Practice from the start in full">Practice from the start</button>
       </figure>
       <figure class="wt wt--r3" style="--r:3">
         <video muted loop playsinline preload="none" poster="static/images/wall/rt-pick_dual_bottles.jpg" data-src="static/videos/wall/rt-pick_dual_bottles.mp4" aria-hidden="true"></video>
@@ -325,10 +327,27 @@
 </section>
 
 <!-- ───────────── Real robot ───────────── -->
+<!-- ───────────── In short ───────────── -->
+<section class="brief" aria-labelledby="brief">
+  <div class="wrap brief__in">
+    <div class="brief__say">
+      <p class="eyebrow" id="brief">In short</p>
+      <p class="brief__lead">Not every trial deserves a token.</p>
+      <p>Coding agents learn robot programs by trial and error. On a long staged task, every trial replays the whole episode, and every failure goes back to the model. Drill fixes each failure at the smallest scope that can fix it: a missed grasp is tried again in place, without calling the model, and an edited stage is retested from a saved state instead of from the start.</p>
+      <p class="brief__links"><a href="#how">How it works</a><a href="#experiments">Results</a></p>
+    </div>
+    <dl class="brief__nums">
+      <div><dt>10.3×</dt><dd>faster back at move 7 of Hanoi7 from a saved state than from the start</dd></div>
+      <div><dt>83.9 <span class="to">to</span> 90.6%</dt><dd>held-out success on all 16 RoboTwin tasks with in-rollout recovery switched on</dd></div>
+      <div><dt>5.8×</dt><dd>less wall time than RAX to learn Hanoi7, with 3.2× fewer tokens</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="theater" aria-labelledby="demos">
   <div class="wrap">
     <header class="demo-head">
-      <h2 id="demos">Real-robot demos</h2>
+      <div><p class="eyebrow">On real robots</p><h2 id="demos">Real-robot demos</h2></div>
       <div class="speed" id="player-speed" role="group" aria-label="Playback speed">
         <button type="button" data-speed="1" aria-pressed="true">1×</button>
         <button type="button" data-speed="2" aria-pressed="false">2×</button>
@@ -348,8 +367,11 @@
       </figure>
 
       <nav class="playlist" aria-label="Videos">
-        <div class="playlist__group">
-          <h3 class="playlist__title">Dual-arm Piper</h3>
+        <div class="seg" role="tablist" aria-label="Robot">
+          <button type="button" role="tab" id="tab-piper" aria-controls="rail-piper" aria-selected="true">Piper arms <span>7</span></button>
+          <button type="button" role="tab" id="tab-hands" aria-controls="rail-hands" aria-selected="false" tabindex="-1">Dexterous hands <span>5</span></button>
+        </div>
+        <div class="playlist__group" id="rail-piper" role="tabpanel" aria-labelledby="tab-piper">
           <button type="button" class="clip is-on" aria-current="true"
                 data-src="static/videos/hanoi-rollout-layout.mp4"
                 data-src4x="static/videos/hanoi-rollout-layout-4x.mp4"
@@ -429,152 +451,108 @@
             </span>
           </button>
         </div>
+        <div class="playlist__group" id="rail-hands" role="tabpanel" aria-labelledby="tab-hands" hidden>
+          <button type="button" class="clip"
+                data-src="static/videos/table-to-box-hand-types.mp4"
+                data-poster="static/images/poster-table-to-box-hand-types.jpg"
+                data-title="Clearing the table"
+                data-text="Snack bag and cube, a hand type for each.">
+            <img src="static/images/poster-table-to-box-hand-types.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Clearing the table</span>
+              <span class="clip__time">1:29</span>
+            </span>
+          </button>
+          <button type="button" class="clip"
+                data-src="static/videos/bottle-into-box-hand-change.mp4"
+                data-poster="static/images/poster-bottle-into-box-hand-change.jpg"
+                data-title="Changing the hand type"
+                data-text="Two misses, then Tripod puts the bottle in.">
+            <img src="static/images/poster-bottle-into-box-hand-change.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Changing the hand type</span>
+              <span class="clip__time">2:17</span>
+            </span>
+          </button>
+          <button type="button" class="clip"
+                data-src="static/videos/cola-into-box-between-bottles.mp4"
+                data-poster="static/images/poster-cola-into-box-between-bottles.jpg"
+                data-title="Between the bottles"
+                data-text="Cola can out from between three bottles.">
+            <img src="static/images/poster-cola-into-box-between-bottles.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Between the bottles</span>
+              <span class="clip__time">0:43</span>
+            </span>
+          </button>
+          <button type="button" class="clip"
+                data-src="static/videos/cola-into-box-replan.mp4"
+                data-poster="static/images/poster-cola-into-box-replan.jpg"
+                data-title="Replanning after two misses"
+                data-text="Two misses, a reset, then a new plan gets the can in.">
+            <img src="static/images/poster-cola-into-box-replan.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Replanning after two misses</span>
+              <span class="clip__time">1:41</span>
+            </span>
+          </button>
+          <button type="button" class="clip"
+                data-src="static/videos/small-into-box-over-budget.mp4"
+                data-poster="static/images/poster-small-into-box-over-budget.jpg"
+                data-title="Two objects, one over budget"
+                data-text="The pill bottle goes in; the cap runs out of budget.">
+            <img src="static/images/poster-small-into-box-over-budget.jpg" alt="" loading="lazy" width="160" height="90">
+            <span class="clip__body">
+              <span class="clip__title">Two objects, one over budget</span>
+              <span class="clip__time">4:52</span>
+            </span>
+          </button>
+        </div>
       </nav>
     </div>
 
-    <!-- Dexterous hands: five clips outside the playlist, three on top and two below -->
-    <div class="dex" id="dexterous-hands">
-      <h2>Dexterous hands</h2>
-      <div class="dex__grid">
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-table-to-box-hand-types.jpg"
-                   src="static/videos/table-to-box-hand-types.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h3>Clearing the table</h3>
-            <p>Snack bag and cube, a hand type for each.</p>
-          </div>
-        </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-2" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-bottle-into-box-hand-change.jpg"
-                   src="static/videos/bottle-into-box-hand-change.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h3>Changing the hand type</h3>
-            <p>Two misses, then Tripod puts the bottle in.</p>
-          </div>
-        </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-3" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-cola-into-box-between-bottles.jpg"
-                   src="static/videos/cola-into-box-between-bottles.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h3>Between the bottles</h3>
-            <p>Cola can out from between three bottles.</p>
-          </div>
-        </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-4" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-cola-into-box-replan.jpg"
-                   src="static/videos/cola-into-box-replan.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h3>Replanning after two misses</h3>
-            <p>Two misses, a reset, then a new plan gets the can in.</p>
-          </div>
-        </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-5" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-small-into-box-over-budget.jpg"
-                   src="static/videos/small-into-box-over-budget.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h3>Two objects, one over budget</h3>
-            <p>The pill bottle goes in; the cap runs out of budget.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Local retry: one real-robot run in three parts (simulation runs are in the gallery) -->
-    <div class="retry" id="local-retry">
-      <h2>Local retry</h2>
-      <div class="retry__label">
-        <span class="retry__pill">Real demo</span>
-        <p>One run of Drill on a real Piper arm restacking a ring tower, in three parts, played at 4×. When a ring drops, the program picks up again at the step that failed. When a grasp misses, that step is tried again in place, without calling the model, until the tower is restacked. Runs in simulation are in the <a href="#sim">gallery below</a>.</p>
-      </div>
-      <div class="retry__grid">
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
-            <span class="rcard__tag">Failure</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
-            <span class="rcard__tag">Retry in place</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
-            <span class="rcard__tag">Success</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-        </figure>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- sim-demos:begin (first written by build_site_sim.py; the mechanism block below was re-laid out and reworded by hand on 2026-12-11, and set as three columns of two clips on 2026-12-13) -->
-<section class="simsec" aria-labelledby="sim-demos">
+<!-- ───────────── How it works: one explainer (the clips were three blocks until 2026-12-15) ───────────── -->
+<section class="how" aria-labelledby="how">
   <div class="wrap">
-    <header class="simsec__head">
-      <h2 id="sim-demos">Learned in simulation</h2>
-      <p>DexJoCo, two arms with dexterous hands. Each clip in this row is the program a coding agent wrote with Drill, running frozen on a layout it never saw.</p>
+    <header class="sec-head">
+      <div><p class="eyebrow">How it works</p><h2 id="how">Each failure is fixed where it happens</h2></div>
+      <p>The agent writes the task as a program of steps, each ending in a check written as code. When a check fails, Drill re-runs only what that failure needs. Pick a mechanism, then an example; the bar under each clip follows the program.</p>
     </header>
-
-    <div class="simgrid simgrid--3">
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/result-hanoi.jpg" src="static/videos/sim/result-hanoi.mp4" aria-label="Tower of Hanoi, the submitted program on an evaluation layout"></video>
-          <span class="rcard__tag">Tower of Hanoi</span>
-          <span class="rcard__badge">16×</span>
-        </div>
-        <figcaption>Seven moves in a row. The board moves and turns on every layout.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/result-stack.jpg" src="static/videos/sim/result-stack.mp4" aria-label="Block stacking, the submitted program on an evaluation layout"></video>
-          <span class="rcard__tag">Block stacking</span>
-          <span class="rcard__badge">24×</span>
-        </div>
-        <figcaption>Six cubes, fixed colour order. No demonstration was given.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/result-cook.jpg" src="static/videos/sim/result-cook.mp4" aria-label="Cook and pack, the submitted program on an evaluation layout"></video>
-          <span class="rcard__tag">Cook and pack</span>
-          <span class="rcard__badge">8×</span>
-        </div>
-        <figcaption>Microwave the hot dog, pack the box, lift the basket by its handle.</figcaption>
-      </figure>
+    <div class="mtabs" role="tablist" aria-label="Mechanism">
+      <button type="button" role="tab" class="mtab mtab--retry" id="mtab-retry" aria-controls="mp-retry" aria-selected="true">
+        <span class="mtab__n">1</span>
+        <span class="mtab__name">Retry in place</span>
+        <span class="mtab__say">A failed step is tried again in the same run, until its tries run out.</span>
+        <span class="mtab__cost">No model call</span>
+      </button>
+      <button type="button" role="tab" class="mtab mtab--drill" id="mtab-drill" aria-controls="mp-drill" aria-selected="false" tabindex="-1">
+        <span class="mtab__n">2</span>
+        <span class="mtab__name">Practise from the failed step</span>
+        <span class="mtab__say">Every passed step saves its end state, so the next run starts at the step that failed.</span>
+        <span class="mtab__cost">A model call for the edit</span>
+      </button>
+      <button type="button" role="tab" class="mtab mtab--whole" id="mtab-whole" aria-controls="mp-whole" aria-selected="false" tabindex="-1">
+        <span class="mtab__n">3</span>
+        <span class="mtab__name">Then pass the whole task</span>
+        <span class="mtab__say">A part can be practised alone, but a fix counts only once the whole program passes on a new layout.</span>
+        <span class="mtab__cost">A model call for the fix</span>
+      </button>
     </div>
-
-    <div class="mech">
-      <header class="mech__head">
-        <h3>Each failure is fixed where it happens</h3>
-        <p class="mech__lead">The agent writes the task as a program of steps, each ending in a check written as code. The bar under each clip follows that program.</p>
-        <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p>
-      </header>
-      <div class="mech__grid">
-        <div class="mech__col">
-          <div class="mech__say">
-            <h4>Retry in place</h4>
-            <p>A failed step is tried again in the same run, without calling the model, until its tries run out.</p>
-          </div>
+    <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p>
+    <div class="mstage">
+    <div class="mpanel" id="mp-retry" role="tabpanel" aria-labelledby="mtab-retry">
+      <div class="chips" role="tablist" aria-label="Example">
+        <button type="button" role="tab" id="chip-retry-hanoi" aria-controls="ex-retry-hanoi" aria-selected="true">DexJoCo · Hanoi</button>
+        <button type="button" role="tab" id="chip-retry-rt" aria-controls="ex-retry-rt" aria-selected="false" tabindex="-1">RoboTwin 2.0</button>
+        <button type="button" role="tab" id="chip-retry-lb" aria-controls="ex-retry-lb" aria-selected="false" tabindex="-1">LIBERO</button>
+        <button type="button" role="tab" id="chip-retry-real" aria-controls="ex-retry-real" aria-selected="false" tabindex="-1">Real arm</button>
+      </div>
+      <div class="ex" id="ex-retry-hanoi" role="tabpanel" aria-labelledby="chip-retry-hanoi">
+        <p class="ex__note">From a learning session, run again from the logged program.</p>
+        <div class="simgrid simgrid--2">
           <figure class="rcard">
             <div class="rcard__media">
               <video muted loop playsinline preload="none" poster="static/images/sim/mech-retry.jpg" src="static/videos/sim/mech-retry.mp4" aria-label="A failed check passes on the second try"></video>
@@ -600,11 +578,101 @@
             <figcaption><b class="simstep">Stops when the tries run out</b>Three more tries fail; the run ends at move 4.</figcaption>
           </figure>
         </div>
-        <div class="mech__col">
-          <div class="mech__say">
-            <h4>Practise from the failed step</h4>
-            <p>Every passed step saves its end state, so the next run can start at move 4 instead of move 1. Both clips: same layout, same robot time.</p>
-          </div>
+      </div>
+      <div class="ex" id="ex-retry-rt" role="tabpanel" aria-labelledby="chip-retry-rt" hidden>
+        <p class="ex__note">The submitted program on an evaluation layout. A failed check is tried again in place, without calling the model.</p>
+        <div class="simgrid simgrid--2">
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-handover.jpg" src="static/videos/sim/case-rt-handover.mp4" aria-label="A missed grasp, tried again deeper"></video>
+              <span class="rcard__tag">RoboTwin · Hand over the block</span>
+              <span class="rcard__badge">2×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pick · running"], [2.93, 0, "is-retry", "pick · check failed → try 2 (pick_depth 0.036)"], [5.0, 0, "is-ok", "pick · check passed on try 2"], [5.0, 1, "is-run", "present · running"], [5.88, 1, "is-ok", "present · check passed"], [5.88, 2, "is-run", "transfer · running"], [7.6, 2, "is-ok", "transfer · check passed"], [7.6, 3, "is-run", "place · running"], [8.63, 3, "is-ok", "task check passed: success"]]'>
+              <ol class="steps__bar"><li>pick</li><li>present</li><li>transfer</li><li>place</li></ol>
+              <p class="steps__msg">pick · running</p>
+            </div>
+            <figcaption><b class="simstep">A missed grasp, tried again deeper</b>The first grasp closes on the top of the block and rises without it, so the held check fails. The second try grasps 6 mm deeper; the block is lifted, handed to the other arm and set on the blue pad.</figcaption>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-blocks.jpg" src="static/videos/sim/case-rt-blocks.mp4" aria-label="Two more tries for one placement"></video>
+              <span class="rcard__tag">RoboTwin · Stack three blocks</span>
+              <span class="rcard__badge">3×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[0.2, 0, "is-run", "pick_red · running"], [1.48, 0, "is-ok", "pick_red · check passed"], [1.48, 1, "is-run", "place_red · running"], [3.41, 1, "is-ok", "place_red · check passed"], [3.41, 2, "is-run", "pick_green · running"], [4.61, 2, "is-ok", "pick_green · check passed"], [4.61, 3, "is-run", "place_green · running"], [6.44, 3, "is-retry", "place_green · check failed → try 2 (lift 0.157)"], [9.4, 3, "is-retry", "place_green · check failed → try 3 (lift 0.145)"], [12.31, 3, "is-ok", "place_green · check passed on try 3"], [12.31, 4, "is-run", "pick_blue · running"], [13.46, 4, "is-ok", "pick_blue · check passed"], [13.46, 5, "is-run", "place_blue · running"], [14.32, 5, "is-ok", "task check passed: success"]]'>
+              <ol class="steps__bar"><li>pick red</li><li>place red</li><li>pick green</li><li>place green</li><li>pick blue</li><li>place blue</li></ol>
+              <p class="steps__msg">pick_red · running</p>
+            </div>
+            <figcaption><b class="simstep">Two more tries for one placement</b>The green block lands, but its placement check fails twice. The program lifts the block and sets it down again, with a lower lift each time, and the third try passes.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="ex" id="ex-retry-lb" role="tabpanel" aria-labelledby="chip-retry-lb" hidden>
+        <p class="ex__note">The submitted program on an evaluation layout. A failed check is tried again in place, without calling the model.</p>
+        <div class="simgrid simgrid--2">
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/case-lb-drawer.jpg" src="static/videos/sim/case-lb-drawer.mp4" aria-label="A missed grasp, tried again wider"></video>
+              <span class="rcard__tag">LIBERO · Bowl into the drawer</span>
+              <span class="rcard__badge">2×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pick · running"], [2.7, 0, "is-retry", "pick · check failed → try 2 (rim 0.0375)"], [6.4, 0, "is-ok", "pick · check passed on try 2"], [6.4, 1, "is-run", "place · running"], [9.7, 1, "is-ok", "place · check passed"], [9.7, 2, "is-run", "push · running"], [11.95, 2, "is-ok", "task check passed: success"]]'>
+              <ol class="steps__bar"><li>pick</li><li>place</li><li>push</li></ol>
+              <p class="steps__msg">pick · running</p>
+            </div>
+            <figcaption><b class="simstep">A missed grasp, tried again wider</b>The gripper closes on the bowl&#x27;s rim and rises without it, so the held check fails. The second try grasps 4.5 mm further out; the bowl goes into the drawer and the drawer is pushed shut.</figcaption>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/case-lb-microwave.jpg" src="static/videos/sim/case-lb-microwave.mp4" aria-label="Left short of the microwave"></video>
+              <span class="rcard__tag">LIBERO · Mug into the microwave</span>
+              <span class="rcard__badge">2×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pickup · running"], [2.72, 0, "is-ok", "pickup · check passed"], [2.72, 1, "is-run", "place · running"], [5.72, 1, "is-retry", "place · check failed → try 2 (release_z 1.03)"], [10.12, 1, "is-ok", "place · check passed on try 2"], [10.12, 2, "is-run", "close · running"], [13.07, 2, "is-ok", "task check passed: success"]]'>
+              <ol class="steps__bar"><li>pickup</li><li>place</li><li>close</li></ol>
+              <p class="steps__msg">pickup · running</p>
+            </div>
+            <figcaption><b class="simstep">Left short of the microwave</b>The first placement leaves the mug at the microwave&#x27;s opening, short of the inside, so the placement check fails. The second try releases it 7 mm higher; the mug goes in and the door is closed.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="ex" id="ex-retry-real" role="tabpanel" aria-labelledby="chip-retry-real" hidden>
+        <p class="ex__note">One run of Drill on a real Piper arm restacking a ring tower, in three parts, played at 4×. When a ring drops, the program picks up again at the step that failed. When a grasp misses, that step is tried again in place, without calling the model, until the tower is restacked.</p>
+        <div class="simgrid simgrid--3">
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
+              <span class="rcard__tag">Failure</span>
+              <span class="rcard__badge">4×</span>
+            </div>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
+              <span class="rcard__tag">Retry in place</span>
+              <span class="rcard__badge">4×</span>
+            </div>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
+              <span class="rcard__tag">Success</span>
+              <span class="rcard__badge">4×</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="mpanel" id="mp-drill" role="tabpanel" aria-labelledby="mtab-drill" hidden>
+      <div class="chips" role="tablist" aria-label="Example">
+        <button type="button" role="tab" id="chip-drill-hanoi" aria-controls="ex-drill-hanoi" aria-selected="true">DexJoCo · Hanoi</button>
+        <button type="button" role="tab" id="chip-drill-lb" aria-controls="ex-drill-lb" aria-selected="false" tabindex="-1">LIBERO-10</button>
+        <button type="button" role="tab" id="chip-drill-rt" aria-controls="ex-drill-rt" aria-selected="false" tabindex="-1">RoboTwin 2.0</button>
+      </div>
+      <div class="ex" id="ex-drill-hanoi" role="tabpanel" aria-labelledby="chip-drill-hanoi">
+        <p class="ex__note">Both clips: same layout, same robot time.</p>
+        <div class="simgrid simgrid--2">
           <figure class="rcard">
             <div class="rcard__media">
               <video muted loop playsinline preload="none" poster="static/images/sim/mech-start.jpg" src="static/videos/sim/mech-start.mp4" aria-label="From the start"></video>
@@ -630,11 +698,81 @@
             <figcaption><b class="simstep">Works on what failed</b>The same time goes to moves 4 and 5.</figcaption>
           </figure>
         </div>
-        <div class="mech__col">
-          <div class="mech__say">
-            <h4>Then pass the whole task</h4>
-            <p>A part can be practised alone, but a fix counts only once the whole program passes on a new layout.</p>
-          </div>
+      </div>
+      <div class="ex" id="ex-drill-lb" role="tabpanel" aria-labelledby="chip-drill-lb" hidden>
+        <p class="ex__note"><b>LIBERO-10</b> · put the mug on the plate, then the pudding to its right. A whole run fails at the pudding and knocks the mug over; the next episode restores the state saved after stage 1 (on another layout) and tries only the failed step.</p>
+        <div class="simgrid simgrid--3">
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-start.jpg" src="static/videos/sim/practice-lb-living6-from-start.mp4" aria-label="The whole run, from the start"></video>
+              <span class="rcard__tag simtag--a">From the start</span>
+              <span class="rcard__badge">3×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[3.8, 0, "is-ok", "place_mug · check passed"], [3.8, 1, "is-run", "place_pudding · running"], [8.71, 1, "is-retry", "place_pudding · check failed → try 2 (right 0.1035)"], [11.94, 1, "is-no", "mug knocked off the plate: 1 of 2, run stopped"]]'>
+              <ol class="steps__bar"><li>mug</li><li>pudding</li></ol>
+              <p class="steps__msg">place_mug · running</p>
+            </div>
+            <figcaption><b class="simstep">The whole run, from the start</b>The mug takes the first 11 s; the pudding step fails, and its retry knocks the mug off the plate.</figcaption>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved.jpg" src="static/videos/sim/practice-lb-living6-from-saved.mp4" aria-label="Only the failed step, again and again"></video>
+              <span class="rcard__tag simtag--b">From the saved state</span>
+              <span class="rcard__badge">3×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[5.13, 1, "is-retry", "try 1 failed (1 of 2) → restore, try 2 (right 0.132)"], [9.54, 1, "is-retry", "try 2 failed (0 of 2) → restore, try 3 (right 0.139)"], [11.94, 1, "is-retry", "same robot time: three tries of the failed step"]]'>
+              <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
+              <p class="steps__msg">stage 1 state restored · try 1</p>
+            </div>
+            <figcaption><b class="simstep">Only the failed step, again and again</b>The saved state already has the mug on the plate, so the same time buys three tries.</figcaption>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved-all6.jpg" src="static/videos/sim/practice-lb-living6-from-saved-all6.mp4" aria-label="Until it passes"></video>
+              <span class="rcard__tag simtag--b">From the saved state</span>
+              <span class="rcard__badge">4×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[3.85, 1, "is-retry", "try 1 failed (1 of 2) → try 2"], [7.16, 1, "is-retry", "try 2 failed (0 of 2) → try 3"], [9.73, 1, "is-retry", "try 3: check passed, but the mug fell (1 of 2) → try 4, new release height"], [12.12, 1, "is-ok", "try 4 passed (2 of 2)"], [14.35, 1, "is-ok", "try 5 passed (2 of 2)"], [16.73, 1, "is-ok", "try 6 passed (2 of 2): the new values go into the program"]]'>
+              <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
+              <p class="steps__msg">stage 1 state restored · try 1</p>
+            </div>
+            <figcaption><b class="simstep">Until it passes</b>Tries 4 to 6 use a new release height and pass. With it, 11 of 12 whole runs on new layouts pass.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="ex" id="ex-drill-rt" role="tabpanel" aria-labelledby="chip-drill-rt" hidden>
+        <p class="ex__note"><b>RoboTwin 2.0</b> · stand the mug up at the table centre, then hang it on the rack. A whole run fails at the hanging step; the system then starts a practice of that step from states saved after stage 1 on other layouts.</p>
+        <div class="simgrid simgrid--2">
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/practice-rt-hanging_mug-from-start.jpg" src="static/videos/sim/practice-rt-hanging_mug-from-start.mp4" aria-label="The whole run, from the start"></video>
+              <span class="rcard__tag simtag--a">From the start</span>
+              <span class="rcard__badge">2×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[4.82, 0, "is-ok", "stage_mug · check passed"], [4.82, 1, "is-run", "thread_handle · running"], [6.78, 1, "is-no", "thread_handle · failed: the rack estimate was a pump dispenser"], [7.85, 1, "is-no", "the mug ends on its side: 0 of 1, run stopped"]]'>
+              <ol class="steps__bar"><li class="is-run">stage mug</li><li>hang mug</li></ol>
+              <p class="steps__msg">stage_mug · running</p>
+            </div>
+            <figcaption><b class="simstep">The whole run, from the start</b>Stage 1 stands the mug up in 9 s. Hanging it fails: the rack estimate was the top of a pump dispenser, and the mug ends on its side.</figcaption>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/sim/practice-rt-hanging_mug-from-saved.jpg" src="static/videos/sim/practice-rt-hanging_mug-from-saved.mp4" aria-label="Only the failed step, from the saved state"></video>
+              <span class="rcard__tag simtag--b">From the saved state</span>
+              <span class="rcard__badge">2×</span>
+            </div>
+            <div class="steps" aria-hidden="true" data-track='[[5.57, 1, "is-ok", "try 1 passed (1 of 1) → restore, try 2"], [5.6, 1, "is-run", ""], [7.8, 1, "is-run", "same robot time: the failed step already passed"]]'>
+              <ol class="steps__bar"><li class="is-saved">stage mug</li><li class="is-run">hang mug</li></ol>
+              <p class="steps__msg">stage 1 state restored · try 1</p>
+            </div>
+            <figcaption><b class="simstep">Only the failed step, from the saved state</b>The system starts the practice itself, after the agent fixed the rack detector. Each try restores a state saved after stage 1 and runs only the hanging step. In the session 10 of 16 tries pass, and the next two whole runs pass.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="mpanel" id="mp-whole" role="tabpanel" aria-labelledby="mtab-whole" hidden>
+      <div class="ex" id="ex-whole" role="tabpanel" aria-labelledby="chip-whole">
+        <div class="simgrid simgrid--2">
           <figure class="rcard">
             <div class="rcard__media">
               <video muted loop playsinline preload="none" poster="static/images/sim/mech-part.jpg" src="static/videos/sim/mech-part.mp4" aria-label="One part of the program runs alone"></video>
@@ -662,25 +800,55 @@
         </div>
       </div>
     </div>
-
-    <p class="fine simsec__fine">One learning session per task. Top row: the recorded evaluation of the submitted program, no model call. Practice clips: runs of those sessions, run again from the logged program version, layout and object poses to render them sharper; every step result equals the session&rsquo;s log.</p>
+    </div>
+    <p class="fine how__fine">Simulation clips come from one learning session per task, run again from the logged program version, layout and object poses to render them sharper; every step result equals the session&rsquo;s log. RoboTwin and LIBERO retries are evaluation episodes of the submitted programs.</p>
   </div>
 </section>
-<!-- sim-demos:end -->
 
-<!-- ───────────── Simulation ───────────── -->
+<!-- ───────────── Simulation gallery: one tab per benchmark ───────────── -->
 <section class="gallery" aria-labelledby="sim">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="sim">Simulation gallery</h2>
-      <p>Programs the coding agent wrote with Drill on RoboTwin 2.0, LIBERO and RoboDojo. Each clip replays an evaluation episode of the submitted program, with no model calls; most tables are cluttered, with random textures and lighting. Clips loop sped up; click one to watch it in real time with the program&rsquo;s evaluation score.</p>
+      <div><p class="eyebrow">In simulation</p><h2 id="sim">Simulation gallery</h2></div>
+      <p>Programs the coding agent wrote with Drill on DexJoCo, RoboTwin 2.0, LIBERO and RoboDojo. Each clip replays an evaluation episode of the submitted program, with no model calls; most tables are cluttered, with random textures and lighting. Clips loop sped up; click a tile to watch it in real time with the program&rsquo;s evaluation score.</p>
     </div>
-
-    <div class="simbench">
-      <div class="simbench__head">
-        <h3>RoboTwin 2.0</h3>
-        <p>16 tasks, one or two arms</p>
+    <div class="seg seg--bench" role="tablist" aria-label="Benchmark">
+        <button type="button" role="tab" id="btab-dexjoco" aria-controls="sim-dexjoco" aria-selected="true">DexJoCo <span>3</span></button>
+        <button type="button" role="tab" id="btab-robotwin" aria-controls="sim-robotwin" aria-selected="false" tabindex="-1">RoboTwin 2.0 <span>16</span></button>
+        <button type="button" role="tab" id="btab-libero" aria-controls="sim-libero" aria-selected="false" tabindex="-1">LIBERO <span>10</span></button>
+        <button type="button" role="tab" id="btab-robodojo" aria-controls="sim-robodojo" aria-selected="false" tabindex="-1">RoboDojo <span>6</span></button>
+    </div>
+    <div class="simbench" id="sim-dexjoco" role="tabpanel" aria-labelledby="btab-dexjoco">
+      <p class="simbench__note">Two arms with dexterous hands. Each clip is the program a coding agent wrote with Drill, running frozen on a layout it never saw.</p>
+      <div class="simgrid simgrid--3">
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/result-hanoi.jpg" src="static/videos/sim/result-hanoi.mp4" aria-label="Tower of Hanoi, the submitted program on an evaluation layout"></video>
+            <span class="rcard__tag">Tower of Hanoi</span>
+            <span class="rcard__badge">16×</span>
+          </div>
+          <figcaption>Seven moves in a row. The board moves and turns on every layout.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/result-stack.jpg" src="static/videos/sim/result-stack.mp4" aria-label="Block stacking, the submitted program on an evaluation layout"></video>
+            <span class="rcard__tag">Block stacking</span>
+            <span class="rcard__badge">24×</span>
+          </div>
+          <figcaption>Six cubes, fixed colour order. No demonstration was given.</figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="rcard__media">
+            <video muted loop playsinline preload="none" poster="static/images/sim/result-cook.jpg" src="static/videos/sim/result-cook.mp4" aria-label="Cook and pack, the submitted program on an evaluation layout"></video>
+            <span class="rcard__tag">Cook and pack</span>
+            <span class="rcard__badge">8×</span>
+          </div>
+          <figcaption>Microwave the hot dog, pack the box, lift the basket by its handle.</figcaption>
+        </figure>
       </div>
+    </div>
+    <div class="simbench" id="sim-robotwin" role="tabpanel" aria-labelledby="btab-robotwin" hidden>
+      <p class="simbench__note">16 tasks, one or two arms.</p>
       <div class="tiles">
         <figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
@@ -796,12 +964,8 @@
         </figure>
       </div>
     </div>
-
-    <div class="simbench">
-      <div class="simbench__head">
-        <h3>LIBERO</h3>
-        <p>All 10 LIBERO-10 tasks, one arm</p>
-      </div>
+    <div class="simbench" id="sim-libero" role="tabpanel" aria-labelledby="btab-libero" hidden>
+      <p class="simbench__note">All 10 LIBERO-10 tasks, one arm.</p>
       <div class="tiles">
         <figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Bowl into the drawer"
@@ -875,12 +1039,8 @@
         </figure>
       </div>
     </div>
-
-    <div class="simbench">
-      <div class="simbench__head">
-        <h3>RoboDojo</h3>
-        <p>3 tasks, two layouts each</p>
-      </div>
+    <div class="simbench" id="sim-robodojo" role="tabpanel" aria-labelledby="btab-robodojo" hidden>
+      <p class="simbench__note">3 tasks, two layouts each.</p>
       <div class="tiles">
         <figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Build a wooden tower"
@@ -926,152 +1086,17 @@
         </figure>
       </div>
     </div>
-
-<!-- sim-cases:begin (written by drill-site-build/add_cases.py) -->
-    <div class="cases">
-      <header class="mech__head">
-        <h3>Typical runs, step by step</h3>
-        <p class="mech__lead">Each program is a list of steps, and every step ends in a check written as code. The bar under each clip follows the program as it runs on an evaluation layout: a failed check is tried again in place, without calling the model.</p>
-        <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span></p>
-      </header>
-      <div class="simgrid simgrid--2">
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-handover.jpg" src="static/videos/sim/case-rt-handover.mp4" aria-label="A missed grasp, tried again deeper"></video>
-          <span class="rcard__tag">RoboTwin · Hand over the block</span>
-          <span class="rcard__badge">2×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pick · running"], [2.93, 0, "is-retry", "pick · check failed → try 2 (pick_depth 0.036)"], [5.0, 0, "is-ok", "pick · check passed on try 2"], [5.0, 1, "is-run", "present · running"], [5.88, 1, "is-ok", "present · check passed"], [5.88, 2, "is-run", "transfer · running"], [7.6, 2, "is-ok", "transfer · check passed"], [7.6, 3, "is-run", "place · running"], [8.63, 3, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pick</li><li>present</li><li>transfer</li><li>place</li></ol>
-          <p class="steps__msg">pick · running</p>
-        </div>
-        <figcaption><b class="simstep">A missed grasp, tried again deeper</b>The first grasp closes on the top of the block and rises without it, so the held check fails. The second try grasps 6 mm deeper; the block is lifted, handed to the other arm and set on the blue pad.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-blocks.jpg" src="static/videos/sim/case-rt-blocks.mp4" aria-label="Two more tries for one placement"></video>
-          <span class="rcard__tag">RoboTwin · Stack three blocks</span>
-          <span class="rcard__badge">3×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.2, 0, "is-run", "pick_red · running"], [1.48, 0, "is-ok", "pick_red · check passed"], [1.48, 1, "is-run", "place_red · running"], [3.41, 1, "is-ok", "place_red · check passed"], [3.41, 2, "is-run", "pick_green · running"], [4.61, 2, "is-ok", "pick_green · check passed"], [4.61, 3, "is-run", "place_green · running"], [6.44, 3, "is-retry", "place_green · check failed → try 2 (lift 0.157)"], [9.4, 3, "is-retry", "place_green · check failed → try 3 (lift 0.145)"], [12.31, 3, "is-ok", "place_green · check passed on try 3"], [12.31, 4, "is-run", "pick_blue · running"], [13.46, 4, "is-ok", "pick_blue · check passed"], [13.46, 5, "is-run", "place_blue · running"], [14.32, 5, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pick red</li><li>place red</li><li>pick green</li><li>place green</li><li>pick blue</li><li>place blue</li></ol>
-          <p class="steps__msg">pick_red · running</p>
-        </div>
-        <figcaption><b class="simstep">Two more tries for one placement</b>The green block lands, but its placement check fails twice. The program lifts the block and sets it down again, with a lower lift each time, and the third try passes.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-lb-drawer.jpg" src="static/videos/sim/case-lb-drawer.mp4" aria-label="A missed grasp, tried again wider"></video>
-          <span class="rcard__tag">LIBERO · Bowl into the drawer</span>
-          <span class="rcard__badge">2×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pick · running"], [2.7, 0, "is-retry", "pick · check failed → try 2 (rim 0.0375)"], [6.4, 0, "is-ok", "pick · check passed on try 2"], [6.4, 1, "is-run", "place · running"], [9.7, 1, "is-ok", "place · check passed"], [9.7, 2, "is-run", "push · running"], [11.95, 2, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pick</li><li>place</li><li>push</li></ol>
-          <p class="steps__msg">pick · running</p>
-        </div>
-        <figcaption><b class="simstep">A missed grasp, tried again wider</b>The gripper closes on the bowl&#x27;s rim and rises without it, so the held check fails. The second try grasps 4.5 mm further out; the bowl goes into the drawer and the drawer is pushed shut.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-lb-microwave.jpg" src="static/videos/sim/case-lb-microwave.mp4" aria-label="Left short of the microwave"></video>
-          <span class="rcard__tag">LIBERO · Mug into the microwave</span>
-          <span class="rcard__badge">2×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pickup · running"], [2.72, 0, "is-ok", "pickup · check passed"], [2.72, 1, "is-run", "place · running"], [5.72, 1, "is-retry", "place · check failed → try 2 (release_z 1.03)"], [10.12, 1, "is-ok", "place · check passed on try 2"], [10.12, 2, "is-run", "close · running"], [13.07, 2, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pickup</li><li>place</li><li>close</li></ol>
-          <p class="steps__msg">pickup · running</p>
-        </div>
-        <figcaption><b class="simstep">Left short of the microwave</b>The first placement leaves the mug at the microwave&#x27;s opening, short of the inside, so the placement check fails. The second try releases it 7 mm higher; the mug goes in and the door is closed.</figcaption>
-      </figure>
-      </div>
-    </div>
-<!-- sim-cases:end -->
-<!-- sim-practice:begin (written by drill-site-build/add_practice.py) -->
-    <div class="cases">
-      <header class="mech__head">
-        <h3>Practise from the saved state</h3>
-        <p class="mech__lead">Two learning sessions of Drill, re-run without calling the model. In each, a whole run fails at one step; later the learner restores a state saved after the stage before that step and tries only the step. The two clips of a pair show the same robot time.</p>
-        <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p>
-      </header>
-      <p class="cases__sub"><b>LIBERO-10</b> · put the mug on the plate, then the pudding to its right. A whole run fails at the pudding and knocks the mug over; the next episode restores the state saved after stage 1 (on another layout) and tries only the failed step.</p>
-      <div class="simgrid simgrid--3">
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-start.jpg" src="static/videos/sim/practice-lb-living6-from-start.mp4" aria-label="The whole run, from the start"></video>
-            <span class="rcard__tag simtag--a">From the start</span>
-            <span class="rcard__badge">3×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[3.8, 0, "is-ok", "place_mug · check passed"], [3.8, 1, "is-run", "place_pudding · running"], [8.71, 1, "is-retry", "place_pudding · check failed → try 2 (right 0.1035)"], [11.94, 1, "is-no", "mug knocked off the plate: 1 of 2, run stopped"]]'>
-            <ol class="steps__bar"><li>mug</li><li>pudding</li></ol>
-            <p class="steps__msg">place_mug · running</p>
-          </div>
-          <figcaption><b class="simstep">The whole run, from the start</b>The mug takes the first 11 s; the pudding step fails, and its retry knocks the mug off the plate.</figcaption>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved.jpg" src="static/videos/sim/practice-lb-living6-from-saved.mp4" aria-label="Only the failed step, again and again"></video>
-            <span class="rcard__tag simtag--b">From the saved state</span>
-            <span class="rcard__badge">3×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[5.13, 1, "is-retry", "try 1 failed (1 of 2) → restore, try 2 (right 0.132)"], [9.54, 1, "is-retry", "try 2 failed (0 of 2) → restore, try 3 (right 0.139)"], [11.94, 1, "is-retry", "same robot time: three tries of the failed step"]]'>
-            <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
-            <p class="steps__msg">stage 1 state restored · try 1</p>
-          </div>
-          <figcaption><b class="simstep">Only the failed step, again and again</b>The saved state already has the mug on the plate, so the same time buys three tries.</figcaption>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved-all6.jpg" src="static/videos/sim/practice-lb-living6-from-saved-all6.mp4" aria-label="Until it passes"></video>
-            <span class="rcard__tag simtag--b">From the saved state</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[3.85, 1, "is-retry", "try 1 failed (1 of 2) → try 2"], [7.16, 1, "is-retry", "try 2 failed (0 of 2) → try 3"], [9.73, 1, "is-retry", "try 3: check passed, but the mug fell (1 of 2) → try 4, new release height"], [12.12, 1, "is-ok", "try 4 passed (2 of 2)"], [14.35, 1, "is-ok", "try 5 passed (2 of 2)"], [16.73, 1, "is-ok", "try 6 passed (2 of 2): the new values go into the program"]]'>
-            <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
-            <p class="steps__msg">stage 1 state restored · try 1</p>
-          </div>
-          <figcaption><b class="simstep">Until it passes</b>Tries 4 to 6 use a new release height and pass. With it, 11 of 12 whole runs on new layouts pass.</figcaption>
-        </figure>
-      </div>
-      <p class="cases__sub"><b>RoboTwin 2.0</b> · stand the mug up at the table centre, then hang it on the rack. A whole run fails at the hanging step; the system then starts a practice of that step from states saved after stage 1 on other layouts.</p>
-      <div class="simgrid simgrid--2">
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-rt-hanging_mug-from-start.jpg" src="static/videos/sim/practice-rt-hanging_mug-from-start.mp4" aria-label="The whole run, from the start"></video>
-            <span class="rcard__tag simtag--a">From the start</span>
-            <span class="rcard__badge">2×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[4.82, 0, "is-ok", "stage_mug · check passed"], [4.82, 1, "is-run", "thread_handle · running"], [6.78, 1, "is-no", "thread_handle · failed: the rack estimate was a pump dispenser"], [7.85, 1, "is-no", "the mug ends on its side: 0 of 1, run stopped"]]'>
-            <ol class="steps__bar"><li class="is-run">stage mug</li><li>hang mug</li></ol>
-            <p class="steps__msg">stage_mug · running</p>
-          </div>
-          <figcaption><b class="simstep">The whole run, from the start</b>Stage 1 stands the mug up in 9 s. Hanging it fails: the rack estimate was the top of a pump dispenser, and the mug ends on its side.</figcaption>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-rt-hanging_mug-from-saved.jpg" src="static/videos/sim/practice-rt-hanging_mug-from-saved.mp4" aria-label="Only the failed step, from the saved state"></video>
-            <span class="rcard__tag simtag--b">From the saved state</span>
-            <span class="rcard__badge">2×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[5.57, 1, "is-ok", "try 1 passed (1 of 1) → restore, try 2"], [5.6, 1, "is-run", ""], [7.8, 1, "is-run", "same robot time: the failed step already passed"]]'>
-            <ol class="steps__bar"><li class="is-saved">stage mug</li><li class="is-run">hang mug</li></ol>
-            <p class="steps__msg">stage 1 state restored · try 1</p>
-          </div>
-          <figcaption><b class="simstep">Only the failed step, from the saved state</b>The system starts the practice itself, after the agent fixed the rack detector. Each try restores a state saved after stage 1 and runs only the hanging step. In the session 10 of 16 tries pass, and the next two whole runs pass.</figcaption>
-        </figure>
-      </div>
-    </div>
-<!-- sim-practice:end -->
   </div>
 </section>
 
 <!-- ───────────── Article with a contents rail ───────────── -->
-<div class="wrap page">
+<div class="page-bg"><div class="wrap page">
   <nav class="toc" aria-label="Contents">
     <details open>
       <summary>Contents</summary>
       <ul>
         <li><a href="#demos">Real-robot demos</a></li>
-        <li><a href="#sim-demos">Simulation</a></li>
+        <li><a href="#how">How it works</a></li>
         <li><a href="#sim">Simulation gallery</a></li>
         <li><a href="#abstract">Abstract</a></li>
         <li><a href="#introduction">Introduction</a></li>
@@ -1347,7 +1372,7 @@
     </section>
 
   </article>
-</div>
+</div></div>
 
 </main>
 
