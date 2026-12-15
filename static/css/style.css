@@ -382,7 +382,7 @@ tbody th { font-weight: 400; }
 .num { text-align: right; }
 td b { font-weight: 700; }
 .recov code { font-size: .82rem; }
-.recov__pool { border-top: 1px solid var(--ink); }
+.recov tbody tr.recov__pool { border-bottom: 1px solid var(--ink); }
 .recov__pool th, .recov__pool td { font-weight: 700; }
 .bell { position: relative; display: inline-block; width: clamp(120px, 26vw, 340px); height: 12px; vertical-align: middle; background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat; }
 .bell i { position: absolute; top: 50%; left: calc(var(--a) * 1%); right: calc(100% - var(--b) * 1%); height: 3px; transform: translateY(-50%); background: var(--retry); }

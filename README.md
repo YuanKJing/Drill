@@ -34,7 +34,7 @@ python3 serve.py
 - **Local retry**：`#local-retry`，只放真机一次运行的三段（失败、原地重试、成功，4×），三列占满正文宽，说明文字在视频上方；仿真放在下面的画廊。
 - **仿真画廊（Simulation gallery）**：`#sim` 一节，RoboTwin 2.0（16 个任务）、LIBERO（10）、RoboDojo（6）三组 `.simbench`。每格进入视口循环预览，点开在 `#watch` 对话框里看完整片段；都是冻结的提交程序在评测布局上重放（不调用模型）。后面两块带步骤条：`<!-- sim-cases -->` 的 Typical runs（4 张卡）和 `<!-- sim-practice -->` 的 Practise from the saved state（两次学习过程，各一对同样机器人时间的片段：从头整次运行 vs 从第 1 阶段后的保存状态只练失败的一步；LIBERO living6，RoboTwin hanging_mug 由系统自动触发练习）。这几块分别由 jmy 的 `drill-site-build/add_libero.py`、`add_cases.py`、`add_practice.py` 写入（不在仓库里），改文案先改脚本再重跑。
 - **参考文献**：正文最后的 `#references`（照 Fast-RUA：圆点列表，每条只放题目、链到 arXiv），顺序和题目按论文 PDF 的 References 一节，链接都对过 arXiv 上的题目。论文参考文献有增减时同步改这里和目录栏。
-- **表格数字**：直接改 `index.html` 里的表。In-rollout recovery 表、By benchmark 表的 DexJoCo 两行和 Frozen Drill programs 表来自论文 Table I、Table II；By benchmark 表的 LIBERO、RoboTwin、RoboDojo 行按 CocoHeuristic `results/ALL_RUNS.csv`（jmy 的 final runs，两种方法都跑过的任务，任务均值再平均）和预算账本（每个 run 的 token、首末次模型调用的时间）在 2026-12-14 重算。
+- **表格数字**：直接改 `index.html` 里的表。In-rollout recovery 表的 RoboTwin 行是 16 个任务全部 33 个冻结程序的 off/on 配对（CocoHeuristic `prereg/2026-12-14_jmy_recovery_offon_all.md` 的展示规则：先合并行，再列出至少 3 个布局结果不同的任务（按胜减负排序），其余合并一行；数据 jd-h200 `/mnt/workspace/jmy/tmp/s1_supp_20261204/recovery_all_1215.json`，脚本 `rec_table.py`），Hanoi7 行、By benchmark 表的 DexJoCo 两行和 Frozen Drill programs 表的 DexJoCo 行来自论文 Table I、Table II；By benchmark 表的 LIBERO、RoboTwin、RoboDojo 行按 CocoHeuristic `results/ALL_RUNS.csv`（jmy 的 final runs，两种方法都跑过的任务，任务均值再平均）和预算账本（每个 run 的 token、首末次模型调用的时间）在 2026-12-14 重算。
 
 ## 视频处理
 
