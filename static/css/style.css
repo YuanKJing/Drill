@@ -74,7 +74,7 @@ sup { font-size: .68em; line-height: 0; }
 .wm-btn { display: block; width: min(520px, 76vw); margin: 0 auto; padding: 0; border: 0; background: none; border-radius: 16px; }
 .title__text { display: block; max-width: 22em; margin: clamp(22px, 3vw, 36px) auto 0; font-size: clamp(1.5rem, 3.1vw, 2.5rem); font-weight: 700; line-height: 1.14; letter-spacing: -.024em; text-wrap: balance; }
 
-.authors { margin: clamp(26px, 3.4vw, 40px) auto 0; display: grid; grid-template-columns: repeat(5, max-content); justify-content: center; justify-items: start; gap: 16px 34px; }
+.authors { margin: clamp(26px, 3.4vw, 40px) auto 0; display: grid; grid-template-columns: repeat(6, max-content); justify-content: center; justify-items: start; gap: 16px 34px; }
 .author { display: inline-flex; align-items: center; gap: 10px; font-size: 1.08rem; text-decoration: none; white-space: nowrap; }
 .author:hover span:last-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .ava { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; background: var(--card); box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(22, 26, 46, .16); }
@@ -457,6 +457,10 @@ td b { font-weight: 700; }
   .stage { grid-template-columns: minmax(0, 1fr); }
   .playlist__group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 12px; }
   .playlist__title { grid-column: 1 / -1; }
+}
+/* twelve authors: six a row on wide screens, four a row (three rows) once six no longer fit */
+@media (max-width: 1280px) {
+  .authors { grid-template-columns: repeat(4, max-content); }
 }
 @media (max-width: 1000px) {
   .authors { grid-template-columns: repeat(2, max-content); }
