@@ -519,7 +519,7 @@
       <h2>Local retry</h2>
       <div class="retry__label">
         <span class="retry__pill">Real demo</span>
-        <p>One run of Drill on a real Piper arm restacking a ring tower, in three parts, played at 4×. When a ring drops, the program picks up again at the step that failed. When a grasp misses, that step is tried again in place, without calling the model, until the tower is restacked. Runs in simulation are in the <a href="#sim">gallery below</a>.</p>
+        <p>One run of Drill on a real Piper arm restacking a ring tower, in three parts, played at 4×. When a ring drops, the program picks up again at the step that failed. When a grasp misses, that step is tried again in place, without calling the model, until the tower is restacked. Runs in simulation are in the <a href="#sim">simulation highlights below</a>.</p>
       </div>
       <div class="retry__grid">
         <figure class="rcard">
@@ -548,539 +548,404 @@
   </div>
 </section>
 
-<!-- sim-demos:begin (first written by build_site_sim.py; the mechanism block below was re-laid out and reworded by hand on 2026-12-11, and set as three columns of two clips on 2026-12-13) -->
+<!-- sim-demos:begin (rewritten 2026-12-17: one tabbed pause-and-explain player replaces the mechanism grid, the typical-runs block and the practice block) -->
 <section class="simsec" aria-labelledby="sim-demos">
   <div class="wrap">
     <header class="simsec__head">
       <h2 id="sim-demos">Learned in simulation</h2>
-      <p>DexJoCo, two arms with dexterous hands. Each clip in this row is the program a coding agent wrote with Drill, running frozen on a layout it never saw.</p>
+      <p>Drill fixes each failure at the smallest scope that can fix it. Pick a mechanism below: each clip pauses at the moment it happens and says what you are seeing.</p>
     </header>
 
-    <div class="simgrid simgrid--3">
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/result-hanoi.jpg" src="static/videos/sim/result-hanoi.mp4" aria-label="Tower of Hanoi, the submitted program on an evaluation layout"></video>
-          <span class="rcard__tag">Tower of Hanoi</span>
-          <span class="rcard__badge">16×</span>
-        </div>
-        <figcaption>Seven moves in a row. The board moves and turns on every layout.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/result-stack.jpg" src="static/videos/sim/result-stack.mp4" aria-label="Block stacking, the submitted program on an evaluation layout"></video>
-          <span class="rcard__tag">Block stacking</span>
-          <span class="rcard__badge">24×</span>
-        </div>
-        <figcaption>Six cubes, fixed colour order. No demonstration was given.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/result-cook.jpg" src="static/videos/sim/result-cook.mp4" aria-label="Cook and pack, the submitted program on an evaluation layout"></video>
-          <span class="rcard__tag">Cook and pack</span>
-          <span class="rcard__badge">8×</span>
-        </div>
-        <figcaption>Microwave the hot dog, pack the box, lift the basket by its handle.</figcaption>
-      </figure>
+    <ul class="simstats" aria-label="Simulation results at a glance">
+      <li class="simstat simstat--retry"><b>83.9% → 90.6%</b><span>held-out success over all 16 RoboTwin tasks when in-rollout recovery is on, with no model call</span></li>
+      <li class="simstat simstat--drill"><b>10.3× · 5.8×</b><span>faster back at the last move of Hanoi7 (move 7) and of six-layer stacking (layer 6), from a saved state</span></li>
+      <li class="simstat simstat--whole"><b>98.3% · 97.5% · 90.4%</b><span>held-out success of frozen programs on Stack6 (no demo), LIBERO-10 and RoboTwin</span></li>
+    </ul>
+
+    <div class="simtabs" role="tablist" aria-label="Drill mechanisms">
+      <button type="button" class="simtab is-on" role="tab" aria-selected="true" data-mech="retry"><span class="simtab__num">1</span><span class="simtab__body"><b>Retry in place</b><small>no model call</small></span></button>
+      <button type="button" class="simtab" role="tab" aria-selected="false" data-mech="drill"><span class="simtab__num">2</span><span class="simtab__body"><b>Local drilling</b><small>from a saved state</small></span></button>
+      <button type="button" class="simtab" role="tab" aria-selected="false" data-mech="whole"><span class="simtab__num">3</span><span class="simtab__body"><b>Isolate &amp; verify</b><small>on a new layout</small></span></button>
     </div>
 
-    <div class="mech">
-      <header class="mech__head">
-        <h3>Each failure is fixed where it happens</h3>
-        <p class="mech__lead">The agent writes the task as a program of steps, each ending in a check written as code. The bar under each clip follows that program.</p>
-        <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p>
-      </header>
-      <div class="mech__grid">
-        <div class="mech__col">
-          <div class="mech__say">
-            <h4>Retry in place</h4>
-            <p>A failed step is tried again in the same run, without calling the model, until its tries run out.</p>
-          </div>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/sim/mech-retry.jpg" src="static/videos/sim/mech-retry.mp4" aria-label="A failed check passes on the second try"></video>
-              <span class="rcard__tag">Tower of Hanoi</span>
-              <span class="rcard__badge">4×</span>
-            </div>
-            <div class="steps" aria-hidden="true" data-track='[[1.92,2,"is-retry","m3_pick · check failed → try 2"],[7.28,2,"is-run","m3_pick · check passed on try 2"],[9.44,2,"is-ok","move 3 · checks passed"],[10.61,3,"is-run","m4_pick · running"]]'>
-              <ol class="steps__bar"><li class="is-ok">1</li><li class="is-ok">2</li><li class="is-run">3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
-              <p class="steps__msg">m3_pick · running</p>
-            </div>
-            <figcaption><b class="simstep">Passes on the second try</b>The small-disk pick fails once, then passes.</figcaption>
-          </figure>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/sim/mech-stop.jpg" src="static/videos/sim/mech-stop.mp4" aria-label="The run stops when the tries run out"></video>
-              <span class="rcard__tag">Tower of Hanoi</span>
-              <span class="rcard__badge">8×</span>
-            </div>
-            <div class="steps" aria-hidden="true" data-track='[[1.64,3,"is-retry","m4_pick · check failed → try 2"],[4.19,3,"is-retry","m4_pick · check failed → try 3 (squeeze_gain 1.8)"],[6.75,3,"is-retry","m4_pick · check failed → try 4 (grasp_dz 0.014)"],[9.3,3,"is-no","m4_pick · check failed → the run stops at move 4"]]'>
-              <ol class="steps__bar"><li class="is-ok">1</li><li class="is-ok">2</li><li class="is-ok">3</li><li class="is-run">4</li><li>5</li><li>6</li><li>7</li></ol>
-              <p class="steps__msg">m4_pick · running</p>
-            </div>
-            <figcaption><b class="simstep">Stops when the tries run out</b>Three more tries fail; the run ends at move 4.</figcaption>
-          </figure>
-        </div>
-        <div class="mech__col">
-          <div class="mech__say">
-            <h4>Practise from the failed step</h4>
-            <p>Every passed step saves its end state, so the next run can start at move 4 instead of move 1. Both clips: same layout, same robot time.</p>
-          </div>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/sim/mech-start.jpg" src="static/videos/sim/mech-start.mp4" aria-label="From the start"></video>
-              <span class="rcard__tag simtag--a">From the start</span>
-              <span class="rcard__badge">6×</span>
-            </div>
-            <div class="steps" aria-hidden="true" data-track='[[0.89,0,"is-run","m1_pick · running"],[4.91,0,"is-ok","move 1 · checks passed"],[5.68,1,"is-run","m2_pick · running"],[9.09,1,"is-ok","move 2 · checks passed"]]'>
-              <ol class="steps__bar"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
-              <p class="steps__msg">survey · running</p>
-            </div>
-            <figcaption><b class="simstep">Replays what already worked</b>The time goes to moves 1 and 2.</figcaption>
-          </figure>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/sim/mech-saved.jpg" src="static/videos/sim/mech-saved.mp4" aria-label="From the saved state"></video>
-              <span class="rcard__tag simtag--b">From the saved state</span>
-              <span class="rcard__badge">6×</span>
-            </div>
-            <div class="steps" aria-hidden="true" data-track='[[4.91,3,"is-ok","move 4 · checks passed"],[5.68,4,"is-run","m5_pick · running"],[9.14,4,"is-ok","move 5 · checks passed"]]'>
-              <ol class="steps__bar"><li class="is-saved">1</li><li class="is-saved">2</li><li class="is-saved">3</li><li class="is-run">4</li><li>5</li><li>6</li><li>7</li></ol>
-              <p class="steps__msg">state after move 3 restored · m4_pick · running</p>
-            </div>
-            <figcaption><b class="simstep">Works on what failed</b>The same time goes to moves 4 and 5.</figcaption>
-          </figure>
-        </div>
-        <div class="mech__col">
-          <div class="mech__say">
-            <h4>Then pass the whole task</h4>
-            <p>A part can be practised alone, but a fix counts only once the whole program passes on a new layout.</p>
-          </div>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/sim/mech-part.jpg" src="static/videos/sim/mech-part.mp4" aria-label="One part of the program runs alone"></video>
-              <span class="rcard__tag">Cook and pack</span>
-              <span class="rcard__badge">3×</span>
-            </div>
-            <div class="steps" aria-hidden="true" data-track='[[7.58,0,"is-ok","open_door · check passed · state saved"]]'>
-              <ol class="steps__bar"><li class="is-run">door</li><li class="is-skip">hot dog</li><li class="is-skip">close</li><li class="is-skip">start</li><li class="is-skip">box</li><li class="is-skip">basket</li></ol>
-              <p class="steps__msg">steps 1 to 3 of 14 · open_door · running</p>
-            </div>
-            <figcaption><b class="simstep">One part alone</b>Only the door steps of the 14-step program run.</figcaption>
-          </figure>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/sim/mech-whole.jpg" src="static/videos/sim/mech-whole.mp4" aria-label="The whole task on a new layout"></video>
-              <span class="rcard__tag">Tower of Hanoi</span>
-              <span class="rcard__badge">16×</span>
-            </div>
-            <div class="steps" aria-hidden="true" data-track='[[0.33,0,"is-run","m1_pick · running"],[1.67,0,"is-ok","move 1 · checks passed"],[1.96,1,"is-run","m2_pick · running"],[3.24,1,"is-ok","move 2 · checks passed"],[3.53,2,"is-run","m3_pick · running"],[4.89,2,"is-ok","move 3 · checks passed"],[5.19,3,"is-run","m4_pick · running"],[6.65,3,"is-ok","move 4 · checks passed"],[6.94,4,"is-run","m5_pick · running"],[8.22,4,"is-ok","move 5 · checks passed"],[8.51,5,"is-run","m6_pick · running"],[9.81,5,"is-ok","move 6 · checks passed"],[10.1,6,"is-run","m7_pick · running"],[11.65,6,"is-ok","all 7 moves · every check passed"]]'>
-              <ol class="steps__bar"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
-              <p class="steps__msg">survey · running</p>
-            </div>
-            <figcaption><b class="simstep">The whole task, new layout</b>With the fixes in, all seven moves pass.</figcaption>
-          </figure>
+    <div class="mechstage" id="mech-stage">
+      <p class="mechstage__lead" id="ms-desc">When a check fails, Drill tries that step again in place with the next value from a search list. No model call, no reset.</p>
+      <div class="mechstage__top">
+        <div class="mechstage__cases" id="ms-cases" role="group" aria-label="Examples"></div>
+        <div class="mechstage__opts">
+          <button type="button" class="ms-toggle" id="ms-autopause" aria-pressed="true">Auto-pause: On</button>
+          <span class="ms-speed" id="ms-speed">4×</span>
         </div>
       </div>
+
+      <div class="mechstage__view is-single" id="ms-view">
+        <div class="ms-pane ms-pane--single" id="ms-pane-single">
+          <video id="ms-video" muted playsinline preload="metadata" poster="static/images/sim/mech-retry.jpg" src="static/videos/sim/mech-retry.mp4" aria-label="Mechanism clip"></video>
+          <span class="rcard__tag" id="ms-tag">DexJoCo · Tower of Hanoi</span>
+        </div>
+        <div class="ms-pane ms-pane--split" id="ms-pane-split" hidden>
+          <div class="ms-split__cell">
+            <video id="ms-video-a" muted playsinline preload="none" aria-label="From the start"></video>
+            <span class="rcard__tag simtag--a" id="ms-tag-a">From the start</span>
+          </div>
+          <div class="ms-split__cell">
+            <video id="ms-video-b" muted playsinline preload="none" aria-label="From the saved state"></video>
+            <span class="rcard__tag simtag--b" id="ms-tag-b">From the saved state</span>
+          </div>
+          <span class="ms-clock" id="ms-clock">Robot time · 0 s</span>
+        </div>
+        <div class="ms-callout" id="ms-callout" role="status" aria-live="polite" hidden>
+          <div class="ms-callout__head">
+            <span class="ms-callout__pill" id="ms-co-pill"></span>
+            <button type="button" class="ms-callout__go" id="ms-co-go">Continue ▶</button>
+          </div>
+          <p class="ms-callout__title" id="ms-co-title"></p>
+          <p class="ms-callout__text" id="ms-co-text"></p>
+          <div class="ms-callout__prog" aria-hidden="true"><i id="ms-co-bar"></i></div>
+        </div>
+      </div>
+
+      <div class="ms-ctrl">
+        <button type="button" class="ms-btn" id="ms-play" aria-label="Play or pause">❚❚</button>
+        <button type="button" class="ms-btn ms-btn--step" id="ms-prev" aria-label="Previous key moment">‹ Prev</button>
+        <button type="button" class="ms-btn ms-btn--step" id="ms-next" aria-label="Next key moment">Next ›</button>
+        <div class="ms-scrub" id="ms-scrub" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="ms-scrub__fill" id="ms-fill"></div>
+          <div class="ms-scrub__dots" id="ms-dots"></div>
+        </div>
+        <span class="ms-time" id="ms-time">0:00 / 0:12</span>
+      </div>
+
+      <div class="ms-steps-wrap" id="ms-steps-wrap">
+        <div class="steps" id="ms-steps-a" aria-hidden="true">
+          <ol class="steps__bar" id="ms-bar-a"></ol>
+          <p class="steps__msg" id="ms-msg-a"></p>
+        </div>
+        <div class="steps" id="ms-steps-b" aria-hidden="true" hidden>
+          <ol class="steps__bar" id="ms-bar-b"></ol>
+          <p class="steps__msg" id="ms-msg-b"></p>
+        </div>
+      </div>
+      <p class="steps__legend mechstage__foot" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p>
     </div>
 
-    <p class="fine simsec__fine">One learning session per task. Top row: the recorded evaluation of the submitted program, no model call. Practice clips: runs of those sessions, run again from the logged program version, layout and object poses to render them sharper; every step result equals the session&rsquo;s log.</p>
+    <p class="fine simsec__fine">Each bar follows the program the agent wrote: a list of steps, each ending in a check written as code. These clips are runs of recorded learning sessions, run again from the logged program version, layout and object poses to render them sharper; every step result equals the session&rsquo;s log. In the side-by-side pairs, both clips show the same robot time.</p>
   </div>
 </section>
 <!-- sim-demos:end -->
 
-<!-- ───────────── Simulation ───────────── -->
+<!-- ───────────── Simulation highlights ───────────── -->
 <section class="gallery" aria-labelledby="sim">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="sim">Simulation gallery</h2>
-      <p>Programs the coding agent wrote with Drill on RoboTwin 2.0, LIBERO and RoboDojo. Each clip replays an evaluation episode of the submitted program, with no model calls; most tables are cluttered, with random textures and lighting. Clips loop sped up; click one to watch it in real time with the program&rsquo;s evaluation score.</p>
+      <h2 id="sim">Simulation highlights</h2>
+      <p>Frozen programs the coding agent wrote with Drill, replayed on evaluation layouts with no model call. Click a clip to watch it in real time with the program&rsquo;s evaluation score. The video wall above has every task.</p>
     </div>
 
-    <div class="simbench">
-      <div class="simbench__head">
-        <h3>RoboTwin 2.0</h3>
-        <p>16 tasks, one or two arms</p>
+    <div class="benchtabs" role="tablist" aria-label="Simulation benchmarks">
+      <button type="button" class="benchtab is-on" role="tab" aria-selected="true" aria-controls="bench-dexjoco" data-bench="bench-dexjoco"><b>DexJoCo</b><small>3 long tasks</small></button>
+      <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-robotwin" data-bench="bench-robotwin"><b>RoboTwin 2.0</b><small>90.4% mean · 16 tasks</small></button>
+      <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-libero" data-bench="bench-libero"><b>LIBERO-10</b><small>97.5% mean · 10 tasks</small></button>
+      <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-robodojo" data-bench="bench-robodojo"><b>RoboDojo</b><small>85.3% mean · 3 tasks</small></button>
+    </div>
+
+    <div class="benchpanel" id="bench-dexjoco" role="tabpanel">
+      <div class="tiles tiles--3">
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Tower of Hanoi"
+                  data-src="static/videos/sim/result-hanoi.mp4" data-title="Tower of Hanoi, two hands. The submitted program on an evaluation layout, no model call; the board moves and turns on every layout.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-hanoi.jpg" data-loop="static/videos/sim/result-hanoi.mp4"></video>
+            <span class="tile__metric">83.3% · 7 moves</span>
+          </button>
+          <figcaption><span class="tile__name">Tower of Hanoi</span><span class="tile__sub">Seven moves on a board that moves and turns on every layout. 5.8× less wall time and 3.2× fewer tokens than RAX (Codex); 83.3% held-out success after the Claude runs were extended.</span></figcaption>
+        </figure>
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Block stacking"
+                  data-src="static/videos/sim/result-stack.mp4" data-title="Block stacking, six cubes in a fixed colour order. The submitted program on an evaluation layout, no model call; no demonstration was given.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-stack.jpg" data-loop="static/videos/sim/result-stack.mp4"></video>
+            <span class="tile__metric">98.3% · 0 demos</span>
+          </button>
+          <figcaption><span class="tile__name">Block stacking</span><span class="tile__sub">Six cubes in a fixed colour order, no demonstration given. 98.3% mean held-out success over three runs, submitted in 131 to 135 min against 140 to 293 min for RAX.</span></figcaption>
+        </figure>
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Cook and pack"
+                  data-src="static/videos/sim/result-cook.mp4" data-title="Cook and pack. The submitted program on an evaluation layout, no model call: microwave the hot dog, pack the box, lift the basket by its handle.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-cook.jpg" data-loop="static/videos/sim/result-cook.mp4"></video>
+            <span class="tile__metric">6 sub-goals · 1.9× faster</span>
+          </button>
+          <figcaption><span class="tile__name">Cook and pack</span><span class="tile__sub">Microwave the hot dog, pack the box, lift the basket by its handle. Learned in 182 to 191 min, against 255 to 441 min for every RAX run.</span></figcaption>
+        </figure>
       </div>
-      <div class="tiles">
-        <figure class="tile">
+      <p class="fine benchpanel__note">Official <code>bimanual_microwave_cook</code>, three Claude runs per arm: 93.9% against 96.7% for RAX, with 2.05× less wall time and 1.90× less model time.</p>
+    </div>
+
+    <div class="benchpanel" id="bench-robotwin" role="tabpanel" hidden>
+<div class="tiles tiles--4">
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Pack two shoes in the box"
+                  data-src="static/videos/sim/place_dual_shoes.mp4" data-title="Pack two shoes in the box. Both arms pick up a shoe at the same time and place them one after the other in the shoebox, toes pointing left. Real time, 14 s. This program succeeded on 92% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_dual_shoes.jpg" data-loop="static/videos/sim/place_dual_shoes-loop.mp4"></video>
+          <span class="tile__metric">92% · 51→86% rec.</span>
+          </button>
+          <figcaption><span class="tile__name">Pack two shoes in the box</span><span class="tile__sub">One shoe in each hand, into the box</span></figcaption>
+        </figure>
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Throw the bottles away"
+                  data-src="static/videos/sim/put_bottles_dustbin.mp4" data-title="Throw the bottles away. The arm beside the dustbin drops the first bottle in; the other arm picks up the two remaining bottles one by one and hands each over, and both go into the bin too. Real time, 37 s. This program succeeded on 90% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/put_bottles_dustbin.jpg" data-loop="static/videos/sim/put_bottles_dustbin-loop.mp4"></video>
+          <span class="tile__metric">90% · 63.5→88.5% rec.</span>
+          </button>
+          <figcaption><span class="tile__name">Throw the bottles away</span><span class="tile__sub">Three bottles in the bin, two handed across</span></figcaption>
+        </figure>
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Hang the mug"
+                  data-src="static/videos/sim/hanging_mug.mp4" data-title="Hang the mug. One arm picks up the mug, turns it and sets it down mid-table; the other arm picks it up again and hangs it on the rack. Real time, 20 s. This program succeeded on 92% of 50 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/hanging_mug.jpg" data-loop="static/videos/sim/hanging_mug-loop.mp4"></video>
+          <span class="tile__metric">92% · 50 layouts</span>
+          </button>
+          <figcaption><span class="tile__name">Hang the mug</span><span class="tile__sub">Regrasped by the other arm, hung on the rack</span></figcaption>
+        </figure>
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
                   data-src="static/videos/sim/stack_bowls_three.mp4" data-title="Stack three bowls. One arm moves the bowls one at a time and nests all three into a single stack. Real time, 26 s. This program succeeded on 84% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/stack_bowls_three.jpg" data-loop="static/videos/sim/stack_bowls_three-loop.mp4"></video>
+          <span class="tile__metric">84% · 70→87% rec.</span>
           </button>
           <figcaption><span class="tile__name">Stack three bowls</span><span class="tile__sub">Three bowls nested into one stack</span></figcaption>
         </figure>
-        <figure class="tile">
+</div>
+<details class="simmore">
+<summary>Show the other 12 RoboTwin 2.0 tasks</summary>
+<div class="tiles">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Order blocks red-green-blue"
                   data-src="static/videos/sim/blocks_ranking_rgb.mp4" data-title="Order blocks red-green-blue. Moving one block at a time, the arms line up the red, green and blue blocks in a row, red to blue from the robot&#x27;s left to right. Real time, 24 s. This program succeeded on 100% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/blocks_ranking_rgb.jpg" data-loop="static/videos/sim/blocks_ranking_rgb-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Order blocks red-green-blue</span><span class="tile__sub">Red, green, blue in a row</span></figcaption>
         </figure>
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Throw the bottles away"
-                  data-src="static/videos/sim/put_bottles_dustbin.mp4" data-title="Throw the bottles away. The arm beside the dustbin drops the first bottle in; the other arm picks up the two remaining bottles one by one and hands each over, and both go into the bin too. Real time, 37 s. This program succeeded on 90% of 50 evaluation layouts.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/put_bottles_dustbin.jpg" data-loop="static/videos/sim/put_bottles_dustbin-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Throw the bottles away</span><span class="tile__sub">Three bottles in the bin, two handed across</span></figcaption>
-        </figure>
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Hang the mug"
-                  data-src="static/videos/sim/hanging_mug.mp4" data-title="Hang the mug. One arm picks up the mug, turns it and sets it down mid-table; the other arm picks it up again and hangs it on the rack. Real time, 20 s. This program succeeded on 92% of 50 evaluation layouts.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/hanging_mug.jpg" data-loop="static/videos/sim/hanging_mug-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Hang the mug</span><span class="tile__sub">Regrasped by the other arm, hung on the rack</span></figcaption>
-        </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
                   data-src="static/videos/sim/stack_blocks_three.mp4" data-title="Stack three blocks. The arms build a tower at the table center: the red block first, then green on red, then blue on green. Real time, 27 s. This program succeeded on 100% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/stack_blocks_three.jpg" data-loop="static/videos/sim/stack_blocks_three-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Stack three blocks</span><span class="tile__sub">Red, then green, then blue</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Order blocks by size"
                   data-src="static/videos/sim/blocks_ranking_size.mp4" data-title="Order blocks by size. Moving one block at a time, the arms bring the three blocks to the middle and line them up from largest to smallest, robot&#x27;s left to right. Real time, 25 s. This program succeeded on 100% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/blocks_ranking_size.jpg" data-loop="static/videos/sim/blocks_ranking_size-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Order blocks by size</span><span class="tile__sub">Largest to smallest in a row</span></figcaption>
         </figure>
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Pack two shoes in the box"
-                  data-src="static/videos/sim/place_dual_shoes.mp4" data-title="Pack two shoes in the box. Both arms pick up a shoe at the same time and place them one after the other in the shoebox, toes pointing left. Real time, 14 s. This program succeeded on 92% of 50 evaluation layouts.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_dual_shoes.jpg" data-loop="static/videos/sim/place_dual_shoes-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Pack two shoes in the box</span><span class="tile__sub">One shoe in each hand, into the box</span></figcaption>
-        </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Put two cans in the box"
                   data-src="static/videos/sim/place_cans_plasticbox.mp4" data-title="Put two cans in the box. Both arms grasp a can at the same time, then drop the cans into the plastic box one after the other. Real time, 12 s. This program succeeded on 100% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_cans_plasticbox.jpg" data-loop="static/videos/sim/place_cans_plasticbox-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Put two cans in the box</span><span class="tile__sub">Grasped together, dropped in turn</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Hand over the block"
                   data-src="static/videos/sim/handover_block.mp4" data-title="Hand over the block. One arm lifts the tall red block and hands it to the other arm, which sets it down on the blue pad. Real time, 12 s. This program succeeded on 62% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/handover_block.jpg" data-loop="static/videos/sim/handover_block-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Hand over the block</span><span class="tile__sub">From one arm to the other, onto the pad</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Put the object in the basket"
                   data-src="static/videos/sim/place_object_basket.mp4" data-title="Put the object in the basket. One arm drops a small object into the basket; the other arm then grasps the basket and lifts it away. Real time, 15 s. This program succeeded on 88% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_object_basket.jpg" data-loop="static/videos/sim/place_object_basket-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Put the object in the basket</span><span class="tile__sub">Drop it in, then lift the basket</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Lift two bottles at once"
                   data-src="static/videos/sim/pick_dual_bottles.mp4" data-title="Lift two bottles at once. Each arm grasps one bottle and both lift them off the table together. Real time, 7 s. This program succeeded on 100% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/pick_dual_bottles.jpg" data-loop="static/videos/sim/pick_dual_bottles-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Lift two bottles at once</span><span class="tile__sub">One bottle in each gripper</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Hit the block with a hammer"
                   data-src="static/videos/sim/beat_block_hammer.mp4" data-title="Hit the block with a hammer. One arm picks up the hammer and brings its head down on the red block. Real time, 8 s. This program succeeded on 94% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/beat_block_hammer.jpg" data-loop="static/videos/sim/beat_block_hammer-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Hit the block with a hammer</span><span class="tile__sub">Pick up the hammer, strike the block</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Pick up the bottle upright"
                   data-src="static/videos/sim/adjust_bottle.mp4" data-title="Pick up the bottle upright. One arm grasps the bottle lying on its side and lifts it upright, cap pointing up. Real time, 8 s. This program succeeded on 96% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/adjust_bottle.jpg" data-loop="static/videos/sim/adjust_bottle-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Pick up the bottle upright</span><span class="tile__sub">From lying down to upright</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Place the bowl on the plate"
                   data-src="static/videos/sim/place_container_plate.mp4" data-title="Place the bowl on the plate. One arm grasps the bowl by its rim and sets it down on the plate. Real time, 8 s. This program succeeded on 90% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_container_plate.jpg" data-loop="static/videos/sim/place_container_plate-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Place the bowl on the plate</span><span class="tile__sub">Grasped by the rim, set on the plate</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Place the cup on the coaster"
                   data-src="static/videos/sim/place_empty_cup.mp4" data-title="Place the cup on the coaster. One arm picks up the empty cup and sets it down on the coaster. Real time, 7 s. This program succeeded on 100% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_empty_cup.jpg" data-loop="static/videos/sim/place_empty_cup-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Place the cup on the coaster</span><span class="tile__sub">Set down on the coaster</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Place one object left of another"
                   data-src="static/videos/sim/place_a2b_left.mp4" data-title="Place one object left of another. One arm picks up a small object and sets it down just to the left of the reference object (robot&#x27;s view). Real time, 8 s. This program succeeded on 84% of 50 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_a2b_left.jpg" data-loop="static/videos/sim/place_a2b_left-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Place one object left of another</span><span class="tile__sub">Set down left of the other object</span></figcaption>
         </figure>
-      </div>
+</div>
+</details>
+
     </div>
 
-    <div class="simbench">
-      <div class="simbench__head">
-        <h3>LIBERO</h3>
-        <p>All 10 LIBERO-10 tasks, one arm</p>
-      </div>
-      <div class="tiles">
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Bowl into the drawer"
-                  data-src="static/videos/sim/lb-kitchen4_bowl_drawer.mp4" data-title="Put the bowl in the drawer and close it. pick up the black bowl and set it in the open bottom drawer. Then push the drawer shut. Real time, 20 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen4_bowl_drawer.jpg" data-loop="static/videos/sim/lb-kitchen4_bowl_drawer-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Bowl into the drawer</span><span class="tile__sub">Into the open drawer, then push it shut</span></figcaption>
-        </figure>
-        <figure class="tile">
+    <div class="benchpanel" id="bench-libero" role="tabpanel" hidden>
+<div class="tiles tiles--4">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Mug into the microwave"
                   data-src="static/videos/sim/lb-kitchen6_mug_microwave.mp4" data-title="Put the mug in the microwave and close it. grasp the yellow-and-white mug by its handle and place it inside the microwave. Then swing the microwave door shut. Real time, 20 s. This program succeeded on 98% of LIBERO&rsquo;s 50 official initial states.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen6_mug_microwave.jpg" data-loop="static/videos/sim/lb-kitchen6_mug_microwave-loop.mp4"></video>
+          <span class="tile__metric">98% · 50 layouts</span>
           </button>
           <figcaption><span class="tile__name">Mug into the microwave</span><span class="tile__sub">Grasped by the handle, then the door closed</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Bowl into the drawer"
+                  data-src="static/videos/sim/lb-kitchen4_bowl_drawer.mp4" data-title="Put the bowl in the drawer and close it. pick up the black bowl and set it in the open bottom drawer. Then push the drawer shut. Real time, 20 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen4_bowl_drawer.jpg" data-loop="static/videos/sim/lb-kitchen4_bowl_drawer-loop.mp4"></video>
+          <span class="tile__metric">100% · 50 layouts</span>
+          </button>
+          <figcaption><span class="tile__name">Bowl into the drawer</span><span class="tile__sub">Into the open drawer, then push it shut</span></figcaption>
+        </figure>
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Mug on the plate, pudding beside"
+                  data-src="static/videos/sim/lb-living6_mug_plate_pudding.mp4" data-title="Put the mug on the plate and the pudding to its right. the white mug onto the plate. Then the chocolate pudding box to the right of the plate. Real time, 19 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living6_mug_plate_pudding.jpg" data-loop="static/videos/sim/lb-living6_mug_plate_pudding-loop.mp4"></video>
+          <span class="tile__metric">100% · 50 layouts</span>
+          </button>
+          <figcaption><span class="tile__name">Mug on the plate, pudding beside</span><span class="tile__sub">The pudding goes to the plate&rsquo;s right</span></figcaption>
+        </figure>
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stove on, moka pot on it"
+                  data-src="static/videos/sim/lb-kitchen3_stove_moka.mp4" data-title="Turn on the stove and put the moka pot on it. turn the stove knob on. Then carry the moka pot onto the burner. Real time, 19 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen3_stove_moka.jpg" data-loop="static/videos/sim/lb-kitchen3_stove_moka-loop.mp4"></video>
+          <span class="tile__metric">100% · 50 layouts</span>
+          </button>
+          <figcaption><span class="tile__name">Stove on, moka pot on it</span><span class="tile__sub">Turn the knob, then carry the pot</span></figcaption>
+        </figure>
+</div>
+<details class="simmore">
+<summary>Show the other 6 LIBERO-10 tasks</summary>
+<div class="tiles">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Both moka pots on the stove"
                   data-src="static/videos/sim/lb-kitchen8_two_moka.mp4" data-title="Put both moka pots on the stove. seat the first moka pot on the stove. Then seat the second one beside it. Real time, 21 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen8_two_moka.jpg" data-loop="static/videos/sim/lb-kitchen8_two_moka-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Both moka pots on the stove</span><span class="tile__sub">One pot at a time</span></figcaption>
         </figure>
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Stove on, moka pot on it"
-                  data-src="static/videos/sim/lb-kitchen3_stove_moka.mp4" data-title="Turn on the stove and put the moka pot on it. turn the stove knob on. Then carry the moka pot onto the burner. Real time, 19 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen3_stove_moka.jpg" data-loop="static/videos/sim/lb-kitchen3_stove_moka-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Stove on, moka pot on it</span><span class="tile__sub">Turn the knob, then carry the pot</span></figcaption>
-        </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Two mugs on two plates"
                   data-src="static/videos/sim/lb-living5_two_mugs_plates.mp4" data-title="Put the white mug on the left plate and the yellow mug on the right plate. the white mug onto the left plate. Then the yellow-and-white mug onto the right plate. Real time, 18 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living5_two_mugs_plates.jpg" data-loop="static/videos/sim/lb-living5_two_mugs_plates-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Two mugs on two plates</span><span class="tile__sub">White mug left, yellow mug right</span></figcaption>
         </figure>
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Mug on the plate, pudding beside"
-                  data-src="static/videos/sim/lb-living6_mug_plate_pudding.mp4" data-title="Put the mug on the plate and the pudding to its right. the white mug onto the plate. Then the chocolate pudding box to the right of the plate. Real time, 19 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living6_mug_plate_pudding.jpg" data-loop="static/videos/sim/lb-living6_mug_plate_pudding-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Mug on the plate, pudding beside</span><span class="tile__sub">The pudding goes to the plate&rsquo;s right</span></figcaption>
-        </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Soup and cheese in the basket"
                   data-src="static/videos/sim/lb-living1_soup_cheese_basket.mp4" data-title="Put the soup and the cream cheese in the basket. the alphabet soup can into the basket. Then the cream cheese box into the basket. Real time, 21 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living1_soup_cheese_basket.jpg" data-loop="static/videos/sim/lb-living1_soup_cheese_basket-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Soup and cheese in the basket</span><span class="tile__sub">The can first, then the box</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Soup and sauce in the basket"
                   data-src="static/videos/sim/lb-living2_soup_sauce_basket.mp4" data-title="Put the soup and the tomato sauce in the basket. pick up the alphabet soup can and drop it in the basket. Then the same for the tomato sauce bottle. Real time, 21 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living2_soup_sauce_basket.jpg" data-loop="static/videos/sim/lb-living2_soup_sauce_basket-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Soup and sauce in the basket</span><span class="tile__sub">The can, then the bottle</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Cheese and butter in the basket"
                   data-src="static/videos/sim/lb-living2_cheese_butter_basket.mp4" data-title="Put the cream cheese and the butter in the basket. the cream cheese box into the basket. Then the butter into the basket. Real time, 22 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living2_cheese_butter_basket.jpg" data-loop="static/videos/sim/lb-living2_cheese_butter_basket-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Cheese and butter in the basket</span><span class="tile__sub">Two boxes, one at a time</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Book into the caddy"
                   data-src="static/videos/sim/lb-study1_book_caddy.mp4" data-title="Put the book in the back compartment of the caddy. pick up the black book, carry it over the desk caddy and slide it into the back compartment. Real time, 10 s. This program succeeded on 100% of LIBERO&rsquo;s 50 official initial states.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-study1_book_caddy.jpg" data-loop="static/videos/sim/lb-study1_book_caddy-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Book into the caddy</span><span class="tile__sub">Into the back compartment</span></figcaption>
         </figure>
-      </div>
+</div>
+</details>
+
     </div>
 
-    <div class="simbench">
-      <div class="simbench__head">
-        <h3>RoboDojo</h3>
-        <p>3 tasks, two layouts each</p>
-      </div>
-      <div class="tiles">
-        <figure class="tile">
+    <div class="benchpanel" id="bench-robodojo" role="tabpanel" hidden>
+<div class="tiles tiles--3">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Build a wooden tower"
                   data-src="static/videos/sim/rd-build_tower.mp4" data-title="Build a wooden tower. The two arms stand two pillars up, lift the long board onto them together, add two more pillars, lift the short board on top together, then place a plate and the roof. Real time, 40 s. This program scored 82% on average over 30 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-build_tower.jpg" data-loop="static/videos/sim/rd-build_tower-loop.mp4"></video>
+          <span class="tile__metric">82% · 6 stages</span>
           </button>
           <figcaption><span class="tile__name">Build a wooden tower</span><span class="tile__sub">Six stages: pillars, long board, pillars, short board, plate, roof</span></figcaption>
         </figure>
-        <figure class="tile">
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
+                  data-src="static/videos/sim/rd-stack_blocks_random.mp4" data-title="Stack three blocks. One arm picks up the three blocks one at a time and stacks them in the middle of the cluttered table. Real time, 16 s. This program scored 87% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_blocks_random.jpg" data-loop="static/videos/sim/rd-stack_blocks_random-loop.mp4"></video>
+          <span class="tile__metric">87% · 30 layouts</span>
+          </button>
+          <figcaption><span class="tile__name">Stack three blocks</span><span class="tile__sub">One arm, on a cluttered table</span></figcaption>
+        </figure>
+<figure class="tile">
+          <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
+                  data-src="static/videos/sim/rd-stack_bowls_random.mp4" data-title="Stack three bowls. Both arms move the bowls one at a time and nest all three into a single stack on the cluttered table. Real time, 26 s. This program scored 97% on average over 30 evaluation layouts.">
+            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_bowls_random.jpg" data-loop="static/videos/sim/rd-stack_bowls_random-loop.mp4"></video>
+          <span class="tile__metric">97% · 30 layouts</span>
+          </button>
+          <figcaption><span class="tile__name">Stack three bowls</span><span class="tile__sub">Both arms, on a cluttered table</span></figcaption>
+        </figure>
+</div>
+<details class="simmore">
+<summary>Show the same programs on other layouts (+3)</summary>
+<div class="tiles tiles--3">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Build a wooden tower"
                   data-src="static/videos/sim/rd-build_tower-2.mp4" data-title="Build a wooden tower. The two arms stand two pillars up, lift the long board onto them together, add two more pillars, lift the short board on top together, then place a plate and the roof. Real time, 40 s. This program scored 82% on average over 30 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-build_tower-2.jpg" data-loop="static/videos/sim/rd-build_tower-2-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Build a wooden tower</span><span class="tile__sub">The same program on another layout</span></figcaption>
         </figure>
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
-                  data-src="static/videos/sim/rd-stack_blocks_random.mp4" data-title="Stack three blocks. One arm picks up the three blocks one at a time and stacks them in the middle of the cluttered table. Real time, 16 s. This program scored 87% on average over 30 evaluation layouts.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_blocks_random.jpg" data-loop="static/videos/sim/rd-stack_blocks_random-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Stack three blocks</span><span class="tile__sub">One arm, on a cluttered table</span></figcaption>
-        </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
                   data-src="static/videos/sim/rd-stack_blocks_random-2.mp4" data-title="Stack three blocks. The left arm picks up two blocks one at a time and stacks them in the middle of the cluttered table; the right arm adds the third. Real time, 17 s. This program scored 87% on average over 30 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_blocks_random-2.jpg" data-loop="static/videos/sim/rd-stack_blocks_random-2-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Stack three blocks</span><span class="tile__sub">Left arm stacks two, right arm adds the third</span></figcaption>
         </figure>
-        <figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
-                  data-src="static/videos/sim/rd-stack_bowls_random.mp4" data-title="Stack three bowls. Both arms move the bowls one at a time and nest all three into a single stack on the cluttered table. Real time, 26 s. This program scored 97% on average over 30 evaluation layouts.">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_bowls_random.jpg" data-loop="static/videos/sim/rd-stack_bowls_random-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Stack three bowls</span><span class="tile__sub">Both arms, on a cluttered table</span></figcaption>
-        </figure>
-        <figure class="tile">
+<figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
                   data-src="static/videos/sim/rd-stack_bowls_random-2.mp4" data-title="Stack three bowls. Both arms move the bowls one at a time and nest all three into a single stack on the cluttered table. Real time, 26 s. This program scored 97% on average over 30 evaluation layouts.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/rd-stack_bowls_random-2.jpg" data-loop="static/videos/sim/rd-stack_bowls_random-2-loop.mp4"></video>
           </button>
           <figcaption><span class="tile__name">Stack three bowls</span><span class="tile__sub">The same program on another layout</span></figcaption>
         </figure>
-      </div>
-    </div>
+</div>
+</details>
 
-<!-- sim-cases:begin (written by drill-site-build/add_cases.py) -->
-    <div class="cases">
-      <header class="mech__head">
-        <h3>Typical runs, step by step</h3>
-        <p class="mech__lead">Each program is a list of steps, and every step ends in a check written as code. The bar under each clip follows the program as it runs on an evaluation layout: a failed check is tried again in place, without calling the model.</p>
-        <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span></p>
-      </header>
-      <div class="simgrid simgrid--2">
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-handover.jpg" src="static/videos/sim/case-rt-handover.mp4" aria-label="A missed grasp, tried again deeper"></video>
-          <span class="rcard__tag">RoboTwin · Hand over the block</span>
-          <span class="rcard__badge">2×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pick · running"], [2.93, 0, "is-retry", "pick · check failed → try 2 (pick_depth 0.036)"], [5.0, 0, "is-ok", "pick · check passed on try 2"], [5.0, 1, "is-run", "present · running"], [5.88, 1, "is-ok", "present · check passed"], [5.88, 2, "is-run", "transfer · running"], [7.6, 2, "is-ok", "transfer · check passed"], [7.6, 3, "is-run", "place · running"], [8.63, 3, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pick</li><li>present</li><li>transfer</li><li>place</li></ol>
-          <p class="steps__msg">pick · running</p>
-        </div>
-        <figcaption><b class="simstep">A missed grasp, tried again deeper</b>The first grasp closes on the top of the block and rises without it, so the held check fails. The second try grasps 6 mm deeper; the block is lifted, handed to the other arm and set on the blue pad.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-rt-blocks.jpg" src="static/videos/sim/case-rt-blocks.mp4" aria-label="Two more tries for one placement"></video>
-          <span class="rcard__tag">RoboTwin · Stack three blocks</span>
-          <span class="rcard__badge">3×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.2, 0, "is-run", "pick_red · running"], [1.48, 0, "is-ok", "pick_red · check passed"], [1.48, 1, "is-run", "place_red · running"], [3.41, 1, "is-ok", "place_red · check passed"], [3.41, 2, "is-run", "pick_green · running"], [4.61, 2, "is-ok", "pick_green · check passed"], [4.61, 3, "is-run", "place_green · running"], [6.44, 3, "is-retry", "place_green · check failed → try 2 (lift 0.157)"], [9.4, 3, "is-retry", "place_green · check failed → try 3 (lift 0.145)"], [12.31, 3, "is-ok", "place_green · check passed on try 3"], [12.31, 4, "is-run", "pick_blue · running"], [13.46, 4, "is-ok", "pick_blue · check passed"], [13.46, 5, "is-run", "place_blue · running"], [14.32, 5, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pick red</li><li>place red</li><li>pick green</li><li>place green</li><li>pick blue</li><li>place blue</li></ol>
-          <p class="steps__msg">pick_red · running</p>
-        </div>
-        <figcaption><b class="simstep">Two more tries for one placement</b>The green block lands, but its placement check fails twice. The program lifts the block and sets it down again, with a lower lift each time, and the third try passes.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-lb-drawer.jpg" src="static/videos/sim/case-lb-drawer.mp4" aria-label="A missed grasp, tried again wider"></video>
-          <span class="rcard__tag">LIBERO · Bowl into the drawer</span>
-          <span class="rcard__badge">2×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pick · running"], [2.7, 0, "is-retry", "pick · check failed → try 2 (rim 0.0375)"], [6.4, 0, "is-ok", "pick · check passed on try 2"], [6.4, 1, "is-run", "place · running"], [9.7, 1, "is-ok", "place · check passed"], [9.7, 2, "is-run", "push · running"], [11.95, 2, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pick</li><li>place</li><li>push</li></ol>
-          <p class="steps__msg">pick · running</p>
-        </div>
-        <figcaption><b class="simstep">A missed grasp, tried again wider</b>The gripper closes on the bowl&#x27;s rim and rises without it, so the held check fails. The second try grasps 4.5 mm further out; the bowl goes into the drawer and the drawer is pushed shut.</figcaption>
-      </figure>
-      <figure class="rcard">
-        <div class="rcard__media">
-          <video muted loop playsinline preload="none" poster="static/images/sim/case-lb-microwave.jpg" src="static/videos/sim/case-lb-microwave.mp4" aria-label="Left short of the microwave"></video>
-          <span class="rcard__tag">LIBERO · Mug into the microwave</span>
-          <span class="rcard__badge">2×</span>
-        </div>
-        <div class="steps" aria-hidden="true" data-track='[[0.3, 0, "is-run", "pickup · running"], [2.72, 0, "is-ok", "pickup · check passed"], [2.72, 1, "is-run", "place · running"], [5.72, 1, "is-retry", "place · check failed → try 2 (release_z 1.03)"], [10.12, 1, "is-ok", "place · check passed on try 2"], [10.12, 2, "is-run", "close · running"], [13.07, 2, "is-ok", "task check passed: success"]]'>
-          <ol class="steps__bar"><li>pickup</li><li>place</li><li>close</li></ol>
-          <p class="steps__msg">pickup · running</p>
-        </div>
-        <figcaption><b class="simstep">Left short of the microwave</b>The first placement leaves the mug at the microwave&#x27;s opening, short of the inside, so the placement check fails. The second try releases it 7 mm higher; the mug goes in and the door is closed.</figcaption>
-      </figure>
-      </div>
     </div>
-<!-- sim-cases:end -->
-<!-- sim-practice:begin (written by drill-site-build/add_practice.py) -->
-    <div class="cases">
-      <header class="mech__head">
-        <h3>Practise from the saved state</h3>
-        <p class="mech__lead">Two learning sessions of Drill, re-run without calling the model. In each, a whole run fails at one step; later the learner restores a state saved after the stage before that step and tries only the step. The two clips of a pair show the same robot time.</p>
-        <p class="steps__legend" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>check passed</span><span><i class="is-retry"></i>failed, trying again</span><span><i class="is-no"></i>failed, run stopped</span><span><i class="is-saved"></i>restored from a saved state</span></p>
-      </header>
-      <p class="cases__sub"><b>LIBERO-10</b> · put the mug on the plate, then the pudding to its right. A whole run fails at the pudding and knocks the mug over; the next episode restores the state saved after stage 1 (on another layout) and tries only the failed step.</p>
-      <div class="simgrid simgrid--3">
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-start.jpg" src="static/videos/sim/practice-lb-living6-from-start.mp4" aria-label="The whole run, from the start"></video>
-            <span class="rcard__tag simtag--a">From the start</span>
-            <span class="rcard__badge">3×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[3.8, 0, "is-ok", "place_mug · check passed"], [3.8, 1, "is-run", "place_pudding · running"], [8.71, 1, "is-retry", "place_pudding · check failed → try 2 (right 0.1035)"], [11.94, 1, "is-no", "mug knocked off the plate: 1 of 2, run stopped"]]'>
-            <ol class="steps__bar"><li>mug</li><li>pudding</li></ol>
-            <p class="steps__msg">place_mug · running</p>
-          </div>
-          <figcaption><b class="simstep">The whole run, from the start</b>The mug takes the first 11 s; the pudding step fails, and its retry knocks the mug off the plate.</figcaption>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved.jpg" src="static/videos/sim/practice-lb-living6-from-saved.mp4" aria-label="Only the failed step, again and again"></video>
-            <span class="rcard__tag simtag--b">From the saved state</span>
-            <span class="rcard__badge">3×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[5.13, 1, "is-retry", "try 1 failed (1 of 2) → restore, try 2 (right 0.132)"], [9.54, 1, "is-retry", "try 2 failed (0 of 2) → restore, try 3 (right 0.139)"], [11.94, 1, "is-retry", "same robot time: three tries of the failed step"]]'>
-            <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
-            <p class="steps__msg">stage 1 state restored · try 1</p>
-          </div>
-          <figcaption><b class="simstep">Only the failed step, again and again</b>The saved state already has the mug on the plate, so the same time buys three tries.</figcaption>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-lb-living6-from-saved-all6.jpg" src="static/videos/sim/practice-lb-living6-from-saved-all6.mp4" aria-label="Until it passes"></video>
-            <span class="rcard__tag simtag--b">From the saved state</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[3.85, 1, "is-retry", "try 1 failed (1 of 2) → try 2"], [7.16, 1, "is-retry", "try 2 failed (0 of 2) → try 3"], [9.73, 1, "is-retry", "try 3: check passed, but the mug fell (1 of 2) → try 4, new release height"], [12.12, 1, "is-ok", "try 4 passed (2 of 2)"], [14.35, 1, "is-ok", "try 5 passed (2 of 2)"], [16.73, 1, "is-ok", "try 6 passed (2 of 2): the new values go into the program"]]'>
-            <ol class="steps__bar"><li class="is-saved">mug</li><li class="is-run">pudding</li></ol>
-            <p class="steps__msg">stage 1 state restored · try 1</p>
-          </div>
-          <figcaption><b class="simstep">Until it passes</b>Tries 4 to 6 use a new release height and pass. With it, 11 of 12 whole runs on new layouts pass.</figcaption>
-        </figure>
-      </div>
-      <p class="cases__sub"><b>RoboTwin 2.0</b> · stand the mug up at the table centre, then hang it on the rack. A whole run fails at the hanging step; the system then starts a practice of that step from states saved after stage 1 on other layouts.</p>
-      <div class="simgrid simgrid--2">
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-rt-hanging_mug-from-start.jpg" src="static/videos/sim/practice-rt-hanging_mug-from-start.mp4" aria-label="The whole run, from the start"></video>
-            <span class="rcard__tag simtag--a">From the start</span>
-            <span class="rcard__badge">2×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[4.82, 0, "is-ok", "stage_mug · check passed"], [4.82, 1, "is-run", "thread_handle · running"], [6.78, 1, "is-no", "thread_handle · failed: the rack estimate was a pump dispenser"], [7.85, 1, "is-no", "the mug ends on its side: 0 of 1, run stopped"]]'>
-            <ol class="steps__bar"><li class="is-run">stage mug</li><li>hang mug</li></ol>
-            <p class="steps__msg">stage_mug · running</p>
-          </div>
-          <figcaption><b class="simstep">The whole run, from the start</b>Stage 1 stands the mug up in 9 s. Hanging it fails: the rack estimate was the top of a pump dispenser, and the mug ends on its side.</figcaption>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/sim/practice-rt-hanging_mug-from-saved.jpg" src="static/videos/sim/practice-rt-hanging_mug-from-saved.mp4" aria-label="Only the failed step, from the saved state"></video>
-            <span class="rcard__tag simtag--b">From the saved state</span>
-            <span class="rcard__badge">2×</span>
-          </div>
-          <div class="steps" aria-hidden="true" data-track='[[5.57, 1, "is-ok", "try 1 passed (1 of 1) → restore, try 2"], [5.6, 1, "is-run", ""], [7.8, 1, "is-run", "same robot time: the failed step already passed"]]'>
-            <ol class="steps__bar"><li class="is-saved">stage mug</li><li class="is-run">hang mug</li></ol>
-            <p class="steps__msg">stage 1 state restored · try 1</p>
-          </div>
-          <figcaption><b class="simstep">Only the failed step, from the saved state</b>The system starts the practice itself, after the agent fixed the rack detector. Each try restores a state saved after stage 1 and runs only the hanging step. In the session 10 of 16 tries pass, and the next two whole runs pass.</figcaption>
-        </figure>
-      </div>
-    </div>
-<!-- sim-practice:end -->
   </div>
 </section>
 
@@ -1092,7 +957,7 @@
       <ul>
         <li><a href="#demos">Real-robot demos</a></li>
         <li><a href="#sim-demos">Simulation</a></li>
-        <li><a href="#sim">Simulation gallery</a></li>
+        <li><a href="#sim">Simulation highlights</a></li>
         <li><a href="#abstract">Abstract</a></li>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#method">Method</a></li>
