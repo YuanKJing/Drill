@@ -173,10 +173,12 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .dex__item:nth-child(n + 4) { grid-column: span 3; }
 .dex .player__meta { margin-top: 12px; }
 .dex .player__meta p { font-size: .93rem; line-height: 1.5; }
+.dex__grid--one .dex__item { grid-column: 2 / span 4; }   /* a single clip (Astribot): two thirds wide, centred */
 @media (max-width: 860px) {   /* two per row; an odd last clip keeps the same width, centred */
   .dex__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dex__item, .dex__item:nth-child(n + 4) { grid-column: auto; }
   .dex__item:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--cg) / 2); }
+  .dex__grid--one .dex__item:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
 }
 @media (max-width: 600px) {
   .dex__grid { grid-template-columns: minmax(0, 1fr); }
