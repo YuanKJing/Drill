@@ -47,7 +47,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-h1, h2, h3, p, figure, dl, dd, ul, pre { margin: 0; }
+h1, h2, h3, h4, p, figure, dl, dd, ul, pre { margin: 0; }
 ul { padding: 0; list-style: none; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -158,6 +158,12 @@ sup { font-size: .68em; line-height: 0; }
 .toc a { display: block; padding: 5px 8px 5px 12px; border-left: 2px solid #d3d9e8; color: var(--mute); text-decoration: none; transition: color .2s, border-color .2s; }
 .toc a:hover { color: var(--ink); border-left-color: #9aa1b5; }
 .toc a.is-here { color: var(--drill); border-left-color: var(--drill); font-weight: 600; }
+/* the robots under Real-robot demos: indented, each on a short tick off the line */
+.toc__sub a { position: relative; padding-left: 26px; font-size: .8rem; }
+.toc__sub a::before { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1px; background: #d3d9e8; transition: background-color .2s; }
+.toc__sub a:hover::before { background: #9aa1b5; }
+.toc__sub a.is-here::before { background: var(--drill); }
+.toc li:has(a.is-here) > a:not(.is-here) { color: var(--ink); }   /* the title of the part being read */
 @media (min-width: 1500px) {
   .page { grid-template-columns: minmax(0, 1fr); }
   .toc { position: fixed; top: 104px; left: max(20px, calc((100vw - var(--wrap)) / 2 + var(--pad) - 204px)); width: 164px; max-height: calc(100vh - 128px); overflow-y: auto; z-index: 20; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity .25s, transform .25s, visibility .25s; }
@@ -172,7 +178,7 @@ sup { font-size: .68em; line-height: 0; }
 .sec-head { display: block; }
 .sec-head p, .simsec__head p { margin-top: 14px; max-width: none; font-size: 1.0625rem; line-height: 1.65; color: var(--mute); }
 h2 { font-family: var(--serif); font-size: clamp(2.125rem, 4.4vw, 3.375rem); font-weight: 500; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
-h3 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.012em; }
+h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.012em; }
 @media (min-width: 700px) {
   .sec-head p, .simsec__head p, .abstract { text-align: justify; hyphens: auto; }
 }
@@ -181,12 +187,17 @@ h3 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-heigh
 
 /* ── Real robot ── */
 .theater { --rail: clamp(15rem, 25vw, 20rem); --gap: clamp(16px, 2vw, 26px); --pp: clamp(10px, 1.3vw, 16px); }
-.demo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
-.stage { margin-top: clamp(24px, 3vw, 36px); display: grid; grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--gap); align-items: start; padding: var(--pp); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
+/* one title, then one part per robot under it (Dual-arm Piper, Dexterous hands, Astribot): a smaller serif
+   subtitle each, the parts split by rules as wide as the text */
+.robot { margin-top: clamp(30px, 3.6vw, 46px); }
+.robot + .robot { margin-top: clamp(52px, 6vw, 84px); padding-top: clamp(40px, 4.6vw, 60px); border-top: 1px solid var(--rule); }
+.robot__title { font: 500 clamp(1.625rem, 2.6vw, 2.125rem)/1.1 var(--serif); letter-spacing: -.005em; }
+.demo-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.stage { margin-top: clamp(14px, 1.8vw, 20px); display: grid; grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--gap); align-items: start; padding: var(--pp); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
 .player { margin: 0; }
 .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #10131f; border-radius: 12px; }
 .player__meta { margin-top: 14px; padding-inline: 2px; }
-.player__meta h3 { font-size: 1.1rem; }
+.player__meta h4 { font-size: 1.1rem; }
 .player__meta p { margin-top: 3px; font-size: .98rem; color: var(--mute); max-width: 44em; }
 
 .speed { display: inline-flex; flex: none; padding: 3px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; }
@@ -195,7 +206,7 @@ h3 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-heigh
 .speed button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(22, 26, 46, .16); }
 
 /* dexterous hands: five clips, three on top and two below (six columns: 2+2+2, 3+3); title and text under each clip */
-.dex__grid { --cg: clamp(16px, 2vw, 26px); margin-top: clamp(24px, 3vw, 36px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 40px) var(--cg); align-items: start; }
+.dex__grid { --cg: clamp(16px, 2vw, 26px); margin-top: clamp(18px, 2.2vw, 26px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 40px) var(--cg); align-items: start; }
 .dex__item { grid-column: span 2; min-width: 0; }
 .dex__item:nth-child(n + 4) { grid-column: span 3; }
 .dex .player__meta { margin-top: 12px; }
@@ -231,7 +242,6 @@ h3 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-heigh
 .playlist { display: grid; gap: 14px; align-content: start; }
 .playlist__group { display: grid; gap: 8px; }
 .playlist__group + .playlist__group { border-top: 1px solid var(--rule); padding-top: 14px; }
-.playlist__title { margin: 4px 0 4px 2px; font: 600 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 .clip { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 6px 10px 6px 6px; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; transition: border-color .2s, background-color .2s; }
 .clip:hover { border-color: #c5cce0; }
 .clip.is-on { border-color: var(--drill); background: color-mix(in srgb, var(--drill) 6%, #fff); }
@@ -487,7 +497,6 @@ td b { font-weight: 700; }
 @media (max-width: 860px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
   .playlist__group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 12px; }
-  .playlist__title { grid-column: 1 / -1; }
 }
 /* twelve authors: six a row on wide screens, four a row (three rows) once six no longer fit */
 @media (max-width: 1280px) {

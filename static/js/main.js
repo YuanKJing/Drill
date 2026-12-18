@@ -152,7 +152,7 @@
         if (tile) { tile.click(); return; }
         var clip = $('.clip[data-src="' + to + '"]');
         if (!clip) return;
-        $('#demos').scrollIntoView({ behavior: how, block: 'start' });
+        $('#dual-arm-piper').scrollIntoView({ behavior: how, block: 'start' });   // the Piper player sits under its own subtitle
         if (!clip.classList.contains('is-on')) clip.click();
         else if (player && player.paused) playPlayer();
       });

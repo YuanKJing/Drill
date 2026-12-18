@@ -332,125 +332,124 @@
   <p class="wall__note">Real-robot clips play at 8×, simulation clips at 2× to 24×.</p>
 </section>
 
-<!-- ───────────── Real robot ───────────── -->
+<!-- ───────────── Real robot: one title, then one part per robot (Dual-arm Piper, Dexterous hands, Astribot) ───────────── -->
 <section class="theater" aria-labelledby="demos">
   <div class="wrap">
-    <header class="demo-head">
-      <div class="head">
-        <p class="eyebrow">Real world</p>
-        <h2 id="demos">Real-robot demos</h2>
-      </div>
-      <div class="speed" id="player-speed" role="group" aria-label="Playback speed">
-        <button type="button" data-speed="1" aria-pressed="true">1×</button>
-        <button type="button" data-speed="2" aria-pressed="false">2×</button>
-        <button type="button" data-speed="4" aria-pressed="false">4×</button>
-      </div>
-    </header>
-
-    <div class="stage">
-      <figure class="player">
-        <video id="player" controls playsinline muted preload="metadata"
-               poster="static/images/poster-hanoi-rollout-layout.jpg"
-               src="static/videos/hanoi-rollout-layout.mp4"></video>
-        <figcaption class="player__meta">
-          <h3 id="clip-title">Two-arm Tower of Hanoi</h3>
-          <p id="clip-text">Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.</p>
-        </figcaption>
-      </figure>
-
-      <nav class="playlist" aria-label="Videos">
-        <div class="playlist__group">
-          <h3 class="playlist__title">Dual-arm Piper</h3>
-          <button type="button" class="clip is-on" aria-current="true"
-                data-src="static/videos/hanoi-rollout-layout.mp4"
-                data-src4x="static/videos/hanoi-rollout-layout-4x.mp4"
-                data-poster="static/images/poster-hanoi-rollout-layout.jpg"
-                data-title="Two-arm Tower of Hanoi"
-                data-text="Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.">
-            <img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="160" height="90">
-            <span class="clip__body">
-              <span class="clip__title">Tower of Hanoi</span>
-              <span class="clip__time">6:12</span>
-            </span>
-          </button>
-          <button type="button" class="clip"
-                data-src="static/videos/single-arm-hanoi.mp4"
-                data-poster="static/images/poster-single-arm-hanoi.jpg"
-                data-title="One-arm Tower of Hanoi"
-                data-text="One arm rebuilds the tower on another peg, disk by disk.">
-            <img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="160" height="90">
-            <span class="clip__body">
-              <span class="clip__title">One-arm Tower of Hanoi</span>
-              <span class="clip__time">2:29</span>
-            </span>
-          </button>
-          <button type="button" class="clip"
-                data-src="static/videos/towel-fold-live-drill.mp4"
-                data-poster="static/images/poster-towel-fold-live-drill.jpg"
-                data-title="Two-arm towel folding, live Drill session"
-                data-text="Drill at work in real time. The first trial is refused at the far-edge waypoint. The agent checks reachability without moving, patches the fold stage, and the retry from the rest state folds the towel.">
-            <img src="static/images/poster-towel-fold-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-            <span class="clip__body">
-              <span class="clip__title">Towel folding</span>
-              <span class="clip__time">3:38</span>
-            </span>
-          </button>
-          <button type="button" class="clip"
-                data-src="static/videos/whiteboard-erase-live-drill.mp4"
-                data-poster="static/images/poster-whiteboard-erase-live-drill.jpg"
-                data-title="One-arm whiteboard wiping, live Drill session"
-                data-text="A fresh layout in the middle of a Drill session. The program the agent just fixed runs unchanged: the right arm picks up the eraser, wipes the writing in three strokes and puts the eraser back.">
-            <img src="static/images/poster-whiteboard-erase-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-            <span class="clip__body">
-              <span class="clip__title">Whiteboard wiping</span>
-              <span class="clip__time">1:25</span>
-            </span>
-          </button>
-          <button type="button" class="clip"
-                data-src="static/videos/pen-holder-live-drill.mp4"
-                data-poster="static/images/poster-pen-holder-live-drill.jpg"
-                data-title="Two-arm pen into holder, live Drill session"
-                data-text="A fresh layout right after the agent fixed the retreat that failed on the previous layout. The left arm picks up the pen and hands it over; the right arm puts it in the holder and backs away along the new upward retreat.">
-            <img src="static/images/poster-pen-holder-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-            <span class="clip__body">
-              <span class="clip__title">Pen into holder</span>
-              <span class="clip__time">1:46</span>
-            </span>
-          </button>
-          <button type="button" class="clip"
-                  data-src="static/videos/tube-rack-live-drill.mp4"
-                  data-poster="static/images/poster-tube-rack-live-drill.jpg"
-                  data-title="Two-arm tubes into rack, live Drill session"
-                  data-text="The first trial of a program the agent has just written. Both arms pick up a tube at the same time, carry the tubes over the rack and seat them in two holes, then release and back away.">
-            <img src="static/images/poster-tube-rack-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-            <span class="clip__body">
-              <span class="clip__title">Tubes into rack</span>
-              <span class="clip__time">1:06</span>
-            </span>
-          </button>
-          <button type="button" class="clip"
-                  data-src="static/videos/cup-pour-live-drill.mp4"
-                  data-poster="static/images/poster-cup-pour-live-drill.jpg"
-                  data-title="Two-arm pouring water, live Drill session"
-                  data-text="The right arm grips the cup by its rim and sets it on the coaster; the left arm grips the bottle from the side. On the first lift the bottle slips in the jaw and the trial stops; Drill retries the grasp in place, a little lower, then the arm pours and puts the bottle back on the rack.">
-            <img src="static/images/poster-cup-pour-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-            <span class="clip__body">
-              <span class="clip__title">Pouring water</span>
-              <span class="clip__time">4:56</span>
-            </span>
-          </button>
-        </div>
-      </nav>
+    <div class="head">
+      <p class="eyebrow">Real world</p>
+      <h2 id="demos">Real-robot demos</h2>
     </div>
 
-  </div>
-</section>
+    <!-- Dual-arm Piper: the player and its playlist; the speed buttons act on this player only -->
+    <div class="robot" id="dual-arm-piper">
+      <header class="demo-head">
+        <h3 class="robot__title">Dual-arm Piper</h3>
+        <div class="speed" id="player-speed" role="group" aria-label="Playback speed">
+          <button type="button" data-speed="1" aria-pressed="true">1×</button>
+          <button type="button" data-speed="2" aria-pressed="false">2×</button>
+          <button type="button" data-speed="4" aria-pressed="false">4×</button>
+        </div>
+      </header>
 
-<!-- Dexterous hands: five clips outside the playlist, three on top and two below -->
-<section class="theater theater--next" aria-labelledby="dexterous-hands-title">
-  <div class="wrap">
-    <div class="dex" id="dexterous-hands">
-      <h2 id="dexterous-hands-title">Dexterous hands</h2>
+      <div class="stage">
+        <figure class="player">
+          <video id="player" controls playsinline muted preload="metadata"
+                 poster="static/images/poster-hanoi-rollout-layout.jpg"
+                 src="static/videos/hanoi-rollout-layout.mp4"></video>
+          <figcaption class="player__meta">
+            <h4 id="clip-title">Two-arm Tower of Hanoi</h4>
+            <p id="clip-text">Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.</p>
+          </figcaption>
+        </figure>
+
+        <nav class="playlist" aria-label="Dual-arm Piper videos">
+          <div class="playlist__group">
+            <button type="button" class="clip is-on" aria-current="true"
+                  data-src="static/videos/hanoi-rollout-layout.mp4"
+                  data-src4x="static/videos/hanoi-rollout-layout-4x.mp4"
+                  data-poster="static/images/poster-hanoi-rollout-layout.jpg"
+                  data-title="Two-arm Tower of Hanoi"
+                  data-text="Two arms move three disks in seven moves. The tower starts on the left peg, as it did during the rollout.">
+              <img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="160" height="90">
+              <span class="clip__body">
+                <span class="clip__title">Tower of Hanoi</span>
+                <span class="clip__time">6:12</span>
+              </span>
+            </button>
+            <button type="button" class="clip"
+                  data-src="static/videos/single-arm-hanoi.mp4"
+                  data-poster="static/images/poster-single-arm-hanoi.jpg"
+                  data-title="One-arm Tower of Hanoi"
+                  data-text="One arm rebuilds the tower on another peg, disk by disk.">
+              <img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="160" height="90">
+              <span class="clip__body">
+                <span class="clip__title">One-arm Tower of Hanoi</span>
+                <span class="clip__time">2:29</span>
+              </span>
+            </button>
+            <button type="button" class="clip"
+                  data-src="static/videos/towel-fold-live-drill.mp4"
+                  data-poster="static/images/poster-towel-fold-live-drill.jpg"
+                  data-title="Two-arm towel folding, live Drill session"
+                  data-text="Drill at work in real time. The first trial is refused at the far-edge waypoint. The agent checks reachability without moving, patches the fold stage, and the retry from the rest state folds the towel.">
+              <img src="static/images/poster-towel-fold-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+              <span class="clip__body">
+                <span class="clip__title">Towel folding</span>
+                <span class="clip__time">3:38</span>
+              </span>
+            </button>
+            <button type="button" class="clip"
+                  data-src="static/videos/whiteboard-erase-live-drill.mp4"
+                  data-poster="static/images/poster-whiteboard-erase-live-drill.jpg"
+                  data-title="One-arm whiteboard wiping, live Drill session"
+                  data-text="A fresh layout in the middle of a Drill session. The program the agent just fixed runs unchanged: the right arm picks up the eraser, wipes the writing in three strokes and puts the eraser back.">
+              <img src="static/images/poster-whiteboard-erase-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+              <span class="clip__body">
+                <span class="clip__title">Whiteboard wiping</span>
+                <span class="clip__time">1:25</span>
+              </span>
+            </button>
+            <button type="button" class="clip"
+                  data-src="static/videos/pen-holder-live-drill.mp4"
+                  data-poster="static/images/poster-pen-holder-live-drill.jpg"
+                  data-title="Two-arm pen into holder, live Drill session"
+                  data-text="A fresh layout right after the agent fixed the retreat that failed on the previous layout. The left arm picks up the pen and hands it over; the right arm puts it in the holder and backs away along the new upward retreat.">
+              <img src="static/images/poster-pen-holder-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+              <span class="clip__body">
+                <span class="clip__title">Pen into holder</span>
+                <span class="clip__time">1:46</span>
+              </span>
+            </button>
+            <button type="button" class="clip"
+                    data-src="static/videos/tube-rack-live-drill.mp4"
+                    data-poster="static/images/poster-tube-rack-live-drill.jpg"
+                    data-title="Two-arm tubes into rack, live Drill session"
+                    data-text="The first trial of a program the agent has just written. Both arms pick up a tube at the same time, carry the tubes over the rack and seat them in two holes, then release and back away.">
+              <img src="static/images/poster-tube-rack-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+              <span class="clip__body">
+                <span class="clip__title">Tubes into rack</span>
+                <span class="clip__time">1:06</span>
+              </span>
+            </button>
+            <button type="button" class="clip"
+                    data-src="static/videos/cup-pour-live-drill.mp4"
+                    data-poster="static/images/poster-cup-pour-live-drill.jpg"
+                    data-title="Two-arm pouring water, live Drill session"
+                    data-text="The right arm grips the cup by its rim and sets it on the coaster; the left arm grips the bottle from the side. On the first lift the bottle slips in the jaw and the trial stops; Drill retries the grasp in place, a little lower, then the arm pours and puts the bottle back on the rack.">
+              <img src="static/images/poster-cup-pour-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
+              <span class="clip__body">
+                <span class="clip__title">Pouring water</span>
+                <span class="clip__time">4:56</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Dexterous hands: five clips outside the playlist, three on top and two below -->
+    <div class="robot dex" id="dexterous-hands">
+      <h3 class="robot__title">Dexterous hands</h3>
       <div class="dex__grid">
         <div class="dex__item">
           <figure class="player">
@@ -459,7 +458,7 @@
                    src="static/videos/table-to-box-hand-types.mp4"></video>
           </figure>
           <div class="player__meta">
-            <h3>Clearing the table</h3>
+            <h4>Clearing the table</h4>
             <p>Snack bag and cube, a hand type for each.</p>
           </div>
         </div>
@@ -470,7 +469,7 @@
                    src="static/videos/bottle-into-box-hand-change.mp4"></video>
           </figure>
           <div class="player__meta">
-            <h3>Changing the hand type</h3>
+            <h4>Changing the hand type</h4>
             <p>Two misses, then Tripod puts the bottle in.</p>
           </div>
         </div>
@@ -481,7 +480,7 @@
                    src="static/videos/cola-into-box-between-bottles.mp4"></video>
           </figure>
           <div class="player__meta">
-            <h3>Between the bottles</h3>
+            <h4>Between the bottles</h4>
             <p>Cola can out from between three bottles.</p>
           </div>
         </div>
@@ -492,7 +491,7 @@
                    src="static/videos/cola-into-box-replan.mp4"></video>
           </figure>
           <div class="player__meta">
-            <h3>Replanning after two misses</h3>
+            <h4>Replanning after two misses</h4>
             <p>Two misses, a reset, then a new plan gets the can in.</p>
           </div>
         </div>
@@ -503,21 +502,16 @@
                    src="static/videos/small-into-box-over-budget.mp4"></video>
           </figure>
           <div class="player__meta">
-            <h3>Two objects, one over budget</h3>
+            <h4>Two objects, one over budget</h4>
             <p>The pill bottle goes in; the cap runs out of budget.</p>
           </div>
         </div>
       </div>
     </div>
 
-  </div>
-</section>
-
-<!-- Astribot: Drill on the Astribot S1 (both arms; waist, head and base stay put), one clip outside the playlist -->
-<section class="theater theater--next" aria-labelledby="astribot-title">
-  <div class="wrap">
-    <div class="dex astribot" id="astribot">
-      <h2 id="astribot-title">Astribot</h2>
+    <!-- Astribot: Drill on the Astribot S1 (both arms; waist, head and base stay put), one clip outside the playlist -->
+    <div class="robot dex astribot" id="astribot">
+      <h3 class="robot__title">Astribot</h3>
       <div class="dex__grid dex__grid--one">
         <div class="dex__item">
           <figure class="player">
@@ -526,7 +520,7 @@
                    src="static/videos/astribot-stack-bowls.mp4"></video>
           </figure>
           <div class="player__meta">
-            <h3>Stacking the bowls</h3>
+            <h4>Stacking the bowls</h4>
             <p>Two arms nest green in blue, then pink on top; the panel shows the line behind each call.</p>
           </div>
         </div>
@@ -980,9 +974,13 @@
     <details open>
       <summary>On this page</summary>
       <ul>
-        <li><a href="#demos">Real-robot demos</a></li>
-        <li><a href="#dexterous-hands">Dexterous hands</a></li>
-        <li><a href="#astribot">Astribot</a></li>
+        <li><a href="#demos">Real-robot demos</a>
+          <ul class="toc__sub">
+            <li><a href="#dual-arm-piper">Dual-arm Piper</a></li>
+            <li><a href="#dexterous-hands">Dexterous hands</a></li>
+            <li><a href="#astribot">Astribot</a></li>
+          </ul>
+        </li>
         <li><a href="#local-retry">Local retry</a></li>
         <li><a href="#sim-demos">Learned in simulation</a></li>
         <li><a href="#sim">Simulation highlights</a></li>
