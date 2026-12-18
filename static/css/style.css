@@ -143,15 +143,15 @@ sup { font-size: .68em; line-height: 0; }
 
 /* ── Sections: wide bands split by full-width rules; each opens with the serif title,
       the first band of a part with a small mono label above it ── */
-.theater { padding-block: clamp(56px, 7vw, 104px); background: var(--card); border-block: 1px solid var(--rule); }
+.theater { padding-block: clamp(40px, 4.4vw, 64px); background: var(--card); border-block: 1px solid var(--rule); }
 .theater--next { border-top: 0; }
-.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font: 600 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 600 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .eyebrow::after { content: ""; flex: 1; max-width: 120px; height: 1px; background: var(--rule); }
 .eyebrow + h2 { scroll-margin-top: 36px; }
 
 /* ── Article, with "On this page" beside it. On wide screens the list leaves the grid,
       sits in the left margin and follows the whole page once the video wall has scrolled away ── */
-.page { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); align-items: start; padding-block: clamp(56px, 7vw, 104px); }
+.page { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); align-items: start; padding-block: clamp(40px, 4.4vw, 64px); }
 .toc { position: sticky; top: 104px; font-size: .84rem; line-height: 1.35; }
 .toc summary { display: block; margin: 0 0 10px 12px; font: 600 .69rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #9aa1b5; list-style: none; pointer-events: none; }
 .toc summary::-webkit-details-marker { display: none; }
@@ -171,13 +171,13 @@ sup { font-size: .68em; line-height: 0; }
 }
 
 .article { min-width: 0; max-width: 900px; }
-.psec + .psec { margin-top: clamp(56px, 7vw, 92px); }
-.article h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); margin-bottom: 20px; }
+.psec + .psec { margin-top: clamp(44px, 5vw, 64px); }
+.article h2 { font-size: clamp(1.75rem, 2.8vw, 2.375rem); margin-bottom: 16px; }
 .abstract { font-size: 1.0625rem; line-height: 1.72; max-width: 48em; }
 .lead { font-family: var(--tight); font-size: clamp(1.4rem, 2.3vw, 1.8rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin-block: 1.1em .9em !important; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: table; }
 .sec-head { display: block; }
-.sec-head p, .simsec__head p { margin-top: 14px; max-width: none; font-size: 1.0625rem; line-height: 1.65; color: var(--mute); }
-h2 { font-family: var(--serif); font-size: clamp(2.125rem, 4.4vw, 3.375rem); font-weight: 500; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
+.sec-head p, .simsec__head p { margin-top: 12px; max-width: 48em; font-size: 1.0625rem; line-height: 1.65; color: var(--mute); }
+h2 { font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 2.875rem); font-weight: 500; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
 h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.012em; }
 @media (min-width: 700px) {
   .sec-head p, .simsec__head p, .abstract { text-align: justify; hyphens: auto; }
@@ -189,9 +189,9 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .theater { --rail: clamp(15rem, 25vw, 20rem); --gap: clamp(16px, 2vw, 26px); --pp: clamp(10px, 1.3vw, 16px); }
 /* one title, then one part per robot under it (Dual-arm Piper, Dexterous hands, Astribot): a smaller serif
    subtitle each, the parts split by rules as wide as the text */
-.robot { margin-top: clamp(30px, 3.6vw, 46px); }
-.robot + .robot { margin-top: clamp(52px, 6vw, 84px); padding-top: clamp(40px, 4.6vw, 60px); border-top: 1px solid var(--rule); }
-.robot__title { font: 500 clamp(1.625rem, 2.6vw, 2.125rem)/1.1 var(--serif); letter-spacing: -.005em; }
+.robot { margin-top: clamp(22px, 2.6vw, 32px); }
+.robot + .robot { margin-top: clamp(36px, 4vw, 52px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--rule); }
+.robot__title { font: 500 clamp(1.5rem, 2.2vw, 1.875rem)/1.1 var(--serif); letter-spacing: -.005em; }
 .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
 .stage { margin-top: clamp(14px, 1.8vw, 20px); display: grid; grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--gap); align-items: start; padding: var(--pp); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
 .player { margin: 0; }
@@ -242,8 +242,8 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .playlist { display: grid; gap: 14px; align-content: start; }
 .playlist__group { display: grid; gap: 8px; }
 .playlist__group + .playlist__group { border-top: 1px solid var(--rule); padding-top: 14px; }
-.clip { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 6px 10px 6px 6px; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; transition: border-color .2s, background-color .2s; }
-.clip:hover { border-color: #c5cce0; }
+.clip { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 6px 10px 6px 6px; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; transition: border-color .2s, background-color .2s, transform .2s var(--ease), box-shadow .2s; }
+.clip:hover { border-color: #c5cce0; transform: translateY(-1px); box-shadow: 0 1px 2px rgba(22, 26, 46, .05), 0 8px 16px -10px rgba(22, 26, 46, .24); }
 .clip.is-on { border-color: var(--drill); background: color-mix(in srgb, var(--drill) 6%, #fff); }
 .clip img { display: block; width: 92px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
 .clip__body { display: grid; gap: 3px; min-width: 0; }
@@ -253,7 +253,7 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 
 
 /* ── Learned in simulation: three result loops, then pairs of practice loops with a step bar under each ── */
-.simsec { padding-block: clamp(56px, 7vw, 104px); --no: #e5484d; }
+.simsec { padding-block: clamp(40px, 4.4vw, 64px); --no: #e5484d; }
 .practice__lead { margin-top: 14px; max-width: 46em; color: var(--mute); }
 .simgrid { margin-top: 26px; display: grid; gap: 30px clamp(16px, 2.4vw, 30px); align-items: start; }
 .simgrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -424,12 +424,15 @@ td b { font-weight: 700; }
 .recov tbody tr.recov__pool { border-bottom: 1px solid var(--ink); }
 .recov__pool th, .recov__pool td { font-weight: 700; }
 .bell { position: relative; display: inline-block; width: clamp(120px, 26vw, 340px); height: 12px; vertical-align: middle; background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat; }
-.bell i { position: absolute; top: 50%; left: calc(var(--a) * 1%); right: calc(100% - var(--b) * 1%); height: 3px; transform: translateY(-50%); background: var(--retry); }
+.bell i { position: absolute; top: 50%; left: calc(var(--a) * 1%); right: calc(100% - (var(--a) + (var(--b) - var(--a)) * var(--t, 1)) * 1%); transition: --t 1.1s cubic-bezier(.2, .8, .2, 1) var(--rd, 0s); height: 3px; transform: translateY(-50%); background: var(--retry); }
 .bell i::before, .bell i::after { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%); }
 .bell i::before { left: 0; background: #fff; border: 2px solid var(--replay); }
 .bell i::after { left: 100%; background: var(--retry); }
 .bell__n { margin-left: 14px; color: var(--mute); }
-.bell__n b { color: var(--ink); margin-left: .35em; }
+.bell__n b { color: var(--ink); margin-left: .35em; transition: opacity .35s ease calc(var(--rd, 0s) + .6s); }
+@property --t { syntax: "<number>"; inherits: true; initial-value: 1; }
+.motion .recov:not(.is-in) .bell i { --t: 0; }
+.motion .recov:not(.is-in) .bell__n b { opacity: 0; }
 .bench th, .bench td { text-align: center; }
 .bench tbody th, .bench thead td { text-align: left; }
 .bench thead tr:first-child th { color: var(--ink); font-weight: 700; font-size: .92rem; border-bottom: 0; padding-bottom: 2px; }
@@ -466,7 +469,7 @@ td b { font-weight: 700; }
 .zoom__close { position: fixed; top: 12px; right: 16px; font-size: .95rem; font-weight: 700; padding: .55em 1.1em; background: var(--ink); color: #fff; border: 0; border-radius: 999px; }
 
 /* ── Simulation gallery ── */
-.gallery { padding-block: clamp(56px, 7vw, 104px); border-block: 1px solid var(--rule); }
+.gallery { padding-block: clamp(40px, 4.4vw, 64px); border-block: 1px solid var(--rule); }
 .cases { margin-top: clamp(48px, 6vw, 76px); --no: #e5484d; }
 .cases .simgrid { padding-top: 24px; border-top: 1px solid var(--rule); }
 .cases__sub { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--rule); font-size: .95rem; line-height: 1.55; color: var(--mute); }
@@ -543,13 +546,18 @@ td b { font-weight: 700; }
   .bell__n { margin-left: 0; }
 }
 
+/* ── Motion: what changed slides in when a tab or clip is picked (from the side of the tab), the off-to-on
+      chart in Experiments draws itself once, clickable cards lift a pixel. Nothing moves on its own. ── */
+@keyframes tin { from { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+.is-entering { animation: tin .42s cubic-bezier(.2, .8, .2, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 /* ── Learned in simulation (2026-12-17): result strip, three mechanism tabs, one pause-and-explain player ── */
-.simstats { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.simstats { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .simstat { display: grid; gap: 4px; align-content: start; padding: 14px 16px 15px; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--c, var(--drill)); border-radius: 12px; }
 .simstat b { font-family: var(--tight); font-weight: 800; font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .simstat span { font-size: .88rem; line-height: 1.4; color: var(--mute); }
@@ -557,11 +565,11 @@ td b { font-weight: 700; }
 .simstat--drill { --c: var(--drill); }
 .simstat--whole { --c: var(--check); }
 
-.simtabs { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.simtab { --c: var(--retry); display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; color: var(--mute); transition: background-color .25s, border-color .25s; }
+.simtabs { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.simtab { --c: var(--retry); display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; color: var(--mute); transition: background-color .25s, border-color .25s, transform .2s var(--ease), box-shadow .2s; }
 .simtab[data-mech="drill"] { --c: var(--drill); }
 .simtab[data-mech="whole"] { --c: var(--check); }
-.simtab:hover { color: var(--ink); }
+.simtab:hover { color: var(--ink); transform: translateY(-1px); box-shadow: 0 1px 2px rgba(22, 26, 46, .05), 0 8px 16px -10px rgba(22, 26, 46, .24); }
 .simtab.is-on { background: color-mix(in srgb, var(--c) 7%, #fff); border-color: var(--c); color: var(--ink); }
 .simtab__num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 700 .9rem/1 var(--font); color: #fff; background: var(--c); }
 .simtab__body { display: grid; gap: 1px; min-width: 0; }
@@ -626,11 +634,11 @@ td b { font-weight: 700; }
 .mechstage__foot { margin-top: 12px; }
 
 /* simulation highlights: one benchmark at a time, a few clips each, the rest folded away */
-.benchtabs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
-.benchtab { display: grid; gap: 2px; padding: 10px 16px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; color: var(--mute); transition: background-color .25s, border-color .25s; }
+.benchtabs { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.benchtab { display: grid; gap: 2px; padding: 10px 16px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; color: var(--mute); transition: background-color .25s, border-color .25s, transform .2s var(--ease), box-shadow .2s; }
 .benchtab b { font-size: 1rem; line-height: 1.2; }
 .benchtab small { font-size: .8rem; }
-.benchtab:hover { color: var(--ink); }
+.benchtab:hover { color: var(--ink); transform: translateY(-1px); box-shadow: 0 1px 2px rgba(22, 26, 46, .05), 0 8px 16px -10px rgba(22, 26, 46, .24); }
 .benchtab.is-on { background: color-mix(in srgb, var(--drill) 7%, #fff); border-color: var(--drill); color: var(--ink); }
 .benchpanel { margin-top: 8px; }
 .benchpanel[hidden] { display: none; }

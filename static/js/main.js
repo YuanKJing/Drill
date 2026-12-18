@@ -9,6 +9,19 @@
   var wmBtn = $('#wm');
   var wm = wmBtn && $('.wm', wmBtn);
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) document.documentElement.classList.add('motion');
+  // what changed slides in: a tab's panel from the side it was picked on, a new caption from just below
+  var enter = function (el, dx, dy) {
+    if (!el || calm) return;
+    el.style.setProperty('--dx', (dx || 0) + 'px');
+    el.style.setProperty('--dy', (dy || 0) + 'px');
+    el.classList.remove('is-entering');
+    void el.offsetWidth;
+    el.classList.add('is-entering');
+  };
+  document.addEventListener('animationend', function (e) {
+    if (e.animationName === 'tin' && e.target.classList) e.target.classList.remove('is-entering');
+  });
   if (wm && !calm && wm.animate) {
     var strokes = $$('.s', wm);
     var dots = $$('.dot', wm);
@@ -94,6 +107,7 @@
       player.poster = clip.dataset.poster;
       $('#clip-title').textContent = clip.dataset.title;
       $('#clip-text').textContent = clip.dataset.text;
+      enter($('#clip-title').parentNode, 0, 6);
       loadPlayer(0, true);
     });
   });
@@ -476,7 +490,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('.simtab'), function (b) {
       b.addEventListener('click', function () {
         if (b.dataset.mech === S.tab) return;
+        var order = $$('.simtab').map(function (x) { return x.dataset.mech; });
+        var dx = order.indexOf(b.dataset.mech) > order.indexOf(S.tab) ? 14 : -14;
         load(b.dataset.mech, 0);
+        [els.desc, $('.mechstage__top')].forEach(function (n) { enter(n, dx, 0); });
         if (S.inView && !calm2) { S.userPaused = false; each(safePlay); loop(); }
       });
     });
@@ -565,6 +582,7 @@
     var tabs = $$('.benchtab'), panels = $$('.benchpanel');
     tabs.forEach(function (b) {
       b.addEventListener('click', function () {
+        var was = tabs.indexOf($('.benchtab.is-on'));
         tabs.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); });
         panels.forEach(function (p) {
           var on = p.id === b.dataset.bench;
@@ -572,6 +590,7 @@
           if (!on) $$('video', p).forEach(function (v) { v.pause(); });
         });
         var open = $('#' + b.dataset.bench);
+        if (was !== tabs.indexOf(b)) enter(open, tabs.indexOf(b) > was ? 14 : -14, 0);
         if (open && !calm) $$('.tile video', open).forEach(function (v) { if (v.offsetParent) loopOn(v); });
       });
     });
@@ -619,6 +638,17 @@
       else selectBib();
     });
   }
+
+  /* ── Experiments, recovery off and on: each line runs from its "off" value to its "on" value, row after row,
+        the first time the table is on screen ── */
+  var recov = $('.recov');
+  if (recov && !calm && 'IntersectionObserver' in window) {
+    $$('tbody tr', recov).forEach(function (tr, i) { tr.style.setProperty('--rd', (i * 0.05).toFixed(2) + 's'); });
+    var recovSeen = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { recov.classList.add('is-in'); recovSeen.disconnect(); }
+    }, { threshold: 0.2 });
+    recovSeen.observe(recov);
+  } else if (recov) recov.classList.add('is-in');
 
   /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
         both lists mark the section being read (the last one at the very bottom), and on wide
