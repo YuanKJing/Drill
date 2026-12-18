@@ -8,20 +8,26 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
 
 <a class="skip" href="#demos">Skip to the robot videos</a>
 
-<header class="bar">
-  <div class="wrap bar__in">
+<header class="bar" id="bar">
+  <div class="bar__in">
     <a class="bar__mark" href="#top">Drill</a>
-    <nav class="bar__nav" aria-label="Page">
-      <a href="#wall">Watch demos</a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#top">Overview</a>
+      <a href="#demos">Real robot</a>
       <a href="#sim-demos">Simulation</a>
-      <a href="#abstract">Read the article</a>
+      <a href="#sim">Benchmarks</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#experiments">Experiments</a>
     </nav>
+    <a class="bar__end" href="#bibtex">BibTeX</a>
   </div>
 </header>
 
@@ -330,7 +336,10 @@
 <section class="theater" aria-labelledby="demos">
   <div class="wrap">
     <header class="demo-head">
-      <h2 id="demos">Real-robot demos</h2>
+      <div class="head">
+        <p class="eyebrow">Real world</p>
+        <h2 id="demos">Real-robot demos</h2>
+      </div>
       <div class="speed" id="player-speed" role="group" aria-label="Playback speed">
         <button type="button" data-speed="1" aria-pressed="true">1×</button>
         <button type="button" data-speed="2" aria-pressed="false">2×</button>
@@ -434,9 +443,14 @@
       </nav>
     </div>
 
-    <!-- Dexterous hands: five clips outside the playlist, three on top and two below -->
+  </div>
+</section>
+
+<!-- Dexterous hands: five clips outside the playlist, three on top and two below -->
+<section class="theater theater--next" aria-labelledby="dexterous-hands-title">
+  <div class="wrap">
     <div class="dex" id="dexterous-hands">
-      <h2>Dexterous hands</h2>
+      <h2 id="dexterous-hands-title">Dexterous hands</h2>
       <div class="dex__grid">
         <div class="dex__item">
           <figure class="player">
@@ -496,9 +510,14 @@
       </div>
     </div>
 
-    <!-- Astribot: Drill on the Astribot S1 (both arms; waist, head and base stay put), one clip outside the playlist -->
+  </div>
+</section>
+
+<!-- Astribot: Drill on the Astribot S1 (both arms; waist, head and base stay put), one clip outside the playlist -->
+<section class="theater theater--next" aria-labelledby="astribot-title">
+  <div class="wrap">
     <div class="dex astribot" id="astribot">
-      <h2>Astribot</h2>
+      <h2 id="astribot-title">Astribot</h2>
       <div class="dex__grid dex__grid--one">
         <div class="dex__item">
           <figure class="player">
@@ -514,9 +533,14 @@
       </div>
     </div>
 
-    <!-- Local retry: one real-robot run in three parts (simulation runs are in the gallery) -->
+  </div>
+</section>
+
+<!-- Local retry: one real-robot run in three parts (simulation runs are in the gallery) -->
+<section class="theater theater--next" aria-labelledby="local-retry-title">
+  <div class="wrap">
     <div class="retry" id="local-retry">
-      <h2>Local retry</h2>
+      <h2 id="local-retry-title">Local retry</h2>
       <div class="retry__label">
         <span class="retry__pill">Real demo</span>
         <p>One run of Drill on a real Piper arm restacking a ring tower, in three parts, played at 4×. When a ring drops, the program picks up again at the step that failed. When a grasp misses, that step is tried again in place, without calling the model, until the tower is restacked. Runs in simulation are in the <a href="#sim">simulation highlights below</a>.</p>
@@ -552,6 +576,7 @@
 <section class="simsec" aria-labelledby="sim-demos">
   <div class="wrap">
     <header class="simsec__head">
+      <p class="eyebrow">Simulation</p>
       <h2 id="sim-demos">Learned in simulation</h2>
       <p>Drill fixes each failure at the smallest scope that can fix it. Pick a mechanism below: each clip pauses at the moment it happens and says what you are seeing.</p>
     </header>
@@ -949,14 +974,17 @@
   </div>
 </section>
 
-<!-- ───────────── Article with a contents rail ───────────── -->
+<!-- ───────────── Article, with "On this page" beside it (in the left margin on wide screens) ───────────── -->
 <div class="wrap page">
-  <nav class="toc" aria-label="Contents">
+  <nav class="toc" aria-label="On this page">
     <details open>
-      <summary>Contents</summary>
+      <summary>On this page</summary>
       <ul>
         <li><a href="#demos">Real-robot demos</a></li>
-        <li><a href="#sim-demos">Simulation</a></li>
+        <li><a href="#dexterous-hands">Dexterous hands</a></li>
+        <li><a href="#astribot">Astribot</a></li>
+        <li><a href="#local-retry">Local retry</a></li>
+        <li><a href="#sim-demos">Learned in simulation</a></li>
         <li><a href="#sim">Simulation highlights</a></li>
         <li><a href="#abstract">Abstract</a></li>
         <li><a href="#introduction">Introduction</a></li>
@@ -972,6 +1000,7 @@
   <article class="article">
 
     <section class="psec" aria-labelledby="abstract">
+      <p class="eyebrow">Paper</p>
       <h2 id="abstract">Abstract</h2>
       <p class="abstract">Coding agents can learn robot programs by trial and error, yet on long staged tasks a whole-episode trial replays every earlier stage and every failure costs a model call. We observe that failures differ in locality: a late-stage code bug needs only that stage retested, and a slipped grasp often needs only an immediate retry. Drill is a learning framework built on this observation: from a few demos it structures programs into checked phases and resolves each failure at the smallest scope that fixes it, through local drilling, which retests an edited stage from a reconstructed mid-task rest state while counting the cost of reaching that state, and in-rollout recovery, which retries failed grasps a bounded number of times without calling the model. We hypothesize that resolving failures locally cuts model time and tokens at equal success, and a cost model predicts savings that grow with task depth and stay positive on hardware past a depth crossover. Controlled diagnostics in two simulators verify both mechanisms: local access is 3.24× faster amortized on seven-stage Hanoi7 (10.33× marginal at move 7) and 1.37–1.60× on three-stage RoboTwin, and recovery rescues 6/30 triggered Hanoi7 episodes and lifts all 16 RoboTwin tasks from 83.9% to 90.6% (p&lt;10<sup>−21</sup>). On Hanoi7, Drill cuts model time and tokens with two agents and reaches 83.3% held-out success at an extended budget; it matches RAX on 15 shorter RoboTwin tasks, and the logs point to targeted drilling on freshly failed layouts as the main lever for end-to-end gains.</p>
     </section>
@@ -1222,12 +1251,12 @@
     <section class="psec" aria-labelledby="bibtex">
       <h2 id="bibtex">BibTeX</h2>
       <div class="bib">
-        <pre id="bibtex">@misc{jing2026drill,
+        <pre id="bibtex-code">@misc{jing2026drill,
   title  = {Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling},
   author = {Jing, Junqi and Wang, Yuyang and Jia, Mingyuan and Xie, Yuxiang and Chen, Ruoqu and {Liangliang} and Sheng, Pingyue and Fang, Jiaxin and Cong, Xiaoyan and Wan, Weikang and Xu, Mengdi and Gao, Yuxiang},
   year   = {2026}
 }</pre>
-        <button type="button" class="btn btn--quiet" id="bib-copy">Copy BibTeX</button>
+        <button type="button" class="bib__copy" id="bib-copy">Copy</button>
       </div>
     </section>
 

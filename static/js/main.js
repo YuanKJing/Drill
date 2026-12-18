@@ -600,40 +600,65 @@
     watch.addEventListener('click', function (e) { if (e.target === watch) watch.close(); });
   }
 
-  /* ── Copy BibTeX ── */
+  /* ── Copy BibTeX: clipboard first; where the browser refuses, select the text and try the older copy command ── */
   var copyBtn = $('#bib-copy');
-  if (copyBtn) {
+  var bibCode = $('#bibtex-code');
+  if (copyBtn && bibCode) {
+    var resetCopy = function () { copyBtn.textContent = 'Copy'; };
+    var copied = function () { copyBtn.textContent = 'Copied'; setTimeout(resetCopy, 1600); };
+    var selectBib = function () {
+      var r = document.createRange(); r.selectNodeContents(bibCode);
+      var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) copied();
+      else { copyBtn.textContent = 'Text selected'; setTimeout(resetCopy, 2400); }
+    };
     copyBtn.addEventListener('click', function () {
-      var text = $('#bibtex').textContent;
-      var done = function () {
-        copyBtn.textContent = 'Copied';
-        setTimeout(function () { copyBtn.textContent = 'Copy BibTeX'; }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { copyBtn.textContent = 'Select the text to copy'; });
-      } else {
-        var r = document.createRange(); r.selectNodeContents($('#bibtex'));
-        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-        try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = 'Select the text to copy'; }
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bibCode.textContent).then(copied, selectBib);
+      else selectBib();
     });
   }
 
-  /* ── Mark the current section in the contents rail ── */
-  var links = $$('.toc a');
-  if (links.length) {
-    var targets = links.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
-    var mark = function () {
-      var line = window.innerHeight * 0.35, here = 0;
-      targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) here = i; });
-      links.forEach(function (l, i) { l.classList.toggle('is-here', i === here); });
-    };
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { ticking = false; mark(); });
-    }, { passive: true });
-    mark();
-  }
+  /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
+        both lists mark the section being read (the last one at the very bottom), and on wide
+        screens "On this page" shows up once the video wall has scrolled away ── */
+  var bar = $('#bar');
+  var toc = $('.toc');
+  // on phones and narrow windows the list starts folded, so the article is not pushed down by it
+  var tocBox = toc && $('details', toc);
+  if (tocBox && window.matchMedia && window.matchMedia('(max-width: 1000px)').matches) tocBox.open = false;
+  var firstBand = $('.theater');
+  var spies = [[$$('.bar__nav a, .bar__end'), 'is-on'], [$$('.toc a'), 'is-here']]
+    .filter(function (x) { return x[0].length; })
+    .map(function (x) {
+      return {
+        links: x[0], cls: x[1],
+        targets: x[0].map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); })
+      };
+    });
+  var mark = function () {
+    var line = window.innerHeight * 0.35;
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    spies.forEach(function (sp) {
+      var here = 0;
+      sp.targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) here = i; });
+      if (atEnd) here = sp.targets.length - 1;
+      sp.links.forEach(function (l, i) {
+        l.classList.toggle(sp.cls, i === here);
+        if (i === here) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
+      });
+    });
+    if (bar) bar.classList.toggle('is-stuck', window.scrollY > 8);
+    if (toc && firstBand) toc.classList.toggle('is-shown', firstBand.getBoundingClientRect().top < 140);
+  };
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; mark(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  mark();
 })();

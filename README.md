@@ -18,7 +18,8 @@ python3 serve.py
 |---|---|
 | `index.html` | 全部页面内容 |
 | `static/css/style.css` | 样式 |
-| `static/js/main.js` | 艺术字重播与循环、视频墙、播放列表、Local retry 与仿真短片循环、步骤条、仿真画廊、图片放大、BibTeX 复制 |
+| `static/js/main.js` | 艺术字重播与循环、视频墙、播放列表、Local retry 与仿真短片循环、步骤条、仿真画廊、图片放大、BibTeX 复制、顶栏与 On this page 的当前节标记 |
+| `static/fonts/` | 正文用的四套可变字体（EB Garamond、Inter、Inter Tight、JetBrains Mono），只取拉丁字符子集（woff2，共约 170 KB），来自 Google Fonts，SIL OFL 1.1，许可证在同目录 `OFL-*.txt` |
 | `static/videos/` | 真机视频（720p、无音轨、已去元数据）；`wall/` 是视频墙的 8× 小片段（384×216） |
 | `static/images/` | 论文 Fig. 1–3（WebP）、视频封面（`wall/` 是墙面封面）、`authors/` 作者头像、`drill-logo.svg`（无留白的 Drill 标志） |
 | `static/videos/sim/`、`static/images/sim/` | 仿真短片（DexJoCo，无声循环，每段 8–13 秒）和封面：`result-*`（640×480）是提交的程序在评测布局上的一次运行；`mech-*`（960×720）是学习过程中的练习，按原记录的程序版本、布局和物体位置重跑后以 1280 像素渲染，每一步的检查结果与原日志一致。仿真画廊的片段：`<任务>.mp4`（RoboTwin 2.0）、`lb-*`（LIBERO-10）、`rd-*`（RoboDojo）是 1280×720 完整片段，`-loop` 是 640×360 循环预览；`case-*` 和 `practice-*` 是 960×540 加速卡片 |
@@ -26,6 +27,7 @@ python3 serve.py
 
 ## 常见修改
 
+- **排版（2026-12-18 改版，参照 XSteer 项目页）**：首屏（Drill 艺术字、标题、作者、单位）和视频墙保持原来的 Helvetica 字体和位置，配色变量（`--check`、`--drill`、`--retry`、`--coin`、`--grad` 等）没动。其余部分：节标题用 EB Garamond，正文 Inter，卡片小标题和大数字 Inter Tight，小标签和代码 JetBrains Mono（`style.css` 顶部的 `@font-face`，变量 `--sans`、`--tight`、`--serif`、`--mono`；`--font` 只留给首屏和视频墙）。每一块是一条通栏（`.theater`，真机四块各自一条：Real-robot demos、Dexterous hands、Astribot、Local retry），之间是整宽细线；一部分的第一块在标题上方有小号等宽标签（`.eyebrow`：Real world、Simulation、Paper）。顶栏 `#bar` 在首屏是透明的一行，页面一滚动就变成悬浮的圆角条，当前所在一节加下划线。`On this page`（`.toc`）列出全页各节：≥1500 px 固定在左侧页边、视频墙滚出去后才出现；1001–1499 px 在正文左边一栏；≤1000 px 是正文上方可折叠的框，默认收起。
 - **作者与单位**：`index.html` 里的 `<p class="authors">`，每位都链到 OpenReview。有头像的用 `static/images/authors/*.jpg`（192×192），没有的用姓名首字母圆形占位（`ava--mono`）。单位还没写。
 - **Drill 艺术字**：`index.html` 首屏的内联 SVG，七笔对应七个阶段，白点是 rest state；动画在 `style.css` 的 `wm-*` 关键帧里，第 6 笔会失败一次再从自己的白点重画；空闲时只有白点依次跳动、硬币翻转（`main.js`，用 Web Animations，不改笔画）。颜色是每笔的 `--c`。
 - **加视频**：在 `.playlist` 里复制一个 `<button class="clip">`，改 `data-src`、`data-poster`、`data-title`、`data-text` 和时长。
