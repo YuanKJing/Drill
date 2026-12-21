@@ -1,6 +1,6 @@
 /* Drill project page
    Layout: serif section titles, small mono part labels, a floating top bar and "On this page"
-   in the left margin; the opening screen and the video wall keep their own type.
+   in the left margin; the opening screen and the film keep their own type.
    Colours follow the paper's figures, lightened for the screen:
    teal = checked phases, blue = local drilling, violet = in-rollout recovery,
    amber = a model token. The wordmark runs teal to violet across its seven strokes. */
@@ -26,7 +26,7 @@
   --coin: #f7a80a;
   --replay: #a4aabb;
   --grad: linear-gradient(90deg, #11b8a4, #2e8cf2 48%, #a045e9);
-  --font: "Helvetica Neue", Helvetica, "Nimbus Sans", "TeX Gyre Heros", Arial, sans-serif;   /* opening screen and video wall */
+  --font: "Helvetica Neue", Helvetica, "Nimbus Sans", "TeX Gyre Heros", Arial, sans-serif;   /* opening screen and film */
   --sans: Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --tight: "Inter Tight", Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -150,7 +150,7 @@ sup { font-size: .68em; line-height: 0; }
 .eyebrow + h2 { scroll-margin-top: 36px; }
 
 /* ── Article, with "On this page" beside it. On wide screens the list leaves the grid,
-      sits in the left margin and follows the whole page once the video wall has scrolled away ── */
+      sits in the left margin and follows the whole page once the film has scrolled away ── */
 .page { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); align-items: start; padding-block: clamp(40px, 4.4vw, 64px); }
 .toc { position: sticky; top: 104px; font-size: .84rem; line-height: 1.35; }
 .toc summary { display: block; margin: 0 0 10px 12px; font: 600 .69rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #9aa1b5; list-style: none; pointer-events: none; }
@@ -312,52 +312,24 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .simsec__fine { margin-top: 34px; max-width: 62em; }
 @media (max-width: 760px) { .simgrid--3, .simgrid--2 { grid-template-columns: minmax(0, 1fr); } }
 
-/* ── Video wall: 8 columns × 7 rows. The wordmark takes the two middle cells of the middle row,
-      two rings for real-robot clips (one per task, the rest placeholders) surround it, the outer ring is for simulation.
-      Narrower screens drop the outer ring (6×5), phones drop ring 2 as well (4×3). ── */
-.wallsec { padding: clamp(4px, 1.5vw, 20px) 0 clamp(48px, 6vw, 84px); font-family: var(--font); line-height: 1.55; }
-.wall { --g: clamp(4px, .5vw, 8px); max-width: 1480px; margin-inline: auto; padding-inline: var(--pad); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--g); }
-.wt { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #10131f; isolation: isolate; }
-.wt video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wt__cap { position: absolute; inset: 0; display: flex; align-items: flex-end; margin: 0; padding: 6px 8px; border: 0; border-radius: inherit; background: linear-gradient(to top, rgba(10, 12, 26, .7), rgba(10, 12, 26, 0) 62%); color: #fff; font: 600 clamp(.66rem, .72vw, .8rem)/1.2 var(--font); text-align: left; opacity: 0; transition: opacity .25s var(--ease); }
-button.wt__cap { cursor: pointer; }
-.wt:hover .wt__cap, .wt__cap:focus-visible { opacity: 1; }
-.wt__cap:focus-visible { outline: 2px solid var(--drill); outline-offset: -2px; }
-.wt--ph { background: var(--tint); box-shadow: inset 0 0 0 1px #d3d9ec; }
-.wt--real { background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); }
-.wt__soon { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1px; padding: 4px; text-align: center; color: var(--mute); font-size: clamp(.6rem, .64vw, .72rem); line-height: 1.25; }
-.wt__soon svg { width: clamp(14px, 1.25vw, 20px); height: auto; margin-bottom: 3px; color: var(--drill); opacity: .75; }
-.wt--real .wt__soon svg { color: var(--check); }
-.wt__soon b { color: var(--ink); font-size: clamp(.64rem, .72vw, .8rem); font-weight: 700; }
-.wall__logo { grid-column: 4 / 6; grid-row: 4 / 5; display: grid; place-items: center; }
-.wl { display: block; width: 48%; height: auto; overflow: visible; }
-.wl .s { fill: none; stroke: var(--c); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.wl .dot { fill: #fff; transform-box: fill-box; transform-origin: center; }
-.wl .tok { transform-box: fill-box; transform-origin: center; }
-.wall__note { max-width: 1480px; margin: 14px auto 0; padding-inline: var(--pad); text-align: center; font-size: .9rem; color: var(--mute); }
-@media (prefers-reduced-motion: no-preference) {
-  .wall.js .wt { opacity: 0; transform: scale(.88); transition: opacity .6s var(--ease), transform .9s var(--ease); transition-delay: calc(.25s + var(--r, 1) * .2s); }
-  .wall.js.is-in .wt { opacity: 1; transform: none; }
-  .wall.js .wl .s { stroke-dashoffset: 1; }
-  .wall.js .wl .dot, .wall.js .wl .tok { transform: scale(0); }
-  .wall.js.is-in .wl .s { animation: wm-draw var(--d, .3s) var(--ease) var(--t, 0s) both; }
-  .wall.js.is-in .wl .dot { animation: wm-pop .3s var(--ease) var(--t, 0s) both; }
-  .wall.js.is-in .wl .tok { animation: wl-coin .55s cubic-bezier(.3, 1.6, .5, 1) 1.55s both; }
-  .wl .s1, .wl .d1 { --t: .05s; } .wl .s2, .wl .d2 { --t: .25s; --d: .45s; }
-  .wl .s3, .wl .d3 { --t: .6s; } .wl .s4, .wl .d4 { --t: .78s; }
-  .wl .s5, .wl .d5 { --t: .98s; } .wl .s6, .wl .d6 { --t: 1.14s; } .wl .s7, .wl .d7 { --t: 1.3s; }
-}
-@keyframes wl-coin { 0% { transform: scale(0); } 100% { transform: scale(1); } }
-@media (max-width: 1000px) {
-  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .wall__logo { grid-column: 3 / 5; grid-row: 3 / 4; }
-  .wt--r3 { display: none; }
-}
+/* ── Film: one 16:9 player where the video wall used to be. It never grows taller than the window.
+      At rest it shows its cover, the title card, and a play button in the cover's empty top right corner;
+      the button scales with the player and goes away once the film runs. ── */
+.filmsec { padding: clamp(4px, 1.5vw, 20px) var(--pad) clamp(48px, 6vw, 84px); font-family: var(--font); line-height: 1.55; }
+.film { container-type: inline-size; position: relative; margin: 0 auto; max-width: min(1480px, calc((100vh - 150px) * 16 / 9)); min-width: min(100%, 560px); border-radius: 14px; overflow: hidden; background: #0b0e1c; box-shadow: 0 1px 2px rgba(22, 26, 46, .08), 0 18px 48px -18px rgba(22, 26, 46, .38); isolation: isolate; }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b0e1c; }
+.film__play { position: absolute; top: clamp(8px, 1.6cqw, 24px); right: clamp(8px, 1.6cqw, 24px); display: inline-flex; align-items: center; gap: clamp(6px, .7cqw, 10px); height: clamp(30px, 3.9cqw, 50px); margin: 0; padding: 0 clamp(11px, 1.5cqw, 20px) 0 clamp(8px, 1.1cqw, 14px); border: 0; border-radius: 999px; background: rgba(255, 255, 255, .95); color: var(--ink); font: 600 clamp(.76rem, 1.5cqw, 1.02rem)/1 var(--font); box-shadow: 0 1px 2px rgba(10, 12, 26, .2), 0 10px 26px -8px rgba(10, 12, 26, .6); cursor: pointer; transition: transform .18s var(--ease), background .18s var(--ease); }
+.film__play[hidden] { display: none; }
+.film__play svg { width: clamp(17px, 2.1cqw, 26px); height: clamp(17px, 2.1cqw, 26px); color: var(--drill); }
+.film__play small { font: 500 .82em/1 var(--mono); color: var(--mute); }
+.film__play:hover { background: #fff; transform: translateY(-1px); }
+.film__play:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.film__note { max-width: 1480px; margin: 14px auto 0; text-align: center; font-size: .9rem; color: var(--mute); }
+.film__note a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.film__note a:hover { color: var(--ink); text-decoration-color: currentColor; }
 @media (max-width: 700px) {
-  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .wall__logo { grid-column: 2 / 4; grid-row: 2 / 3; }
-  .wt--r2 { display: none; }
-  .wl { width: 56%; }
+  .film { border-radius: 10px; }
+  .film__play small { display: none; }
 }
 
 /* ── Failure kinds ── */

@@ -123,54 +123,27 @@
     });
   }
 
-  /* ── Video wall: the 8× clips load and loop only while the wall is on screen.
-        A real-robot tile opens its full clip in the player (or jumps to Local retry). ── */
-  var wall = $('#wall');
-  if (wall) {
-    var wallVids = $$('video', wall);
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var wallSeen = false;
-    var wallOn = function (on) {
-      wallVids.forEach(function (v) {
-        // tiles hidden at this width (outer rings on small screens) are never loaded
-        if (!on || !v.offsetParent) { v.pause(); return; }
-        if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      });
-    };
-    var wallResize;
-    window.addEventListener('resize', function () {
-      clearTimeout(wallResize);
-      wallResize = setTimeout(function () { if (wallSeen && !still) wallOn(true); }, 250);
-    });
-    wall.classList.add('js');
+  /* ── Film: at rest it shows its cover (the title card: the wall, the authors, the affiliations).
+        It starts when the viewer starts it, with its music; it pauses while it is scrolled away,
+        and goes back to the cover when it ends. ── */
+  var film = $('#film-video');
+  if (film) {
+    var filmBtn = $('.film__play');
+    var filmAway = false;       // paused because it scrolled away, not by the viewer
+    var filmPlay = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
+    var filmCover = function () { filmBtn.hidden = !(film.paused && film.currentTime < 0.05); };
+    filmBtn.addEventListener('click', function () { film.muted = false; filmPlay(); });
+    ['play', 'pause', 'seeked', 'loadeddata', 'emptied'].forEach(function (ev) { film.addEventListener(ev, filmCover); });
+    film.addEventListener('ended', function () { film.load(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          wallSeen = e.isIntersecting;
-          if (e.isIntersecting) wall.classList.add('is-in');
-          if (!still) wallOn(e.isIntersecting);
+          if (!e.isIntersecting) { if (!film.paused) { filmAway = true; film.pause(); } }
+          else if (filmAway) { filmAway = false; filmPlay(); }
         });
-      }, { threshold: 0.1 }).observe(wall);
-    } else {
-      wall.classList.add('is-in');
-      if (!still) wallOn(true);
+      }, { threshold: 0.35 }).observe(film);
     }
-    $$('button.wt__cap', wall).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var to = btn.dataset.open;
-        var how = still ? 'auto' : 'smooth';
-        if (to.charAt(0) === '#') { $(to).scrollIntoView({ behavior: how, block: 'start' }); return; }
-        var tile = $('.tile__btn[data-src="' + to + '"]');  // a simulation tile opens its gallery clip
-        if (tile) { tile.click(); return; }
-        var clip = $('.clip[data-src="' + to + '"]');
-        if (!clip) return;
-        $('#dual-arm-piper').scrollIntoView({ behavior: how, block: 'start' });   // the Piper player sits under its own subtitle
-        if (!clip.classList.contains('is-on')) clip.click();
-        else if (player && player.paused) playPlayer();
-      });
-    });
+    filmCover();
   }
 
   /* ── Local retry clips: loop silently while on screen ── */
@@ -652,7 +625,7 @@
 
   /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
         both lists mark the section being read (the last one at the very bottom), and on wide
-        screens "On this page" shows up once the video wall has scrolled away ── */
+        screens "On this page" shows up once the film has scrolled away ── */
   var bar = $('#bar');
   var toc = $('.toc');
   // on phones and narrow windows the list starts folded, so the article is not pushed down by it
