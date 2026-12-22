@@ -11,7 +11,7 @@ Coding agents can learn robot programs by trial and error, but on long tasks eve
 The page shows:
 
 - **Real robots:** dual-arm Piper, Sharpa dexterous hands and Astribot S1
-- **Simulation:** DexJoCo, RoboTwin 2.0, LIBERO-10 and RoboDojo
+- **Simulation:** DexJoCo, RoboTwin 2.0 and LIBERO-10
 - **Results:** benchmark tables, the method and the experiments
 
 ## Run it locally
