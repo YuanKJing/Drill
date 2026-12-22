@@ -246,6 +246,39 @@
           </div>
         </nav>
       </div>
+
+      <!-- Local retry: one real-robot run in three parts, folded until opened -->
+      <details class="retry" id="local-retry">
+        <summary class="retry__head">
+          <span class="retry__text">
+            <b class="retry__title">Local retry</b>
+            <span class="retry__say">A dropped ring restarts one step. A missed grasp is tried again in place.</span>
+          </span>
+        </summary>
+        <div class="retry__grid">
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
+              <span class="rcard__tag">Failure</span>
+              <span class="rcard__badge">4×</span>
+            </div>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
+              <span class="rcard__tag">Retry in place</span>
+              <span class="rcard__badge">4×</span>
+            </div>
+          </figure>
+          <figure class="rcard">
+            <div class="rcard__media">
+              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
+              <span class="rcard__tag">Success</span>
+              <span class="rcard__badge">4×</span>
+            </div>
+          </figure>
+        </div>
+      </details>
     </div>
 
     <!-- Sharpa Dexterous hands: five clips outside the playlist, three on top and two below -->
@@ -322,39 +355,6 @@
       </div>
     </div>
 
-  </div>
-</section>
-
-<!-- Local retry: one real-robot run in three parts (simulation runs are in the gallery) -->
-<section class="theater theater--next" aria-labelledby="local-retry-title">
-  <div class="wrap">
-    <div class="retry" id="local-retry">
-      <h2 id="local-retry-title">Local retry</h2>
-      <p class="retry__say">A dropped ring restarts one step. A missed grasp is tried again in place.</p>
-      <div class="retry__grid">
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
-            <span class="rcard__tag">Failure</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
-            <span class="rcard__tag">Retry in place</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-        </figure>
-        <figure class="rcard">
-          <div class="rcard__media">
-            <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
-            <span class="rcard__tag">Success</span>
-            <span class="rcard__badge">4×</span>
-          </div>
-        </figure>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -767,11 +767,11 @@
         <li><a href="#demos">Real-robot demos</a>
           <ul class="toc__sub">
             <li><a href="#dual-arm-piper">Dual-arm Piper</a></li>
+            <li class="toc__deep"><a href="#local-retry">Local retry</a></li>
             <li><a href="#dexterous-hands">Sharpa Dexterous hands</a></li>
             <li><a href="#astribot">Astribot</a></li>
           </ul>
         </li>
-        <li><a href="#local-retry">Local retry</a></li>
         <li><a href="#sim-demos">Learned in simulation</a></li>
         <li><a href="#sim">Simulation highlights</a></li>
         <li><a href="#abstract">Abstract</a></li>

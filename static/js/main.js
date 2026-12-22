@@ -160,6 +160,14 @@
   } else {
     retryClips.forEach(function (v) { v.controls = true; });
   }
+  // the fold: a link to it also opens it
+  var retryBox = $('#local-retry');
+  if (retryBox) {
+    var openRetry = function () { retryBox.open = true; };
+    $$('a[href="#local-retry"]').forEach(function (l) { l.addEventListener('click', openRetry); });
+    if (location.hash === '#local-retry') openRetry();
+    retryBox.addEventListener('toggle', function () { if (retryBox.open) enter($('.retry__grid', retryBox), 0, -8); });
+  }
 
   /* ── Learned in simulation: one player, three mechanisms. The clip stops at the moment the mechanism
         happens and a card says what is on screen; the bars under it follow the program's own log. ── */
