@@ -212,7 +212,7 @@
             cues: [
               { t: 0.45, kind: 'drill', pill: 'Same layout · same robot time', title: 'Skip what already works and start at move 4', text: 'On the left the run replays moves 1 to 3. On the right Drill restores the state saved after move 3 and tries the edited move 4 at once.' },
               { t: 4.91, kind: 'ok', pill: '29 s of robot time', title: 'Left has just finished move 1, right has already passed move 4', text: 'In the same robot time the left run is still repeating steps that passed before.' },
-              { t: 9.14, kind: 'drill', pill: '55 s of robot time', title: 'Moves 1 and 2 replayed against moves 4 and 5 worked on', text: 'At move 7 of Hanoi7 a try from a saved state is 10.3\u00d7 faster (3.24\u00d7 once the runs that harvest the states are counted) and a fix needs 3.6\u00d7 fewer robot steps.' }] },
+              { t: 9.14, kind: 'drill', pill: '55 s of robot time', title: 'Moves 1 and 2 replayed against moves 4 and 5 worked on', text: 'Retrying move 7 from a saved state is 10.3\u00d7 faster. Across moves 2 to 7, including time to collect states, the speedup is 3.24\u00d7.' }] },
           { label: 'LIBERO · Mug and pudding', sub: 'three tries in the time of one', videoA: 'practice-lb-living6-from-start', videoB: 'practice-lb-living6-from-saved', dur: 12.43, speed: '3×', mult: 3,
             tagA: 'From the start', tagB: 'From the saved state',
             stepsA: ['mug', 'pudding'], initA: ['is-run', ''], initMsgA: 'place_mug · running',
@@ -243,7 +243,7 @@
             cues: [
               { t: 5.19, kind: 'drill', pill: 'A live composition test', title: 'Move 4, the move that failed, now runs behind live moves 1 to 3', text: 'A fix from local drilling is fast to test, but contact history can differ in a whole run. So Drill also checks whole episodes on fresh layouts.' },
               { t: 6.65, kind: 'ok', pill: 'The fix holds in the flow', title: 'Move 4 passes in the full run', text: 'Moves 5 to 7 then run straight through.' },
-              { t: 11.65, kind: 'ok', pill: 'All 7 moves · no model call', title: 'The frozen program passes on a board pose it has not seen', text: 'Learning Hanoi7 with Codex took 5.8\u00d7 less wall time and 3.2\u00d7 fewer tokens than RAX. After the Claude runs were extended, held-out success is 83.3%.' }] },
+              { t: 11.65, kind: 'ok', pill: 'All 7 moves · no model call', title: 'The frozen program passes on a board pose it has not seen', text: 'At 32 units, Claude used about 45% less model time and 39% fewer tokens with Drill than with RAX. Continuing the three Drill runs to 76 units raised mean success to 83.3%.' }] },
           { label: 'DexJoCo · Cook and pack', sub: 'one part of fourteen steps', video: 'mech-part', dur: 9.0, speed: '3×', tag: 'DexJoCo · Cook and pack',
             steps: ['door', 'hot dog', 'close', 'start', 'box', 'basket'], init: ['is-run', 'is-skip', 'is-skip', 'is-skip', 'is-skip', 'is-skip'], initMsg: 'steps 1 to 3 of 14 · open_door · running',
             track: T([[7.58, 0, 'is-ok', 'open_door · check passed · state saved']]),

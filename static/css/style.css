@@ -413,6 +413,22 @@ td b { font-weight: 700; }
 .bench__arms th { padding-top: 0; }
 .bench__rule { border-top: 1px solid var(--ink); }
 .tbl .fine { margin-top: 10px; }
+.runs thead th:first-child { text-align: left; }
+.runs tbody + tbody { border-top: 1px solid var(--rule); }
+.runs th[scope="rowgroup"] + th { padding-left: 0; }
+.runs span { color: var(--mute); }
+@media (max-width: 600px) {
+  .runs, .runs thead tr:first-child th { font-size: .82rem; }
+  .runs th, .runs td { padding-inline: 3px; }
+  .runs th { white-space: normal; }
+  .runs span { display: block; font-size: .76rem; }
+  .runs__count { display: none; }
+}
+@media (max-width: 365px) {
+  .tbl:has(.runs) { padding-inline: 10px; }
+  .runs, .runs thead tr:first-child th { font-size: .75rem; }
+  .runs th, .runs td { padding-inline: 2px; }
+}
 
 /* ── Limits ── */
 .limits li { padding: 13px 0; border-top: 1px solid var(--rule); font-size: 1rem; max-width: 44em; }

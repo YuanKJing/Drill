@@ -375,7 +375,7 @@
 
     <ul class="simstats" aria-label="Simulation results at a glance">
       <li class="simstat simstat--retry"><b>83.9% → 90.6%</b><span>held-out success over all 16 RoboTwin tasks when in-rollout recovery is on, with no model call</span></li>
-      <li class="simstat simstat--drill"><b>10.3× · 5.8×</b><span>faster back at the last move of Hanoi7 (move 7) and of six-layer stacking (layer 6), from a saved state</span></li>
+      <li class="simstat simstat--drill"><b>3.24× · 2.57×</b><span>faster stage retries on Hanoi7 and Stack6, including time spent collecting saved states</span></li>
       <li class="simstat simstat--whole"><b>98.3% · 97.5% · 90.4%</b><span>held-out success of frozen programs on Stack6 (no demo), LIBERO-10 and RoboTwin</span></li>
     </ul>
 
@@ -463,7 +463,7 @@
       <button type="button" class="benchtab is-on" role="tab" aria-selected="true" aria-controls="bench-dexjoco" data-bench="bench-dexjoco"><b>DexJoCo</b><small>3 long tasks</small></button>
       <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-robotwin" data-bench="bench-robotwin"><b>RoboTwin 2.0</b><small>90.4% mean · 16 tasks</small></button>
       <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-libero" data-bench="bench-libero"><b>LIBERO-10</b><small>97.5% mean · 10 tasks</small></button>
-      <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-robodojo" data-bench="bench-robodojo"><b>RoboDojo</b><small>85.3% mean · 3 tasks</small></button>
+      <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-robodojo" data-bench="bench-robodojo"><b>RoboDojo</b><small>84.0% mean · 3 tasks</small></button>
     </div>
 
     <div class="benchpanel" id="bench-dexjoco" role="tabpanel">
@@ -474,7 +474,7 @@
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-hanoi.jpg" data-loop="static/videos/sim/result-hanoi.mp4"></video>
             <span class="tile__metric">83.3% · 7 moves</span>
           </button>
-          <figcaption><span class="tile__name">Tower of Hanoi</span><span class="tile__sub">Seven moves on a board that moves and turns on every layout. 5.8× less wall time and 3.2× fewer tokens than RAX (Codex); 83.3% held-out success after the Claude runs were extended.</span></figcaption>
+          <figcaption><span class="tile__name">Tower of Hanoi</span><span class="tile__sub">Seven moves on a randomized board. Across three Claude runs, mean success rose from 53.9% at 32 units to 83.3% after continuing to 76 units.</span></figcaption>
         </figure>
 <figure class="tile">
           <button type="button" class="tile__btn" aria-label="Play: Block stacking"
@@ -488,12 +488,12 @@
           <button type="button" class="tile__btn" aria-label="Play: Cook and pack"
                   data-src="static/videos/sim/result-cook.mp4" data-title="Cook and pack. The submitted program on an evaluation layout, no model call: microwave the hot dog, pack the box, lift the basket by its handle.">
             <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-cook.jpg" data-loop="static/videos/sim/result-cook.mp4"></video>
-            <span class="tile__metric">6 sub-goals · 1.9× faster</span>
+            <span class="tile__metric">79.4% · 6 subgoals</span>
           </button>
-          <figcaption><span class="tile__name">Cook and pack</span><span class="tile__sub">Microwave the hot dog, pack the box, lift the basket by its handle. Learned in 182 to 191 min, against 255 to 441 min for every RAX run.</span></figcaption>
+          <figcaption><span class="tile__name">Cook and pack</span><span class="tile__sub">Microwave the hot dog, pack the box, then lift the basket. The three most recent Drill runs took 152–191 min to submit, compared with 255–441 min for RAX.</span></figcaption>
         </figure>
       </div>
-      <p class="fine benchpanel__note">Official <code>bimanual_microwave_cook</code>, three Claude runs per arm: 93.9% against 96.7% for RAX, with 2.05× less wall time and 1.90× less model time.</p>
+      <p class="fine benchpanel__note">On Microwave Cook, Claude averaged 93.9% success with Drill and 96.7% with RAX. Mean model time was 71 vs. 135 minutes. <a href="#dexjoco-runs">Compare all three tasks</a>.</p>
     </div>
 
     <div class="benchpanel" id="bench-robotwin" role="tabpanel" hidden>
@@ -798,7 +798,7 @@
     <section class="psec" aria-labelledby="abstract">
       <p class="eyebrow">Paper</p>
       <h2 id="abstract">Abstract</h2>
-      <p class="abstract">Coding agents can learn robot programs by trial and error, yet on long staged tasks a whole-episode trial replays every earlier stage and every failure costs a model call. We observe that failures differ in locality: a late-stage code bug needs only that stage retested, and a slipped grasp often needs only an immediate retry. Drill is a learning framework built on this observation: from a few demos it structures programs into checked phases and resolves each failure at the smallest scope that fixes it, through local drilling, which retests an edited stage from a reconstructed mid-task rest state while counting the cost of reaching that state, and in-rollout recovery, which retries failed grasps a bounded number of times without calling the model. We hypothesize that resolving failures locally cuts model time and tokens at equal success, and a cost model predicts savings that grow with task depth and stay positive on hardware past a depth crossover. Controlled diagnostics in two simulators verify both mechanisms: local access is 3.24× faster amortized on seven-stage Hanoi7 (10.33× marginal at move 7) and 1.37–1.60× on three-stage RoboTwin, and recovery rescues 6/30 triggered Hanoi7 episodes and lifts all 16 RoboTwin tasks from 83.9% to 90.6% (p&lt;10<sup>−21</sup>). On Hanoi7, Drill cuts model time and tokens with two agents and reaches 83.3% held-out success at an extended budget; it matches RAX on 15 shorter RoboTwin tasks, and the logs point to targeted drilling on freshly failed layouts as the main lever for end-to-end gains.</p>
+      <p class="abstract">Coding agents can learn robot programs by trial and error, yet on long staged tasks a whole-episode trial replays every earlier stage and every failure costs a model call. We observe that failures differ in locality: a late-stage code bug needs only that stage retested, and a slipped grasp often needs only an immediate retry. Drill is a learning framework built on this observation: from a few demos it structures programs into checked phases and resolves each failure at the smallest scope that fixes it, through local drilling, which retests an edited stage from a reconstructed mid-task rest state while counting the cost of reaching that state, and in-rollout recovery, which retries failed grasps a bounded number of times without calling the model. We hypothesize that resolving failures locally cuts model time and tokens at equal success, and a cost model predicts savings that grow with task depth and stay positive on hardware past a depth crossover. Including the cost of collecting saved states, local retries are 3.24× faster on Hanoi7 and 2.57× faster on Stack6. On three-stage RoboTwin tasks, the speedups are 1.37–1.60×. Across 16 RoboTwin tasks, recovery raises success from 83.9% to 90.6% on 1,646 paired evaluations. In a separate comparison of learning from scratch, Drill averages 90.4% and RAX 89.1% on those tasks. On Hanoi7 at a budget of 32, Claude uses less model time and fewer tokens with Drill than with RAX. Restricting Drill to whole episodes yields similar model time and higher mean success, leaving the contribution of local practice to learning open.</p>
     </section>
 
     <section class="psec" aria-labelledby="introduction">
@@ -906,25 +906,25 @@
     <section class="psec" aria-labelledby="experiments">
       <h2 id="experiments">Experiments</h2>
       <div class="prose">
-        <p>The paper is a Stage 1 report: controlled diagnostics of both mechanisms, plus first end-to-end learning runs. The simulation suite spans 33 tasks of one to ten stages from LIBERO, RoboTwin 2.0, RoboDojo and DexJoCo. Hanoi7 is a harder version of DexJoCo's bimanual Tower of Hanoi: all seven moves, with the board anywhere in an 18 × 30 cm area.</p>
-        <p>Drill and the baseline, RAX, learn from scratch with the same coding agent, prompt and demonstrations, at matched budgets. Held-out success is measured on frozen programs with zero model calls, on layouts the agent never saw.</p>
+        <p>We measure the cost of retrying a stage, the effect of recovery during execution and how much time agents spend learning. Our experiments span LIBERO, RoboTwin 2.0, RoboDojo and DexJoCo. Hanoi7 is a harder version of DexJoCo's bimanual Tower of Hanoi: all seven moves, with the board anywhere in an 18 × 30 cm area.</p>
+        <p>For each comparison we give Drill and RAX the same coding agent, task description and demonstrations. We evaluate the frozen programs on held-out layouts without model calls. Model time measures time spent on model calls. Elapsed time also includes simulator runs and other tools.</p>
       </div>
     <dl class="evidence">
       <div>
-        <dt>10.3×</dt>
-        <dd>faster back at move 7 of Hanoi7 from a saved state than from the start. Amortising the rollouts that harvest those states, local access is still 3.24× faster.</dd>
+        <dt>3.24× <span class="to">and</span> 2.57×</dt>
+        <dd>faster stage retries on Hanoi7 and Stack6, respectively, including state collection. With a state already saved, the last stage alone is 10.3× and 5.8× faster.</dd>
       </div>
       <div>
         <dt>83.9 <span class="to">to</span> 90.6%</dt>
         <dd>held-out success over all 16 RoboTwin tasks when in-rollout recovery is switched on: 33 frozen programs, 1,646 layouts, no model call. 127 layouts won, 17 lost (p &lt; 10<sup>−21</sup>).</dd>
       </div>
       <div>
-        <dt>5.8× <span class="to">and</span> 3.2×</dt>
-        <dd>less wall time and fewer tokens than RAX to learn Hanoi7, at higher test success, for one Codex seed at a budget of about 76 units.</dd>
+        <dt>≈45% <span class="to">and</span> 39%</dt>
+        <dd>less model time and fewer total tokens with Drill than with RAX on Hanoi7. We compared three Claude runs per method at a budget of 32. <a href="#hanoi-runs">See the whole-episode control</a>.</dd>
       </div>
       <div>
         <dt>83.3%</dt>
-        <dd>mean held-out success on Hanoi7 after extending three Claude runs to 76 budget units with targeted drilling.</dd>
+        <dd>mean held-out success on Hanoi7 after extending the same three Claude runs to 76 units (76.7–86.7%). There was no matched RAX control at 76.</dd>
       </div>
     </dl>
 
@@ -933,10 +933,51 @@
         <img src="static/images/fig3.webp" width="2600" height="782" loading="lazy"
              alt="Four bar charts. Retrying from the start of Hanoi7 takes 70 to 408 seconds for moves 2 to 7, against 34 to 43 seconds from a saved state. For six-layer stacking, 77 to 232 seconds against 40. Fixing a faulty step needs 3.1 to 5.2 times fewer robot steps from the saved state.">
       </button>
-      <figcaption><b>Figure 3.</b> Trying a failed step again from the saved state costs the same at every depth, while trying from the start grows with depth (a, b). A parameter search that fixes a faulty step needs several times fewer robot steps when each trial starts at the saved state (c, d).</figcaption>
+      <figcaption><b>Figure 3.</b> Retry time stays nearly constant from a saved state and rises with depth from the start (a, b). Starting from a saved state also reduces the robot steps needed to repair an injected fault (c, d).</figcaption>
     </figure>
 
     <div class="tables">
+      <figure class="tbl" id="hanoi-runs">
+        <figcaption><b>Hanoi7 at 32 units.</b> Claude learned three programs per method. Each program ran on the same 60 held-out layouts. We report mean success [range], mean model hours and mean total tokens per learning run.</figcaption>
+        <div class="tbl__scroll" tabindex="0" role="region" aria-label="Hanoi7 learning results">
+          <table class="bench runs" aria-label="Hanoi7 at 32 units">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">Success (%)</th><th scope="col">Model hours</th><th scope="col">Tokens (M)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Drill</th><td>53.9 <span>[38.3–70.0]</span></td><td>3.5</td><td>156.9</td></tr>
+              <tr><th scope="row">Whole episodes only</th><td>63.3 <span>[45.0–75.0]</span></td><td>3.4</td><td>152.2</td></tr>
+              <tr><th scope="row">RAX</th><td>31.1 <span>[0.0–46.7]</span></td><td>~6.3</td><td>258.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">The whole-episode control retained the same checks and recovery. Its 9.4-point lead over Drill fell below the preregistered 15-point threshold. Two RAX runs resumed after interruptions. We calculated savings from unrounded run data.</p>
+      </figure>
+
+      <figure class="tbl" id="dexjoco-runs">
+        <figcaption><b>Repeated learning runs on DexJoCo (Table 3, §7.1).</b> We evaluated three programs per method and task on 60 layouts each. Success shows the mean [range] across runs. Minutes show the range of elapsed times to submission.</figcaption>
+        <div class="tbl__scroll" tabindex="0" role="region" aria-label="DexJoCo learning results">
+          <table class="bench runs" aria-label="Repeated learning runs on DexJoCo">
+            <thead>
+              <tr><th scope="col">Task</th><th scope="col">Method</th><th class="runs__count" scope="col">Runs</th><th scope="col">Success (%)</th><th scope="col">Min</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Stack6</th><th scope="row">Drill</th><td class="runs__count">3</td><td>98.3 <span>[95–100]</span></td><td>131–135</td></tr>
+              <tr><th scope="row">RAX</th><td class="runs__count">3</td><td>100 <span>[100–100]</span></td><td>140–293</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Microwave Cook</th><th scope="row">Drill</th><td class="runs__count">3</td><td>93.9 <span>[90–100]</span></td><td>78–122</td></tr>
+              <tr><th scope="row">RAX</th><td class="runs__count">3</td><td>96.7 <span>[93.3–100]</span></td><td>187–240</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Cook Pack</th><th scope="row">Drill</th><td class="runs__count">3</td><td>79.4 <span>[63.3–91.7]</span></td><td>152–191</td></tr>
+              <tr><th scope="row">RAX</th><td class="runs__count">3</td><td>89.4 <span>[71.7–98.3]</span></td><td>255–441</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Stack6 used Codex with no demonstrations. On Microwave Cook, all three Claude learners used only native episodes. Cook Pack allowed up to three parallel workers for Drill. We show the three most recent of five Drill runs by launch order. Instructions changed after the first of those three.</p>
+      </figure>
+
       <figure class="tbl">
         <figcaption><b>In-rollout recovery, off and on.</b> Every frozen Drill program of the 16 RoboTwin tasks (33 runs), on the same unseen layouts with recovery switched off and on. Wins and losses count layouts where only one setting succeeds. First all layouts pooled, then each task where at least three layouts differ (mean over its runs), then the other tasks together.</figcaption>
         <div class="tbl__scroll">
@@ -964,41 +1005,41 @@
       </figure>
 
       <figure class="tbl">
-        <figcaption><b>By benchmark.</b> Learning from scratch with the same coding agent, prompt and demonstrations at matched budgets; held-out success of the frozen programs, with no model call, on layouts the agent never saw (LIBERO: its 50 official initial states). Mean over tasks of the per-task mean; only tasks run with both methods. Time: first to last model call of a run; tokens per run. Bold marks a value at least 5 points better or 1.5&times; cheaper.</figcaption>
+        <figcaption><b>By benchmark.</b> We average runs within each task, then weight tasks equally. We report held-out success except on RoboDojo, where we use the benchmark’s average score. Time spans the first to last model call, including intervening tool use. Bold marks a difference of at least 5 points or a cost ratio of at least 1.5×.</figcaption>
         <div class="tbl__scroll">
           <table class="bench">
             <thead>
-              <tr><td></td><td></td><td></td><th scope="colgroup" colspan="2">Success (%)</th><th scope="colgroup" colspan="2">Time (h)</th><th scope="colgroup" colspan="2">Tokens (M)</th></tr>
+              <tr><td></td><td></td><td></td><th scope="colgroup" colspan="2">Score (%)</th><th scope="colgroup" colspan="2">Time (h)</th><th scope="colgroup" colspan="2">Tokens (M)</th></tr>
               <tr class="bench__arms"><td>Benchmark</td><th scope="col">Stages</th><th scope="col">Tasks / runs</th><th scope="col">Drill</th><th scope="col">RAX</th><th scope="col">Drill</th><th scope="col">RAX</th><th scope="col">Drill</th><th scope="col">RAX</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">LIBERO-10<span class="bench__how">with local drilling</span></th><td>1–2</td><td>10 / 20</td><td>97.5</td><td>97.3</td><td>0.6</td><td>0.6</td><td>6.8</td><td>5.8</td></tr>
-              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">template and recovery</span></th><td>1–3</td><td>16 / 33</td><td>90.4</td><td>91.2</td><td>1.2</td><td>1.1</td><td>8.5</td><td>7.4</td></tr>
+              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">template and recovery</span></th><td>1–3</td><td>16 / 33<sup>a</sup></td><td>90.4</td><td>89.1</td><td>1.2</td><td>1.1</td><td>8.5</td><td>7.4</td></tr>
               <tr><th scope="row">RoboTwin 2.0, six tasks<span class="bench__how">with local drilling</span></th><td>1–3</td><td>6 / 13</td><td>79.6</td><td><b>89.8</b></td><td>1.1</td><td>1.4</td><td>11.4</td><td>9.6</td></tr>
-              <tr><th scope="row">RoboDojo<span class="bench__how">template and recovery</span></th><td>3–10</td><td>4 / 6<sup>a</sup></td><td><b>85.3</b></td><td>77.9</td><td>9.0</td><td>6.4</td><td>12.6</td><td>12.0</td></tr>
+              <tr><th scope="row">RoboDojo<span class="bench__how">template and recovery</span></th><td>3–6</td><td>3 / 5</td><td>84.0</td><td><b>89.9</b></td><td>10.5</td><td>7.5</td><td>11.9</td><td>10.9</td></tr>
               <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">with local drilling, Claude</span></th><td>7</td><td>1 / 3</td><td><b>53.9</b></td><td>31.1<sup>b</sup></td><td><b>7.1</b></td><td>17.2<sup>c</sup></td><td><b>156.9</b></td><td>258.8</td></tr>
               <tr><th scope="row">DexJoCo Stack6</th><td>6</td><td>1 / 3</td><td>98.3</td><td>100.0</td><td><b>2.1</b></td><td>3.6</td><td>24.9</td><td>33.4</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine"><sup>a</sup> RAX: 7 runs. <sup>b</sup> One run scored 0%. <sup>c</sup> Active time. Hanoi7 at a budget of 32 units; LIBERO, RoboTwin and RoboDojo at 16 episodes.</p>
+        <p class="fine"><sup>a</sup> RoboTwin includes 33 Drill runs and 34 RAX runs. One RAX run had no submission and scored zero. Among submitted programs alone, RAX averaged 91.2%. Time and tokens cover submitted programs. <sup>b</sup> One RAX run scored 0%. <sup>c</sup> Active time excludes the pause before resuming. Hanoi7 used 32 units. LIBERO, RoboTwin and RoboDojo used 16 episodes.</p>
       </figure>
 
       <figure class="tbl">
-        <figcaption><b>Frozen Drill programs.</b> Trying the last stage again from its saved state against from the start, robot steps to fix a faulty step from the saved state, and held-out success with in-rollout recovery off and on.</figcaption>
+        <figcaption><b>Frozen Drill programs.</b> We compare retry times from the start and from saved states. The last-stage speedup assumes a saved state is available. The across-stage speedup includes collecting states. The remaining columns show the reduction in steps to repair a fault and success with recovery off and on.</figcaption>
         <div class="tbl__scroll">
           <table class="bench">
             <thead>
-              <tr class="bench__arms"><td>Benchmark</td><th scope="col">Local attempt</th><th scope="col">Steps to fix</th><th scope="col">Recovery, off to on (%)</th></tr>
+              <tr class="bench__arms"><td>Benchmark</td><th scope="col">Last stage</th><th scope="col">Across stages</th><th scope="col">Steps to fix</th><th scope="col">Recovery, off to on (%)</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">RoboTwin 2.0</th><td>3.6&times;<sup>d</sup></td><td>–</td><td>83.9 to 90.6</td></tr>
-              <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.6&times;</b></td><td>36.7 to 43.3</td></tr>
-              <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>3.1&times;</b></td><td>–</td></tr>
+              <tr><th scope="row">RoboTwin 2.0</th><td>3.6&times;<sup>d</sup></td><td>–</td><td>–</td><td>83.9 to 90.6</td></tr>
+              <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.24×</b></td><td><b>3.6&times;</b></td><td>36.7 to 43.3</td></tr>
+              <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>2.57×</b></td><td><b>3.1&times;</b></td><td>–</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine"><sup>d</sup> <code>put_bottles_dustbin</code>.</p>
+        <p class="fine"><sup>d</sup> <code>put_bottles_dustbin</code>. For Hanoi7 and Stack6, we timed one frozen program per task. Hanoi7 covered moves 2–7 on eight layouts with three reuses per saved state (95% bootstrap interval for the 3.24× speedup, 2.78–4.00×). Stack6 covered layers 2–6 on six layouts, with 168 of 180 planned measurements completed.</p>
       </figure>
     </div>
 
