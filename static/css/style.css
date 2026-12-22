@@ -97,10 +97,12 @@ sup { font-size: .68em; line-height: 0; }
 .ava { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; background: var(--card); box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(22, 26, 46, .16); }
 .ava--mono { display: grid; place-items: center; font-size: .9rem; font-weight: 700; letter-spacing: .01em; background: color-mix(in srgb, var(--c) 16%, #fff); color: color-mix(in srgb, var(--c) 78%, #161a2e); }
 .author sup { margin-left: 1px; font-size: .62em; font-weight: 500; color: var(--mute); }
-/* equal contribution: the asterisk is set larger than the affiliation numbers so it reads at a glance */
+/* equal contribution (*) and corresponding authors (†): the marks are set larger than the affiliation numbers so they read at a glance */
 .eqmark { display: inline-block; margin-left: 1px; font-size: 1.55em; font-weight: 700; line-height: 0; color: var(--ink); transform: translateY(.3em); }
-.eqnote { margin: 12px 0 0; text-align: center; font-size: .92rem; color: var(--mute); }
+.eqnote { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin: 12px 0 0; font-size: .92rem; color: var(--mute); }
 .eqnote .eqmark { margin: 0 3px 0 0; font-size: 1.3em; transform: translateY(.22em); }
+.eqmark--dag { font-size: 1.2em; transform: translateY(.08em); }
+.eqnote .eqmark--dag { font-size: 1em; transform: none; }
 /* Affiliations: two fixed rows on desktop; type, logos and gaps scale with the block's own width so a row never breaks */
 .affils { container-type: inline-size; display: grid; gap: 14px; margin: clamp(22px, 3vw, 32px) auto 0; }
 .affils__row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0 clamp(14px, 2.6cqi, 34px); margin: 0; padding: 0; list-style: none; }
