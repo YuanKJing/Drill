@@ -790,7 +790,7 @@
     <section class="psec" aria-labelledby="abstract">
       <p class="eyebrow">Paper</p>
       <h2 id="abstract">Abstract</h2>
-      <p class="abstract">Coding agents can learn robot programs by trial and error, yet on long staged tasks a whole-episode trial replays every earlier stage and every failure costs a model call. We observe that failures differ in locality: a late-stage code bug needs only that stage retested, and a slipped grasp often needs only an immediate retry. Drill is a learning framework built on this observation: from a few demos it structures programs into checked phases and resolves each failure at the smallest scope that fixes it, through local drilling, which retests an edited stage from a reconstructed mid-task rest state while counting the cost of reaching that state, and in-rollout recovery, which retries failed grasps a bounded number of times without calling the model. We hypothesize that resolving failures locally cuts model time and tokens at equal success, and a cost model predicts savings that grow with task depth and stay positive on hardware past a depth crossover. Including the cost of collecting saved states, local retries are 3.24× faster on Hanoi7 and 2.57× faster on Stack6. On three-stage RoboTwin tasks, the speedups are 1.37–1.60×. Across 16 RoboTwin tasks, recovery raises success from 83.9% to 90.6% on 1,646 paired evaluations. In a separate comparison of learning from scratch, Drill averages 90.4% and RAX 89.1% on those tasks. On Hanoi7 at a budget of 32, Claude uses less model time and fewer tokens with Drill than with RAX. Restricting Drill to whole episodes yields similar model time and higher mean success, leaving the contribution of local practice to learning open.</p>
+      <p class="abstract">When a robot fails late in a task, retesting an edit can require replaying every earlier step. Drill lets a coding agent retest a stage from a reconstructed rest state and lets the program retry a grasp without a model call. On seven-move Tower of Hanoi, testing the last move from the start takes 10.33× as long as testing it locally. Across moves, the speedup is 3.24× including state acquisition. Recovery raises success from 83.9% to 90.6% on 1,646 paired evaluations of 33 frozen RoboTwin programs. At a budget of 32 on Hanoi7, Drill averages 53.9% success in 3.5 model hours versus 31.1% in 6.3 hours for RAX (three runs each). The same framework restricted to whole episodes reaches 63.3% in 3.4 hours, leaving the contribution of local drilling to learning unresolved.</p>
     </section>
 
     <section class="psec" aria-labelledby="introduction">
@@ -866,7 +866,7 @@
         <img src="static/images/fig1.webp" width="2800" height="1563" loading="lazy"
              alt="Overview of Drill. From a few demos a coding agent writes spec.json, params.json and verify.py. When move 4 fails, a whole-run retry replays moves 1 to 3 and spends tokens; local drilling restarts from the last rest state; in-rollout recovery retries the missed grasp in place with no LLM call.">
       </button>
-      <figcaption><b>Figure 1.</b> Drill resolves each failure at the smallest scope that can fix it. After a late failure, local drilling patches the code and restarts from the preceding rest state. In-rollout recovery retries a missed grasp in place without a model call.</figcaption>
+      <figcaption><b>Figure 1.</b> Drill resolves each failure at the smallest scope that can fix it. After a late failure, local drilling patches the code and restarts from the preceding rest state. In-rollout recovery retries a missed grasp in place without a model call. The Hanoi7 learning costs at the bottom right come from one Codex run per method, with 40% success for Drill and 35% for RAX.</figcaption>
     </figure>
 
     <div class="parts">
@@ -886,11 +886,11 @@
     </div>
 
     <figure class="fig">
-      <button type="button" class="fig__zoom" data-zoom="static/images/fig2.webp" aria-label="Enlarge Figure 2">
-        <img src="static/images/fig2.webp" width="2800" height="1395" loading="lazy"
-             alt="Learning a task with Drill. Demos, task text and a five-part template go to a coding agent, which tests its program through a practice service: a one-move drill costs a third of a unit, a whole run one unit. Photo strips show checked phases, local drilling and in-rollout recovery on the real robot and in DexJoCo.">
+      <button type="button" class="fig__zoom" data-zoom="static/images/fig2.webp?v=2" aria-label="Enlarge Figure 2">
+        <img src="static/images/fig2.webp?v=2" width="2000" height="1022" loading="lazy"
+             alt="Learning a task with Drill. Demos, task text and a template go to a coding agent, which tests its program through a practice service: one move costs a seventh of a unit, a whole rollout one unit. Photo strips show checked phases on a dexterous hand picking a can from between bottles, local drilling after the can tips and after a failed lift in DexJoCo, and in-rollout recovery on a bottle and in DexJoCo.">
       </button>
-      <figcaption><b>Figure 2.</b> Learning a task with Drill. The agent tests its program through a practice service and chooses, within a budget, between a whole rollout and a one-move local drill. The photo strips come from a real-robot Hanoi session and from DexJoCo.</figcaption>
+      <figcaption><b>Figure 2.</b> Learning a task with Drill. Left: the agent writes a checked program from demos and a task description, then practices it. A whole rollout costs one unit and a local drill costs its share of the phases, 1/7 for one Hanoi7 move. Right: checked phases take one pick and place from one rest state to the next. For a local drill, an operator stands the tipped can up again, or DexJoCo restores the state after move 3. In recovery, both tries on the bottle fail and the run reports it. In DexJoCo the second try holds the block.</figcaption>
     </figure>
 
     </section>
@@ -899,7 +899,7 @@
       <h2 id="experiments">Experiments</h2>
       <div class="prose">
         <p>We measure the cost of retrying a stage, the effect of recovery during execution and how much time agents spend learning. Our experiments span LIBERO, RoboTwin 2.0, RoboDojo and DexJoCo. Hanoi7 is a harder version of DexJoCo's bimanual Tower of Hanoi: all seven moves, with the board anywhere in an 18 × 30 cm area.</p>
-        <p>For each comparison we give Drill and RAX the same coding agent, task description and demonstrations. We evaluate the frozen programs on held-out layouts without model calls. Model time measures time spent on model calls. Elapsed time also includes simulator runs and other tools.</p>
+        <p>In the paired learning experiments, Drill and RAX get the same coding agent, task description and demonstrations. We evaluate the frozen programs on held-out layouts without model calls. Model time measures time spent on model calls. Elapsed time also includes simulator runs and other tools.</p>
       </div>
     <dl class="evidence">
       <div>
@@ -930,28 +930,29 @@
 
     <div class="tables">
       <figure class="tbl" id="hanoi-runs">
-        <figcaption><b>Hanoi7 at 32 units.</b> Claude learned three programs per method. Each program ran on the same 60 held-out layouts. We report mean success [range], mean model hours and mean total tokens per learning run.</figcaption>
+        <figcaption><b>Hanoi7 with Claude.</b> Three learning runs per method. Each program ran on the same 60 held-out layouts. We report mean success [range], mean model hours and mean total tokens per learning run.</figcaption>
         <div class="tbl__scroll" tabindex="0" role="region" aria-label="Hanoi7 learning results">
-          <table class="bench runs" aria-label="Hanoi7 at 32 units">
+          <table class="bench runs" aria-label="Hanoi7 with Claude">
             <thead>
-              <tr><th scope="col">Method</th><th scope="col">Success (%)</th><th scope="col">Model hours</th><th scope="col">Tokens (M)</th></tr>
+              <tr><th scope="col">Method</th><th scope="col">Budget</th><th scope="col">Success (%)</th><th scope="col">Model hours</th><th scope="col">Tokens (M)</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Drill</th><td>53.9 <span>[38.3–70.0]</span></td><td>3.5</td><td>156.9</td></tr>
-              <tr><th scope="row">Whole episodes only</th><td>63.3 <span>[45.0–75.0]</span></td><td>3.4</td><td>152.2</td></tr>
-              <tr><th scope="row">RAX</th><td>31.1 <span>[0.0–46.7]</span></td><td>~6.3</td><td>258.8</td></tr>
+              <tr><th scope="row">RAX</th><td>32</td><td>31.1 <span>[0.0–46.7]</span></td><td>~6.3</td><td>258.8</td></tr>
+              <tr><th scope="row">Whole episodes only</th><td>32</td><td>63.3 <span>[45.0–75.0]</span></td><td>3.4</td><td>152.2</td></tr>
+              <tr><th scope="row">Drill</th><td>32</td><td>53.9 <span>[38.3–70.0]</span></td><td>3.5</td><td>156.9</td></tr>
+              <tr><th scope="row">Drill, continued</th><td>76</td><td>83.3 <span>[76.7–86.7]</span></td><td>5.5</td><td>281.9</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine">The whole-episode control retained the same checks and recovery. Its 9.4-point lead over Drill fell below the preregistered 15-point threshold. Two RAX runs resumed after interruptions. We calculated savings from unrounded run data.</p>
+        <p class="fine">The whole-episode control kept the same checks and recovery. Its 9.4-point lead over Drill fell below the preregistered 15-point threshold. Two RAX runs resumed after interruptions. The last row continues the same three Drill learners. The savings above use unrounded run data.</p>
       </figure>
 
       <figure class="tbl" id="dexjoco-runs">
-        <figcaption><b>Repeated learning runs on DexJoCo (Table 3, §7.1).</b> We evaluated three programs per method and task on 60 layouts each. Success shows the mean [range] across runs. Minutes show the range of elapsed times to submission.</figcaption>
+        <figcaption><b>Repeated learning runs on DexJoCo.</b> We evaluated three programs per method and task on 60 layouts each. Success shows the mean [range] across runs. Minutes show the range of elapsed times to submission.</figcaption>
         <div class="tbl__scroll" tabindex="0" role="region" aria-label="DexJoCo learning results">
           <table class="bench runs" aria-label="Repeated learning runs on DexJoCo">
             <thead>
-              <tr><th scope="col">Task</th><th scope="col">Method</th><th class="runs__count" scope="col">Runs</th><th scope="col">Success (%)</th><th scope="col">Min</th></tr>
+              <tr><th scope="col">Task</th><th class="runs__method" scope="col">Method</th><th class="runs__count" scope="col">Runs</th><th scope="col">Success (%)</th><th scope="col">Min</th></tr>
             </thead>
             <tbody>
               <tr><th scope="rowgroup" rowspan="2">Stack6</th><th scope="row">Drill</th><td class="runs__count">3</td><td>98.3 <span>[95–100]</span></td><td>131–135</td></tr>
@@ -968,6 +969,60 @@
           </table>
         </div>
         <p class="fine">Stack6 used Codex with no demonstrations. On Microwave Cook, all three Claude learners used only native episodes. Cook Pack allowed up to three parallel workers for Drill. We show the three most recent of five Drill runs by launch order. Instructions changed after the first of those three.</p>
+      </figure>
+
+      <figure class="tbl" id="dexjoco-11">
+        <figcaption><b>The 11 official DexJoCo tasks.</b> Success (%) on 150 evaluation layouts per program, with the published RAX scores at budget 32. On Hammer Nail, Pinch Tongs, Photograph and Assembly we tried two Drill configurations and show the better one.</figcaption>
+        <div class="tbl__scroll" tabindex="0" role="region" aria-label="Official DexJoCo results">
+          <table class="bench runs" aria-label="The 11 official DexJoCo tasks">
+            <thead>
+              <tr><th scope="col">Task</th><th scope="col">Drill</th><th scope="col">Published RAX</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Click Mouse</th><td>100.0</td><td>100.0</td></tr>
+              <tr><th scope="row">Unlock iPad</th><td>100.0</td><td>100.0</td></tr>
+              <tr><th scope="row">Hanoi</th><td>99.3</td><td>100.0</td></tr>
+              <tr><th scope="row">Pick Bucket</th><td>98.0</td><td>100.0</td></tr>
+              <tr><th scope="row">Fold Glasses</th><td>91.3</td><td>93.3</td></tr>
+              <tr><th scope="row">Microwave Cook</th><td>89.3</td><td>99.3</td></tr>
+              <tr><th scope="row">Hammer Nail</th><td>100.0</td><td>100.0</td></tr>
+              <tr><th scope="row">Pinch Tongs</th><td>84.7</td><td>100.0</td></tr>
+              <tr><th scope="row">Water Plant</th><td>76.7</td><td>99.3</td></tr>
+              <tr><th scope="row">Photograph</th><td>94.0</td><td>100.0</td></tr>
+              <tr><th scope="row">Assembly</th><td>71.3</td><td>72.0</td></tr>
+              <tr class="bench__mean"><th scope="row">Mean over 11 tasks</th><td>91.3</td><td>96.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">RAX used terminal images and Drill used three demonstrations. On the six tasks with intermediate rest states, Drill averages 96.3% and RAX 98.8%.</p>
+      </figure>
+
+      <figure class="tbl" id="long-tasks">
+        <figcaption><b>Longer DexJoCo tasks, as of 20 December 2026.</b> One Claude run per method. Each task has at least six ordered subgoals. Drill gets eight episodes and 24 practice units with arranged scenes, RAX gets 32 episodes. A dash marks a run still to come. Stack9 has no results yet.</figcaption>
+        <div class="tbl__scroll" tabindex="0" role="region" aria-label="Longer DexJoCo tasks">
+          <table class="bench runs" aria-label="Longer DexJoCo tasks">
+            <thead>
+              <tr><th scope="col">Task</th><th class="runs__method" scope="col">Method</th><th scope="col">Solved</th><th scope="col">Model min</th><th scope="col">Wall min</th><th scope="col">Output (M)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Hanoi7</th><th scope="row">Drill</th><td>29/60</td><td>167</td><td>519</td><td>1.96</td></tr>
+              <tr><th scope="row">RAX</th><td>0/60</td><td>512</td><td>1,513</td><td>3.16</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Microwave Serve</th><th scope="row">Drill</th><td>8/60</td><td>168</td><td>505</td><td>1.76</td></tr>
+              <tr><th scope="row">RAX</th><td>58/60</td><td>292</td><td>732</td><td>1.76</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Cook Deliver</th><th scope="row">Drill</th><td>38/60</td><td>263</td><td>615</td><td>1.80</td></tr>
+              <tr><th scope="row">RAX</th><td>51/60</td><td>255</td><td>1,000</td><td>1.61</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Stack6</th><th scope="row">Drill</th><td>59/60</td><td>81</td><td>442</td><td>0.78</td></tr>
+              <tr><th scope="row">RAX</th><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Wall minutes run to submission. Both Cook Deliver runs include about 213 minutes of quota pauses.</p>
       </figure>
 
       <figure class="tbl">
@@ -1041,11 +1096,11 @@
     <section class="psec" aria-labelledby="limitations">
       <h2 id="limitations">Limitations</h2>
       <ul class="limits">
-        <li>At a budget of 32 units, drilling on fixed layouts has not yet beaten whole-episode Drill. Whether targeted drilling does so at matched budget is the main test for Stage 2.</li>
-        <li>A rebuilt rest state leaves out live contact history (77 of 88 agreement on Hanoi7).</li>
-        <li>Start states for late moves are scarce: 2 of 8 at move 7.</li>
-        <li>Putting objects back by hand on the real robot takes longer than the 0.5 s restore in simulation.</li>
-        <li>Without drilling, Drill trails RAX on six-stage <code>build_tower</code> and on two DexJoCo tasks without repeated stages.</li>
+        <li>At a budget of 32, the whole-episode control leaves the added value of local drilling unresolved.</li>
+        <li>RAX scores higher on the 11 official DexJoCo tasks, on RoboDojo, and on two of the three long tasks finished so far.</li>
+        <li>A saved state reproduces object poses but not contact history. In the fault-repair tests, 20 of 256 paired trials pass locally and fail after a live prefix, so a local fix still needs an end-to-end check.</li>
+        <li>Late start states are hard to collect: only 2 of 8 Hanoi7 layouts reached the start of move 7.</li>
+        <li>We have yet to measure how recovery affects learning, and how long setup and replay take at each depth on the real robot.</li>
       </ul>
     </section>
 

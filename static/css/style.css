@@ -412,13 +412,18 @@ td b { font-weight: 700; }
 .runs thead th:first-child { text-align: left; }
 .runs tbody + tbody { border-top: 1px solid var(--rule); }
 .runs th[scope="rowgroup"] + th { padding-left: 0; }
+.runs th.runs__method { text-align: left; padding-left: 0; }
 .runs span { color: var(--mute); }
+.bench__mean { border-top: 1px solid var(--ink); }
+.bench__mean th, .bench__mean td { font-weight: 700; }
 @media (max-width: 600px) {
   .runs, .runs thead tr:first-child th { font-size: .82rem; }
   .runs th, .runs td { padding-inline: 3px; }
   .runs th { white-space: normal; }
   .runs span { display: block; font-size: .76rem; }
   .runs__count { display: none; }
+  .runs th[scope="rowgroup"] + th, .runs th.runs__method { padding-left: 3px; }
+  #long-tasks .runs, #long-tasks .runs thead tr:first-child th { font-size: .75rem; }
 }
 @media (max-width: 365px) {
   .tbl:has(.runs) { padding-inline: 10px; }
