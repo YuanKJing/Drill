@@ -2,7 +2,7 @@
 
 论文 *Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling* 的项目主页。纯静态页面，没有构建步骤，也不请求任何外部字体或 CDN。
 
-> 论文在 RSS 2027 双盲评审中，页面上有作者姓名。仓库保持 private，评审结束前不要开 GitHub Pages，也不要把链接放进投稿材料。
+线上地址：https://yuankjing.github.io/Drill/ 。由 GitHub Pages 从 `main` 分支根目录发布，推送到 `main` 后约 1 分钟自动更新。页面带 `noindex`，搜索引擎不收录；要收录就删掉 `index.html` 里的 `<meta name="robots">`。
 
 ## 本地预览
 
@@ -28,7 +28,7 @@ python3 serve.py
 ## 常见修改
 
 - **排版（2026-12-18 改版，参照 XSteer 项目页）**：首屏（Drill 艺术字、标题、作者、单位）和视频墙保持原来的 Helvetica 字体和位置，配色变量（`--check`、`--drill`、`--retry`、`--coin`、`--grad` 等）没动。其余部分：节标题用 EB Garamond，正文 Inter，卡片小标题和大数字 Inter Tight，小标签和代码 JetBrains Mono（`style.css` 顶部的 `@font-face`，变量 `--sans`、`--tight`、`--serif`、`--mono`；`--font` 只留给首屏和视频墙）。每一块是一条通栏（`.theater`），之间是整宽细线；真机一条通栏一个总标题 Real-robot demos，下面按机器人分三个副标题（`.robot`，小一号的衬线字）：Dual-arm Piper（`#dual-arm-piper`，播放器和播放列表，倍速按钮在这一行右边、只管这个播放器）、Dexterous hands、Astribot，三部分之间是正文宽的细线；Local retry 另起一条；一部分的第一块在标题上方有小号等宽标签（`.eyebrow`：Real world、Simulation、Paper）。顶栏 `#bar` 在首屏是透明的一行，页面一滚动就变成悬浮的圆角条，当前所在一节加下划线。12-18 第二轮参照 Pixel Code Policy 收紧了留白：各节上下内边距 `clamp(40px, 4.4vw, 64px)`（原来最大 104 px），正文各节之间最大 64 px，节标题最大 46 px（正文里 38 px），标题下的引导段落限 48em 宽。动效只跟着操作走、不自己动：点标签或播放列表时，变化的内容从所点标签那一侧滑入（`main.js` 的 `enter()`，`@keyframes tin`）；Experiments 里 “Recovery off and on” 表第一次出现在屏幕上时，每行的线从 off 点逐行长到 on 点（`.recov.is-in`）；可点的卡片悬停时上浮 1 px。系统设置了减少动态效果时全部关闭。`On this page`（`.toc`）列出全页各节，三个机器人缩在 Real-robot demos 下面（`.toc__sub`，从左边的竖线伸出短横）：≥1500 px 固定在左侧页边、视频墙滚出去后才出现；1001–1499 px 在正文左边一栏；≤1000 px 是正文上方可折叠的框，默认收起。
-- **作者与单位**：`index.html` 里的 `<p class="authors">`，每位都链到 OpenReview。有头像的用 `static/images/authors/*.jpg`（192×192），没有的用姓名首字母圆形占位（`ava--mono`）。单位在下面的 `.affils`，两行：COCOMatrix、Caltech、Tsinghua / CUHK-Shenzhen、SJTU、Fudan、Brown，作者名后的上标就是这里的编号（12-18 去掉了哈工大，之后的编号顺延减一）；校徽在 `static/images/affil/`。
+- **作者与单位**：`index.html` 里的 `<p class="authors">`，链到个人主页或 Google Scholar，没查到的三位（Yuyang Wang、Yuxiang Xie、Liangliang）链到 OpenReview。有头像的用 `static/images/authors/*.jpg`（192×192），没有的用姓名首字母圆形占位（`ava--mono`）。单位在下面的 `.affils`，两行：COCOMatrix、Caltech、Tsinghua / CUHK-Shenzhen、SJTU、Fudan、Brown，作者名后的上标就是这里的编号（12-18 去掉了哈工大，之后的编号顺延减一）；校徽在 `static/images/affil/`。
 - **Drill 艺术字**：`index.html` 首屏的内联 SVG，七笔对应七个阶段，白点是 rest state；动画在 `style.css` 的 `wm-*` 关键帧里，第 6 笔会失败一次再从自己的白点重画；空闲时只有白点依次跳动、硬币翻转（`main.js`，用 Web Animations，不改笔画）。颜色是每笔的 `--c`。
 - **加视频**：在 `.playlist` 里复制一个 `<button class="clip">`，改 `data-src`、`data-poster`、`data-title`、`data-text` 和时长。
 - **视频墙**：首屏下方的 `#wall`，8 列 × 7 行的横向长方形：Drill 标志占正中一行的两格（内联 SVG，与 `static/images/drill-logo.svg` 同形，viewBox 已裁到笔画外沿）。里面两圈留给真机：每个任务只放一段 8× 视频，现在 12 段，上下左右都对称（紧贴标志的一圈 10 格全满，中间一行两端各一格）：7 个 Piper 任务（倒水是完整原片，含第一次滑脱和原地重试）加 5 段灵巧手原片（`wall/dex-*`，不带动画；去掉了规划时静止不动的等待和操作员伸手复位的片段，点开跳到 Dexterous hands 里对应的那段），其余是白底“Real demo”占位；最外一圈 26 格是仿真（16 个 RoboTwin 2.0、10 个 LIBERO-10 任务，2×，`wall/rt-*`、`wall/lb-*`，远景和以机器人动作为中心的特写交替），点开时打开仿真画廊里 `data-src` 相同的完整片段；第二圈 16 个“Real demo”占位里，真机上下两行的 12 格放了 RoboDojo（`wall/rd-*`，点开画廊片段）和 DexJoCo（`wall/dj-*`，点开跳到 Learned in simulation），只留真机两侧 4 格占位。≤1000 px 去掉仿真圈（6×5），≤700 px 再去掉第二圈（4×3），标志始终居中；隐藏的格子不加载。这一块 HTML 由 `~/Movies/video-wall/make_wall8.py` 生成：加真机任务就在脚本的 `SRC` 里加一行（原片、长度、名字、完整视频、格子位置），再跑 `encode` 和 `install`，不要手改；仿真格由 jmy 的 `drill-site-build/fill_wall_sim.py` 填入（不在仓库里）；`make_wall8.py install` 会把页面里已有的 26 个仿真格原样保留，不用再跑一次。`button.wt__cap` 的 `data-open` 指向播放列表里的完整视频。
