@@ -570,15 +570,7 @@ td b { font-weight: 700; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* ── Learned in simulation (2026-12-17): result strip, three mechanism tabs, one pause-and-explain player ── */
-.simstats { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.simstat { display: grid; gap: 4px; align-content: start; padding: 14px 16px 15px; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--c, var(--drill)); border-radius: 12px; }
-.simstat b { font-family: var(--tight); font-weight: 800; font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.simstat span { font-size: 1rem; line-height: 1.4; color: var(--mute); }
-.simstat--retry { --c: var(--retry); }
-.simstat--drill { --c: var(--drill); }
-.simstat--whole { --c: var(--check); }
-
+/* ── Learned in simulation (2026-12-17): three mechanism tabs, one pause-and-explain player ── */
 .simtabs { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .simtab { --c: var(--retry); display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; color: var(--mute); transition: background-color .25s, border-color .25s, transform .2s var(--ease), box-shadow .2s; }
 .simtab[data-mech="drill"] { --c: var(--drill); }
@@ -668,7 +660,7 @@ td b { font-weight: 700; }
 .simmore summary:hover { border-color: var(--ink); }
 .simmore .tiles { margin-top: 18px; }
 @media (max-width: 900px) {
-  .simstats, .simtabs { grid-template-columns: minmax(0, 1fr); }
+  .simtabs { grid-template-columns: minmax(0, 1fr); }
   .tiles--3, .tiles--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ms-pane--split { grid-template-columns: minmax(0, 1fr); }
   .ms-steps-wrap.is-split { grid-template-columns: minmax(0, 1fr); }
