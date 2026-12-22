@@ -121,16 +121,16 @@ sup { font-size: .68em; line-height: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .wm .s { animation: wm-draw var(--d, .3s) var(--ease) var(--t, 0s) both; }
   .wm .dot { animation: wm-pop .3s var(--ease) var(--t, 0s) both; }
-  .wm .s1, .wm .d1 { --t: .15s; --d: .32s; }
-  .wm .s2, .wm .d2 { --t: .42s; --d: .5s; }
-  .wm .s3, .wm .d3 { --t: .92s; --d: .26s; }
-  .wm .s4, .wm .d4 { --t: 1.14s; --d: .3s; }
-  .wm .s5, .wm .d5 { --t: 1.42s; --d: .26s; }
-  .wm .s6, .wm .d6 { --t: 1.7s; }
-  .wm .s7, .wm .d7 { --t: 3.2s; --d: .3s; }
-  .wm .s6 { animation: wm-fail 1.5s linear 1.7s both; }
-  .wm .ping { animation: wm-ping .7s ease-out 2.5s forwards; }
-  .wm .tok { animation: wm-coin .6s cubic-bezier(.3, 1.5, .5, 1) 3.5s both; }
+  .wm .s1, .wm .d1 { --t: .08s; --d: .24s; }
+  .wm .s2, .wm .d2 { --t: .25s; --d: .38s; }
+  .wm .s3, .wm .d3 { --t: .54s; --d: .22s; }
+  .wm .s4, .wm .d4 { --t: .68s; --d: .24s; }
+  .wm .s5, .wm .d5 { --t: .84s; --d: .22s; }
+  .wm .s6, .wm .d6 { --t: 1s; }
+  .wm .s7, .wm .d7 { --t: 1.92s; --d: .24s; }
+  .wm .s6 { animation: wm-fail 1.05s linear 1s both; }
+  .wm .ping { animation: wm-ping .5s ease-out 1.58s forwards; }
+  .wm .tok { animation: wm-coin .4s cubic-bezier(.3, 1.5, .5, 1) 2s both; }
   .wm.is-reset * { animation: none !important; }
 }
 @keyframes wm-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
@@ -399,14 +399,14 @@ td b { font-weight: 700; }
 .recov tbody tr.recov__pool { border-bottom: 1px solid var(--ink); }
 .recov__pool th, .recov__pool td { font-weight: 700; }
 .bell { position: relative; display: inline-block; width: clamp(120px, 26vw, 340px); height: 12px; vertical-align: middle; background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat; }
-.bell i { position: absolute; top: 50%; left: calc(var(--a) * 1%); right: calc(100% - (var(--a) + (var(--b) - var(--a)) * var(--t, 1)) * 1%); transition: --t 1.1s cubic-bezier(.2, .8, .2, 1) var(--rd, 0s); height: 3px; transform: translateY(-50%); background: var(--retry); }
+.bell i { position: absolute; top: 50%; left: calc(var(--a) * 1%); right: calc(100% - (var(--a) + (var(--b) - var(--a)) * var(--grow, 1)) * 1%); transition: --grow 1.1s cubic-bezier(.2, .8, .2, 1) var(--rd, 0s); height: 3px; transform: translateY(-50%); background: var(--retry); }
 .bell i::before, .bell i::after { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%); }
 .bell i::before { left: 0; background: #fff; border: 2px solid var(--replay); }
 .bell i::after { left: 100%; background: var(--retry); }
 .bell__n { margin-left: 14px; color: var(--mute); }
 .bell__n b { color: var(--ink); margin-left: .35em; transition: opacity .35s ease calc(var(--rd, 0s) + .6s); }
-@property --t { syntax: "<number>"; inherits: true; initial-value: 1; }
-.motion .recov:not(.is-in) .bell i { --t: 0; }
+@property --grow { syntax: "<number>"; inherits: true; initial-value: 1; }
+.motion .recov:not(.is-in) .bell i { --grow: 0; }
 .motion .recov:not(.is-in) .bell__n b { opacity: 0; }
 .bench th, .bench td { text-align: center; }
 .bench tbody th, .bench thead td { text-align: left; }
