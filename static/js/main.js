@@ -146,27 +146,40 @@
     filmCover();
   }
 
-  /* ── Local retry clips: loop silently while on screen ── */
-  var retryClips = $$('.retry video');
-  if (retryClips.length && 'IntersectionObserver' in window &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else e.target.pause();
-      });
-    }, { threshold: 0.35 });
-    retryClips.forEach(function (v) { seen.observe(v); });
-  } else {
-    retryClips.forEach(function (v) { v.controls = true; });
-  }
-  // the fold: a link to it also opens it
+  /* ── Local retry: opening the fold plays the three clips together from their first frame.
+        They load once the closed fold is within a screen of view, so nothing waits on the click;
+        they pause off screen and when the fold is closed. ── */
   var retryBox = $('#local-retry');
   if (retryBox) {
+    var retryClips = $$('video', retryBox), retryAuto = !calm && 'IntersectionObserver' in window;
+    var showBar = function (v) { v.controls = true; };
+    var playClip = function (v) {
+      var p = v.play();   // a browser that refuses to autoplay (low-power mode) gets a play button instead
+      if (p && p.catch) p.catch(function (err) { if (err.name === 'NotAllowedError') showBar(v); });
+    };
+    if (retryAuto) {
+      var near = new IntersectionObserver(function (en) {
+        if (!en.some(function (e) { return e.isIntersecting; })) return;
+        near.disconnect();
+        retryClips.forEach(function (v) { v.preload = 'auto'; });
+      }, { rootMargin: '100% 0px' });
+      near.observe(retryBox);
+      var seen = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting && retryBox.open) playClip(e.target); else e.target.pause(); });
+      });
+      retryClips.forEach(function (v) { seen.observe(v); });
+    } else {
+      retryClips.forEach(showBar);
+    }
+    retryBox.addEventListener('toggle', function () {
+      if (!retryBox.open) { retryClips.forEach(function (v) { v.pause(); }); return; }
+      if (retryAuto) retryClips.forEach(function (v) { if (v.currentTime) v.currentTime = 0; });
+      enter($('.retry__grid', retryBox), 0, -8);
+    });
+    // a link to the fold also opens it
     var openRetry = function () { retryBox.open = true; };
     $$('a[href="#local-retry"]').forEach(function (l) { l.addEventListener('click', openRetry); });
     if (location.hash === '#local-retry') openRetry();
-    retryBox.addEventListener('toggle', function () { if (retryBox.open) enter($('.retry__grid', retryBox), 0, -8); });
   }
 
   /* ── Learned in simulation: one player, three mechanisms. The clip stops at the moment the mechanism
