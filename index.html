@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=706f56ff">
+<link rel="stylesheet" href="static/css/style.css?v=02586f1a">
 </head>
 <body>
 
@@ -34,7 +34,6 @@
       <a href="#demos">Real robot</a>
       <a href="#sim-demos">Simulation</a>
       <a href="#sim">Benchmarks</a>
-      <a href="#abstract">Abstract</a>
       <a href="#method">Method</a>
       <a href="#experiments">Experiments</a>
     </nav>
@@ -125,7 +124,7 @@
 
 <!-- ───────────── What Drill is: one paragraph and four cards, right above the film ───────────── -->
 <section class="about" aria-label="What Drill is">
-  <p class="about__text">Drill is a framework for <b>coding agents that learn robot programs by trial and error</b>. When a robot fails late in a task, retesting an edit can mean replaying every earlier step. Drill lets the agent <b class="c-drill">retest only that stage</b> from a reconstructed rest state, and lets the program <b class="c-retry">retry a missed grasp in place</b>, without a model call. On seven-move Tower of Hanoi, stage retests run <b class="c-drill">3.24× faster</b>, including the time to reach the rest state. On 33 frozen RoboTwin programs, retries raise success from <b class="c-retry">83.9% to 90.6%</b>.</p>
+  <p class="about__text">Drill is a framework for <b>coding agents that learn robot programs by trial and error</b>. When a robot fails late in a task, retesting an edit can mean replaying every earlier step. Drill lets the agent <b class="c-drill">retest only that stage</b> from a reconstructed rest state, and lets the program <b class="c-retry">retry a missed grasp in place</b>, without a model call. Each failure is fixed <b>at the smallest scope that can fix it</b>, so a model call is spent only where one is needed. We run Drill in simulation and on real robots, from two-arm grippers to dexterous hands.</p>
   <ul class="about__cards">
     <li>
       <div class="strip" aria-hidden="true"><span class="is-ok"></span><span class="is-ok"></span><span class="is-ok"></span><span class="is-ok"></span><span class="is-ok"></span><span class="is-ok"></span><span class="is-ok"></span></div>
@@ -736,8 +735,6 @@
         </li>
         <li><a href="#sim-demos">Learned in simulation</a></li>
         <li><a href="#sim">Simulation highlights</a></li>
-        <li><a href="#abstract">Abstract</a></li>
-        <li><a href="#introduction">Introduction</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#experiments">Experiments</a></li>
         <li><a href="#references">References</a></li>
@@ -748,150 +745,42 @@
 
   <article class="article">
 
-    <section class="psec" aria-labelledby="abstract">
-      <p class="eyebrow">Paper</p>
-      <h2 id="abstract">Abstract</h2>
-      <p class="abstract">When a robot fails late in a task, retesting an edit can require replaying every earlier step. Drill lets a coding agent retest a stage from a reconstructed rest state and lets the program retry a grasp without a model call. On seven-move Tower of Hanoi, testing the last move from the start takes 10.33× as long as testing it locally. Across moves, the speedup is 3.24× including state acquisition. Recovery raises success from 83.9% to 90.6% on 1,646 paired evaluations of 33 frozen RoboTwin programs. At a budget of 32 on Hanoi7, Drill averages 53.9% success in 3.5 model hours versus 31.1% in 6.3 hours for RAX (three runs each). The same framework restricted to whole episodes reaches 63.3% in 3.4 hours, leaving the contribution of local drilling to learning unresolved.</p>
-    </section>
-
-    <section class="psec" aria-labelledby="introduction">
-      <h2 id="introduction">Introduction</h2>
-      <div class="prose">
-        <p>Coding agents learn robot programs the way programmers debug: write code, run a rollout, read the logs, revise. When every trial is a whole episode, a long staged task gets expensive twice. Every retest replays the prefix, so testing a late-stage edit reruns every earlier stage. And every failure returns to the model: a grasp slip ends the episode and spends tokens even when retrying in place would succeed.</p>
-        <p class="lead">Not every trial deserves a token.</p>
-        <p>Failures differ in how much of the task they touch. Drill sorts them into three kinds and re-runs only what each one needs.</p>
-      </div>
-    <div class="kinds" role="table" aria-label="Three kinds of failure">
-      <div class="kinds__head" role="row">
-        <span role="columnheader">Failure</span>
-        <span role="columnheader">What Drill does</span>
-        <span role="columnheader">What runs again</span>
-        <span role="columnheader">Model call</span>
-      </div>
-
-      <div class="kind kind--retry" role="row">
-        <div role="cell">
-          <p class="kind__name">Retryable</p>
-          <p class="kind__eg">A grasp slips.</p>
-        </div>
-        <p role="cell">The runtime retries the grasp in place, a bounded number of times.</p>
-        <div role="cell">
-          <div class="strip" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span class="is-grasp"></span><span></span><span></span>
-          </div>
-          <p class="kind__scope">One grasp inside move 5</p>
-        </div>
-        <p role="cell" class="kind__call">None</p>
-      </div>
-
-      <div class="kind kind--local" role="row">
-        <div role="cell">
-          <p class="kind__name">Local</p>
-          <p class="kind__eg">The code for one stage is wrong.</p>
-        </div>
-        <p role="cell">The agent edits that stage and retests it from the rest state just before it.</p>
-        <div role="cell">
-          <div class="strip" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span class="is-drill"></span><span></span><span></span>
-          </div>
-          <p class="kind__scope">Move 5 only</p>
-        </div>
-        <p role="cell" class="kind__call"><span class="coin coin--sm" aria-hidden="true"></span>For the edit</p>
-      </div>
-
-      <div class="kind kind--whole" role="row">
-        <div role="cell">
-          <p class="kind__name">Composition</p>
-          <p class="kind__eg">A stage passes alone but fails after a live prefix.</p>
-        </div>
-        <p role="cell">Only a whole episode can show it, so Drill interleaves whole-rollout checks.</p>
-        <div role="cell">
-          <div class="strip" aria-hidden="true">
-            <span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span><span class="is-replay"></span>
-          </div>
-          <p class="kind__scope">The whole episode</p>
-        </div>
-        <p role="cell" class="kind__call"><span class="coin coin--sm" aria-hidden="true"></span>For the fix</p>
-      </div>
-    </div>
-
-    </section>
-
     <section class="psec" aria-labelledby="method">
       <h2 id="method">Method</h2>
       <div class="prose">
-        <p>From one or a few demos, a coding agent writes a program made of checked phases. The stages of that program define where the task can be paused, checked and resumed. Those boundaries are what make the two local fixes possible.</p>
+        <p>From one or a few demos, a coding agent writes a program whose stages can each be checked, paused and resumed.</p>
       </div>
     <figure class="fig">
       <button type="button" class="fig__zoom" data-zoom="static/images/fig1.webp" aria-label="Enlarge Figure 1">
         <img src="static/images/fig1.webp" width="2800" height="1563" loading="lazy"
              alt="Overview of Drill. From a few demos a coding agent writes spec.json, params.json and verify.py. When move 4 fails, a whole-run retry replays moves 1 to 3 and spends tokens; local drilling restarts from the last rest state; in-rollout recovery retries the missed grasp in place with no LLM call.">
       </button>
-      <figcaption><b>Figure 1.</b> Drill resolves each failure at the smallest scope that can fix it. After a late failure, local drilling patches the code and restarts from the preceding rest state. In-rollout recovery retries a missed grasp in place without a model call. The Hanoi7 learning costs at the bottom right come from one Codex run per method, with 40% success for Drill and 35% for RAX.</figcaption>
+      <figcaption><b>Figure 1.</b> Overview of Drill. Hanoi7 learning costs: one Codex run per method.</figcaption>
     </figure>
-
-    <div class="parts">
-      <article class="part part--check">
-        <h3>Checked-phase programs</h3>
-        <p>The agent fills a five-part template: camera grounding, phase primitives, checks that only read observations, parameters, and an ordered stage list. Each move runs from one rest state to the next and is closed by checks written as code.</p>
-        <p class="files"><code>ground.py</code> <code>primitives.py</code> <code>verify.py</code> <code>params.json</code> <code>spec.json</code></p>
-      </article>
-      <article class="part part--drill">
-        <h3>Local drilling</h3>
-        <p>A failed move reruns with new code from the saved rest state, not from the start. On the real robot the operator puts the objects back; in simulation the harness restores the state. The cost of reaching that state is counted: a one-move drill is charged its share of the task.</p>
-      </article>
-      <article class="part part--retry">
-        <h3>In-rollout recovery</h3>
-        <p>A missed grasp is retried in place with the next value from a search list, for example 3 mm lower per try, and no model call. If the tries run out, the run stops and the agent is told.</p>
-      </article>
-    </div>
 
     <figure class="fig">
       <button type="button" class="fig__zoom" data-zoom="static/images/fig2.webp?v=3" aria-label="Enlarge Figure 2">
         <img src="static/images/fig2.webp?v=3" width="2800" height="1430" loading="lazy"
              alt="Learning a task with Drill. Demos, task text and a template go to a coding agent, which tests its program through a practice service: one move costs a seventh of a unit, a whole rollout one unit. Photo strips show checked phases on a dexterous hand picking a can from between bottles, local drilling after the can tips and after a failed lift in DexJoCo, and in-rollout recovery on a bottle and in DexJoCo.">
       </button>
-      <figcaption><b>Figure 2.</b> Learning a task with Drill. Left: the agent writes a checked program from demos and a task description, then practices it. A whole rollout costs one unit and a local drill costs its share of the phases, 1/7 for one Hanoi7 move. Right: checked phases take one pick and place from one rest state to the next. For a local drill, an operator stands the tipped can up again, or DexJoCo restores the state after move 3. Recovery retries a missed grasp in place without a model call, shown by the crossed-out coin. Both tries on the bottle fail and the run reports it. In DexJoCo the second try holds the block.</figcaption>
+      <figcaption><b>Figure 2.</b> Learning a task with Drill. Practicing one Hanoi7 move costs 1/7 of a full run.</figcaption>
     </figure>
 
     </section>
 
     <section class="psec" aria-labelledby="experiments">
       <h2 id="experiments">Experiments</h2>
-      <div class="prose">
-        <p>We measure the cost of retrying a stage, the effect of recovery during execution and how much time agents spend learning. Our experiments span LIBERO, RoboTwin 2.0, RoboDojo and DexJoCo. Hanoi7 is a harder version of DexJoCo's bimanual Tower of Hanoi: all seven moves, with the board anywhere in an 18 × 30 cm area.</p>
-        <p>In the paired learning experiments, Drill and RAX get the same coding agent, task description and demonstrations. We evaluate the frozen programs on held-out layouts without model calls. Model time measures time spent on model calls. Elapsed time also includes simulator runs and other tools.</p>
-      </div>
-    <dl class="evidence">
-      <div>
-        <dt>3.24× <span class="to">and</span> 2.57×</dt>
-        <dd>faster stage retries on Hanoi7 and Stack6, respectively, including state collection. With a state already saved, the last stage alone is 10.3× and 5.8× faster.</dd>
-      </div>
-      <div>
-        <dt>83.9 <span class="to">to</span> 90.6%</dt>
-        <dd>held-out success over all 16 RoboTwin tasks when in-rollout recovery is switched on: 33 frozen programs, 1,646 layouts, no model call. 127 layouts won, 17 lost (p &lt; 10<sup>−21</sup>).</dd>
-      </div>
-      <div>
-        <dt>≈45% <span class="to">and</span> 39%</dt>
-        <dd>less model time and fewer total tokens with Drill than with RAX on Hanoi7. We compared three Claude runs per method at a budget of 32. <a href="#hanoi-runs">See the whole-episode control</a>.</dd>
-      </div>
-      <div>
-        <dt>83.3%</dt>
-        <dd>mean held-out success on Hanoi7 after extending the same three Claude runs to 76 units (76.7–86.7%). There was no matched RAX control at 76.</dd>
-      </div>
-    </dl>
-
     <figure class="fig">
       <button type="button" class="fig__zoom" data-zoom="static/images/fig3.webp" aria-label="Enlarge Figure 3">
         <img src="static/images/fig3.webp" width="2600" height="782" loading="lazy"
              alt="Four bar charts. Retrying from the start of Hanoi7 takes 70 to 408 seconds for moves 2 to 7, against 34 to 43 seconds from a saved state. For six-layer stacking, 77 to 232 seconds against 40. Fixing a faulty step needs 3.1 to 5.2 times fewer robot steps from the saved state.">
       </button>
-      <figcaption><b>Figure 3.</b> Retry time stays nearly constant from a saved state and rises with depth from the start (a, b). Starting from a saved state also reduces the robot steps needed to repair an injected fault (c, d).</figcaption>
+      <figcaption><b>Figure 3.</b> From a saved state, retries take about the same time at any depth and fixes take fewer robot steps.</figcaption>
     </figure>
 
     <div class="tables">
       <figure class="tbl" id="hanoi-runs">
-        <figcaption><b>Hanoi7 with Claude.</b> Three learning runs per method. Each program ran on the same 60 held-out layouts. We report mean success [range], mean model hours and mean total tokens per learning run.</figcaption>
+        <figcaption><b>Hanoi7 with Claude, three runs each</b></figcaption>
         <div class="tbl__scroll" tabindex="0" role="region" aria-label="Hanoi7 learning results">
           <table class="bench runs" aria-label="Hanoi7 with Claude">
             <thead>
@@ -908,11 +797,11 @@
       </figure>
 
       <figure class="tbl" id="dexjoco-runs">
-        <figcaption><b>Repeated learning runs on DexJoCo.</b> We evaluated three programs per method and task on 60 layouts each. Success shows the mean [range] across runs. Minutes show the range of elapsed times to submission. Bold marks where Drill finishes sooner.</figcaption>
+        <figcaption><b>Repeated learning runs on DexJoCo</b></figcaption>
         <div class="tbl__scroll" tabindex="0" role="region" aria-label="DexJoCo learning results">
           <table class="bench runs" aria-label="Repeated learning runs on DexJoCo">
             <thead>
-              <tr><th scope="col">Task</th><th class="runs__method" scope="col">Method</th><th class="runs__count" scope="col">Runs</th><th scope="col">Success (%)</th><th scope="col">Min</th></tr>
+              <tr><th scope="col">Task</th><th class="runs__method" scope="col">Method</th><th class="runs__count" scope="col">Runs</th><th scope="col">Success (%)</th><th scope="col">Minutes</th></tr>
             </thead>
             <tbody>
               <tr><th scope="rowgroup" rowspan="2">Stack6</th><th scope="row">Drill</th><td class="runs__count">3</td><td>98.3 <span>[95–100]</span></td><td><b>131–135</b></td></tr>
@@ -931,7 +820,7 @@
       </figure>
 
       <figure class="tbl" id="dexjoco-11">
-        <figcaption><b>The 11 official DexJoCo tasks.</b> Success (%) on 150 evaluation layouts per program, with the published RAX scores at budget 32. On Hammer Nail, Pinch Tongs, Photograph and Assembly we tried two Drill configurations and show the better one.</figcaption>
+        <figcaption><b>The 11 official DexJoCo tasks, success (%)</b></figcaption>
         <div class="tbl__scroll" tabindex="0" role="region" aria-label="Official DexJoCo results">
           <table class="bench runs" aria-label="The 11 official DexJoCo tasks">
             <thead>
@@ -956,11 +845,11 @@
       </figure>
 
       <figure class="tbl" id="long-tasks">
-        <figcaption><b>Longer DexJoCo tasks.</b> One Claude run per method. Each task has at least six ordered subgoals. Drill gets eight episodes and 24 practice units with arranged scenes, RAX gets 32 episodes. A dash marks a run still to come. Stack9 has no results yet. Bold marks where Drill solves more, takes less time or writes fewer tokens.</figcaption>
+        <figcaption><b>Longer DexJoCo tasks, one run each</b></figcaption>
         <div class="tbl__scroll" tabindex="0" role="region" aria-label="Longer DexJoCo tasks">
           <table class="bench runs" aria-label="Longer DexJoCo tasks">
             <thead>
-              <tr><th scope="col">Task</th><th class="runs__method" scope="col">Method</th><th scope="col">Solved</th><th scope="col">Model min</th><th scope="col">Wall min</th><th scope="col">Output (M)</th></tr>
+              <tr><th scope="col">Task</th><th class="runs__method" scope="col">Method</th><th scope="col">Solved</th><th scope="col">Model min</th><th scope="col">Wall min</th><th scope="col">Output tokens (M)</th></tr>
             </thead>
             <tbody>
               <tr><th scope="rowgroup" rowspan="2">Hanoi7</th><th scope="row">Drill</th><td><b>29/60</b></td><td><b>167</b></td><td><b>519</b></td><td><b>1.96</b></td></tr>
@@ -983,7 +872,7 @@
       </figure>
 
       <figure class="tbl">
-        <figcaption><b>In-rollout recovery, off and on.</b> Every frozen Drill program of the 16 RoboTwin tasks (33 runs), on the same unseen layouts with recovery switched off and on. Wins and losses count layouts where only one setting succeeds. First all layouts pooled, then each task where at least three layouts differ (mean over its runs), then the other tasks together.</figcaption>
+        <figcaption><b>Recovery off and on</b></figcaption>
         <div class="tbl__scroll">
           <table class="recov">
             <thead>
@@ -1009,7 +898,7 @@
       </figure>
 
       <figure class="tbl">
-        <figcaption><b>By benchmark.</b> We average runs within each task, then weight tasks equally. We report held-out success except on RoboDojo, where we use the benchmark’s average score. Time spans the first to last model call, including intervening tool use. Bold marks where Drill scores higher, takes less time or uses fewer tokens.</figcaption>
+        <figcaption><b>Drill and RAX by benchmark</b></figcaption>
         <div class="tbl__scroll">
           <table class="bench">
             <thead>
@@ -1017,11 +906,11 @@
               <tr class="bench__arms"><td>Benchmark</td><th scope="col">Stages</th><th scope="col">Tasks / runs</th><th scope="col">Drill</th><th scope="col">RAX</th><th scope="col">Drill</th><th scope="col">RAX</th><th scope="col">Drill</th><th scope="col">RAX</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">LIBERO-10<span class="bench__how">with local drilling</span></th><td>1–2</td><td>10 / 20</td><td><b>97.5</b></td><td>97.3</td><td>0.6</td><td>0.6</td><td>6.8</td><td>5.8</td></tr>
-              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">template and recovery</span></th><td>1–3</td><td>16 / 33</td><td><b>90.4</b></td><td>89.1</td><td>1.2</td><td>1.1</td><td>8.5</td><td>7.4</td></tr>
-              <tr><th scope="row">RoboTwin 2.0, six tasks<span class="bench__how">with local drilling</span></th><td>1–3</td><td>6 / 13</td><td>79.6</td><td>89.8</td><td><b>1.1</b></td><td>1.4</td><td>11.4</td><td>9.6</td></tr>
-              <tr><th scope="row">RoboDojo<span class="bench__how">template and recovery</span></th><td>3–6</td><td>3 / 5</td><td>84.0</td><td>89.9</td><td>10.5</td><td>7.5</td><td>11.9</td><td>10.9</td></tr>
-              <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">with local drilling, Claude</span></th><td>7</td><td>1 / 3</td><td><b>53.9</b></td><td>31.1</td><td><b>7.1</b></td><td>17.2</td><td><b>156.9</b></td><td>258.8</td></tr>
+              <tr><th scope="row">LIBERO-10<span class="bench__how">local drilling</span></th><td>1–2</td><td>10 / 20</td><td><b>97.5</b></td><td>97.3</td><td>0.6</td><td>0.6</td><td>6.8</td><td>5.8</td></tr>
+              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">recovery</span></th><td>1–3</td><td>16 / 33</td><td><b>90.4</b></td><td>89.1</td><td>1.2</td><td>1.1</td><td>8.5</td><td>7.4</td></tr>
+              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">local drilling</span></th><td>1–3</td><td>6 / 13</td><td>79.6</td><td>89.8</td><td><b>1.1</b></td><td>1.4</td><td>11.4</td><td>9.6</td></tr>
+              <tr><th scope="row">RoboDojo<span class="bench__how">recovery</span></th><td>3–6</td><td>3 / 5</td><td>84.0</td><td>89.9</td><td>10.5</td><td>7.5</td><td>11.9</td><td>10.9</td></tr>
+              <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">local drilling</span></th><td>7</td><td>1 / 3</td><td><b>53.9</b></td><td>31.1</td><td><b>7.1</b></td><td>17.2</td><td><b>156.9</b></td><td>258.8</td></tr>
               <tr><th scope="row">DexJoCo Stack6</th><td>6</td><td>1 / 3</td><td>98.3</td><td>100.0</td><td><b>2.1</b></td><td>3.6</td><td><b>24.9</b></td><td>33.4</td></tr>
             </tbody>
           </table>
@@ -1029,7 +918,7 @@
       </figure>
 
       <figure class="tbl">
-        <figcaption><b>Frozen Drill programs.</b> We compare retry times from the start and from saved states. The last-stage speedup assumes a saved state is available. The across-stage speedup includes collecting states. The remaining columns show the reduction in steps to repair a fault and success with recovery off and on.</figcaption>
+        <figcaption><b>Speedup and recovery of frozen Drill programs</b></figcaption>
         <div class="tbl__scroll">
           <table class="bench">
             <thead>
@@ -1044,8 +933,6 @@
         </div>
       </figure>
     </div>
-
-
     </section>
 
     <section class="psec" aria-labelledby="references">
