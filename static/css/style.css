@@ -107,7 +107,6 @@ sup { font-size: .68em; line-height: 0; }
 .affils li { display: inline-flex; align-items: center; font-size: clamp(.7rem, 1.28cqi, 1.02rem); color: var(--mute); white-space: nowrap; }
 .affils img { height: clamp(24px, 2.8cqi, 34px); width: auto; margin-right: clamp(6px, .8cqi, 10px); }
 .affils sup { align-self: flex-start; margin: -2px 2px 0 0; font-size: .7em; }
-.soon { margin-top: clamp(22px, 3vw, 32px); font-size: 1.02rem; color: var(--mute); }
 
 /* The wordmark: the token hops D, r, i and colours each letter it lands on; the two l's follow */
 .wm { width: 100%; height: auto; overflow: visible; }
@@ -220,25 +219,6 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
   .dex__grid { grid-template-columns: minmax(0, 1fr); }
   .dex__item:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
 }
-
-/* "More demos coming soon": one wave runs through the letters, lifting and tinting each in turn, beside a
-   pulsing dot (same effect as the author's homepage, in this page's colours). Still under reduced motion. */
-.coming { display: flex; justify-content: center; align-items: center; gap: .55rem; margin-top: clamp(28px, 3.2vw, 40px); font: 600 clamp(1.2rem, 1.7vw, 1.4rem)/1.2 var(--serif); color: var(--mute); white-space: nowrap; }
-.coming i { font-style: normal; }
-.coming__pulse { position: relative; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--coin); }
-.coming__text, .coming__dots { display: inline-flex; }
-.coming__text span { display: inline-block; }
-.coming__dots { margin-left: -.5rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .coming__text span { animation: coming-wave 3.2s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i) * 55ms) infinite; }
-  .coming__pulse::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: coming-ping 1.8s ease-out infinite; }
-  .coming__dots i { animation: coming-dot 1.4s ease-in-out infinite; }
-  .coming__dots i:nth-child(2) { animation-delay: .2s; }
-  .coming__dots i:nth-child(3) { animation-delay: .4s; }
-}
-@keyframes coming-wave { 0%, 55%, 100% { color: var(--mute); transform: none; } 18% { color: #c47f00; transform: translateY(-.3em); } 32% { color: var(--drill); transform: none; } }
-@keyframes coming-ping { 0% { opacity: .55; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(3); } }
-@keyframes coming-dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
 
 /* local retry: a fold under the Piper player, three clips when open */
 .retry { margin-top: var(--gap); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
@@ -424,8 +404,6 @@ td b { font-weight: 700; }
 .runs th[scope="rowgroup"] + th { padding-left: 0; }
 .runs th.runs__method { text-align: left; padding-left: 0; }
 .runs span { color: var(--mute); }
-.bench__mean { border-top: 1px solid var(--ink); }
-.bench__mean th, .bench__mean td { font-weight: 700; }
 @media (max-width: 600px) {
   .runs, .runs thead tr:first-child th { font-size: .82rem; }
   .runs th, .runs td { padding-inline: 3px; }
@@ -537,7 +515,7 @@ td b { font-weight: 700; }
 }
 
 /* ── Motion: what changed slides in when a tab or clip is picked (from the side of the tab), the off-to-on
-      chart in Experiments draws itself once, clickable cards lift a pixel. Only the coming-soon line moves on its own. ── */
+      chart in Experiments draws itself once, clickable cards lift a pixel. ── */
 @keyframes tin { from { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
 .is-entering { animation: tin .42s cubic-bezier(.2, .8, .2, 1) both; }
 
