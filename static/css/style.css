@@ -58,7 +58,6 @@ sup { font-size: .68em; line-height: 0; }
 :focus-visible { outline: 2px solid var(--drill); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
-.fine { font-size: .875rem; line-height: 1.45; color: var(--mute); }
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 30; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 6px; }
 .skip:focus { left: 8px; }
@@ -337,7 +336,6 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
   .mech__col + .mech__col::before { content: none; }
 }
 @media (max-width: 559px) { .mech__col { grid-template-columns: minmax(0, 1fr); } }
-.simsec__fine { margin-top: 34px; max-width: 62em; }
 @media (max-width: 760px) { .simgrid--3, .simgrid--2 { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Film: one 16:9 player where the video wall used to be. It never grows taller than the window.
@@ -435,7 +433,6 @@ td b { font-weight: 700; }
 .bench thead tr:first-child th { color: var(--ink); font-weight: 700; font-size: .92rem; border-bottom: 0; padding-bottom: 2px; }
 .bench__arms th { padding-top: 0; }
 .bench__rule { border-top: 1px solid var(--ink); }
-.tbl .fine { margin-top: 10px; }
 .runs thead th:first-child { text-align: left; }
 .runs tbody + tbody { border-top: 1px solid var(--rule); }
 .runs th[scope="rowgroup"] + th { padding-left: 0; }
@@ -458,9 +455,6 @@ td b { font-weight: 700; }
   .runs th, .runs td { padding-inline: 2px; }
 }
 
-/* ── Limits ── */
-.limits li { padding: 13px 0; border-top: 1px solid var(--rule); font-size: 1rem; max-width: 44em; }
-.limits li:first-child { border-top: 0; padding-top: 0; }
 /* References: one linked title per line, as on Fast-RUA */
 .refs { margin-top: 18px; padding-left: 1.25em; list-style: disc; max-width: 52em; }
 .refs li { padding: 4px 0; font-size: 1rem; line-height: 1.6; }

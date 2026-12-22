@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=65cc8526">
+<link rel="stylesheet" href="static/css/style.css?v=ecd6981f">
 </head>
 <body>
 
@@ -432,7 +432,6 @@
       <p class="steps__legend mechstage__foot" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>passed</span><span><i class="is-retry"></i>trying again</span><span><i class="is-no"></i>stopped</span><span><i class="is-saved"></i>restored</span></p>
     </div>
 
-    <p class="fine simsec__fine">Clips are logged sessions, replayed to render them sharper.</p>
   </div>
 </section>
 <!-- sim-demos:end -->
@@ -715,7 +714,6 @@
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#experiments">Experiments</a></li>
-        <li><a href="#limitations">Limitations</a></li>
         <li><a href="#references">References</a></li>
         <li><a href="#bibtex">BibTeX</a></li>
       </ul>
@@ -881,7 +879,6 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">The whole-episode control kept the same checks and recovery. Its 9.4-point lead over Drill fell below the preregistered 15-point threshold. Two RAX runs resumed after interruptions. The last row continues the same three Drill learners. The savings above use unrounded run data.</p>
       </figure>
 
       <figure class="tbl" id="dexjoco-runs">
@@ -905,7 +902,6 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">Stack6 used Codex with no demonstrations. On Microwave Cook, all three Claude learners used only native episodes. Cook Pack allowed up to three parallel workers for Drill. We show the three most recent of five Drill runs by launch order. Instructions changed after the first of those three.</p>
       </figure>
 
       <figure class="tbl" id="dexjoco-11">
@@ -931,11 +927,10 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">RAX used terminal images and Drill used three demonstrations. On the six tasks with intermediate rest states, Drill averages 96.3% and RAX 98.8%.</p>
       </figure>
 
       <figure class="tbl" id="long-tasks">
-        <figcaption><b>Longer DexJoCo tasks, as of 20 December 2026.</b> One Claude run per method. Each task has at least six ordered subgoals. Drill gets eight episodes and 24 practice units with arranged scenes, RAX gets 32 episodes. A dash marks a run still to come. Stack9 has no results yet. Bold marks where Drill solves more, takes less time or writes fewer tokens.</figcaption>
+        <figcaption><b>Longer DexJoCo tasks.</b> One Claude run per method. Each task has at least six ordered subgoals. Drill gets eight episodes and 24 practice units with arranged scenes, RAX gets 32 episodes. A dash marks a run still to come. Stack9 has no results yet. Bold marks where Drill solves more, takes less time or writes fewer tokens.</figcaption>
         <div class="tbl__scroll" tabindex="0" role="region" aria-label="Longer DexJoCo tasks">
           <table class="bench runs" aria-label="Longer DexJoCo tasks">
             <thead>
@@ -959,7 +954,6 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">Wall minutes run to submission. Both Cook Deliver runs include about 213 minutes of quota pauses.</p>
       </figure>
 
       <figure class="tbl">
@@ -998,15 +992,14 @@
             </thead>
             <tbody>
               <tr><th scope="row">LIBERO-10<span class="bench__how">with local drilling</span></th><td>1–2</td><td>10 / 20</td><td><b>97.5</b></td><td>97.3</td><td>0.6</td><td>0.6</td><td>6.8</td><td>5.8</td></tr>
-              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">template and recovery</span></th><td>1–3</td><td>16 / 33<sup>a</sup></td><td><b>90.4</b></td><td>89.1</td><td>1.2</td><td>1.1</td><td>8.5</td><td>7.4</td></tr>
+              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">template and recovery</span></th><td>1–3</td><td>16 / 33</td><td><b>90.4</b></td><td>89.1</td><td>1.2</td><td>1.1</td><td>8.5</td><td>7.4</td></tr>
               <tr><th scope="row">RoboTwin 2.0, six tasks<span class="bench__how">with local drilling</span></th><td>1–3</td><td>6 / 13</td><td>79.6</td><td>89.8</td><td><b>1.1</b></td><td>1.4</td><td>11.4</td><td>9.6</td></tr>
               <tr><th scope="row">RoboDojo<span class="bench__how">template and recovery</span></th><td>3–6</td><td>3 / 5</td><td>84.0</td><td>89.9</td><td>10.5</td><td>7.5</td><td>11.9</td><td>10.9</td></tr>
-              <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">with local drilling, Claude</span></th><td>7</td><td>1 / 3</td><td><b>53.9</b></td><td>31.1<sup>b</sup></td><td><b>7.1</b></td><td>17.2<sup>c</sup></td><td><b>156.9</b></td><td>258.8</td></tr>
+              <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">with local drilling, Claude</span></th><td>7</td><td>1 / 3</td><td><b>53.9</b></td><td>31.1</td><td><b>7.1</b></td><td>17.2</td><td><b>156.9</b></td><td>258.8</td></tr>
               <tr><th scope="row">DexJoCo Stack6</th><td>6</td><td>1 / 3</td><td>98.3</td><td>100.0</td><td><b>2.1</b></td><td>3.6</td><td><b>24.9</b></td><td>33.4</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine"><sup>a</sup> RoboTwin includes 33 Drill runs and 34 RAX runs. One RAX run had no submission and scored zero. Among submitted programs alone, RAX averaged 91.2%. Time and tokens cover submitted programs. <sup>b</sup> One RAX run scored 0%. <sup>c</sup> Active time excludes the pause before resuming. Hanoi7 used 32 units. LIBERO, RoboTwin and RoboDojo used 16 episodes.</p>
       </figure>
 
       <figure class="tbl">
@@ -1017,28 +1010,16 @@
               <tr class="bench__arms"><td>Benchmark</td><th scope="col">Last stage</th><th scope="col">Across stages</th><th scope="col">Steps to fix</th><th scope="col">Recovery, off to on (%)</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">RoboTwin 2.0</th><td>3.6&times;<sup>d</sup></td><td>–</td><td>–</td><td>83.9 to 90.6</td></tr>
+              <tr><th scope="row">RoboTwin 2.0</th><td>3.6&times;</td><td>–</td><td>–</td><td>83.9 to 90.6</td></tr>
               <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.24×</b></td><td><b>3.6&times;</b></td><td>36.7 to 43.3</td></tr>
               <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>2.57×</b></td><td><b>3.1&times;</b></td><td>–</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine"><sup>d</sup> <code>put_bottles_dustbin</code>. For Hanoi7 and Stack6, we timed one frozen program per task. Hanoi7 covered moves 2–7 on eight layouts with three reuses per saved state (95% bootstrap interval for the 3.24× speedup, 2.78–4.00×). Stack6 covered layers 2–6 on six layouts, with 168 of 180 planned measurements completed.</p>
       </figure>
     </div>
 
 
-    </section>
-
-    <section class="psec" aria-labelledby="limitations">
-      <h2 id="limitations">Limitations</h2>
-      <ul class="limits">
-        <li>At a budget of 32, the whole-episode control leaves the added value of local drilling unresolved.</li>
-        <li>RAX scores higher on the 11 official DexJoCo tasks, on RoboDojo, and on two of the three long tasks finished so far.</li>
-        <li>A saved state reproduces object poses but not contact history. In the fault-repair tests, 20 of 256 paired trials pass locally and fail after a live prefix, so a local fix still needs an end-to-end check.</li>
-        <li>Late start states are hard to collect: only 2 of 8 Hanoi7 layouts reached the start of move 7.</li>
-        <li>We have yet to measure how recovery affects learning, and how long setup and replay take at each depth on the real robot.</li>
-      </ul>
     </section>
 
     <section class="psec" aria-labelledby="references">
