@@ -641,7 +641,6 @@ td b { font-weight: 700; }
 .benchtab.is-on { background: color-mix(in srgb, var(--drill) 7%, #fff); border-color: var(--drill); color: var(--ink); }
 .benchpanel { margin-top: 8px; }
 .benchpanel[hidden] { display: none; }
-.benchpanel__note { margin-top: 18px; }
 .tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tile__btn { position: relative; }
