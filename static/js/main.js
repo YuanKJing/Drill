@@ -26,7 +26,7 @@
     var strokes = $$('.s', wm);
     var dots = $$('.dot', wm);
     var tok = $('.tok', wm);
-    var introUntil = Date.now() + 3000;
+    var introUntil = Date.now() + 2000;
     var inView = true;
     var turn = 0;
 
@@ -34,7 +34,7 @@
       wm.classList.add('is-reset');
       void wm.getBoundingClientRect();
       wm.classList.remove('is-reset');
-      introUntil = Date.now() + 3000;
+      introUntil = Date.now() + 2000;
     });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(wmBtn);

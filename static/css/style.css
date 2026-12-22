@@ -111,41 +111,40 @@ sup { font-size: .68em; line-height: 0; }
 .affils sup { align-self: flex-start; margin: -2px 2px 0 0; font-size: .7em; }
 .soon { margin-top: clamp(22px, 3vw, 32px); font-size: 1.02rem; color: var(--mute); }
 
-/* The wordmark: seven strokes drawn in order, one of them drilled again */
+/* The wordmark: the token hops D, r, i and colours each letter it lands on; the two l's follow */
 .wm { width: 100%; height: auto; overflow: visible; }
-.wm .s { fill: none; stroke: var(--c); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wm .s { fill: none; stroke: var(--c); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
 .wm .dot { fill: #fff; transform-box: fill-box; transform-origin: center; }
-.wm .ping { fill: none; stroke: var(--drill); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .wm .tok { transform-box: fill-box; transform-origin: center; }
+.wm .ltr { transform-origin: 0 191px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wm .s { animation: wm-draw var(--d, .3s) var(--ease) var(--t, 0s) both; }
-  .wm .dot { animation: wm-pop .3s var(--ease) var(--t, 0s) both; }
-  .wm .s1, .wm .d1 { --t: .08s; --d: .24s; }
-  .wm .s2, .wm .d2 { --t: .25s; --d: .38s; }
-  .wm .s3, .wm .d3 { --t: .54s; --d: .22s; }
-  .wm .s4, .wm .d4 { --t: .68s; --d: .24s; }
-  .wm .s5, .wm .d5 { --t: .84s; --d: .22s; }
-  .wm .s6, .wm .d6 { --t: 1s; }
-  .wm .s7, .wm .d7 { --t: 1.92s; --d: .24s; }
-  .wm .s6 { animation: wm-fail 1.05s linear 1s both; }
-  .wm .ping { animation: wm-ping .5s ease-out 1.58s forwards; }
-  .wm .tok { animation: wm-coin .4s cubic-bezier(.3, 1.5, .5, 1) 2s both; }
+  .wm .l1 { --at: .3s; }
+  .wm .l2 { --at: .6s; }
+  .wm .l3 { --at: .9s; }
+  .wm .l4 { --at: .97s; }
+  .wm .l5 { --at: 1.04s; }
+  .wm .s { animation: wm-tint .26s ease-out var(--at) both; }
+  .wm .ltr { animation: wm-press .34s ease-out var(--at) both; }
+  .wm .hop { animation: wm-hop-x 1.06s linear .1s both, wm-in .1s linear .1s both; }
+  .wm .tok { animation: wm-hop-y 1.06s .1s both; }
   .wm.is-reset * { animation: none !important; }
 }
-@keyframes wm-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes wm-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
-@keyframes wm-fail {
-  0% { stroke-dashoffset: 1; opacity: 0; stroke: var(--c); }
-  2% { opacity: 1; }
-  22% { stroke-dashoffset: .4; stroke: var(--c); }
-  28%, 36% { stroke-dashoffset: .4; stroke: #b6bbca; }
-  52% { stroke-dashoffset: 1; stroke: #b6bbca; opacity: 1; }
-  60% { stroke-dashoffset: 1; stroke: var(--c); }
-  100% { stroke-dashoffset: 0; stroke: var(--c); opacity: 1; }
+@keyframes wm-tint { from { stroke: #d9deeb; } to { stroke: var(--c); } }
+@keyframes wm-press { 0%, 100% { transform: none; } 28% { transform: scaleY(.94); } }
+@keyframes wm-in { from { opacity: 0; } to { opacity: 1; } }
+/* sideways at a steady pace; up and down on true parabolas (quadratic ease-in falls, ease-out climbs) */
+@keyframes wm-hop-x { 0% { transform: translateX(-300px); } 18.9% { transform: translateX(-245px); } 47.2% { transform: translateX(-82px); } 75.5%, 100% { transform: none; } }
+@keyframes wm-hop-y {
+  0% { transform: translateY(-64px); animation-timing-function: cubic-bezier(.333, 0, .667, .333); }
+  18.9% { transform: translateY(-40px); animation-timing-function: cubic-bezier(.333, .667, .667, 1); }
+  29.2% { transform: translateY(-64.4px); animation-timing-function: cubic-bezier(.333, 0, .667, .333); }
+  47.2% { transform: translateY(10px); animation-timing-function: cubic-bezier(.333, .667, .667, 1); }
+  62.1% { transform: translateY(-39.1px); animation-timing-function: cubic-bezier(.333, 0, .667, .333); }
+  75.5% { transform: translateY(0); animation-timing-function: cubic-bezier(.333, .667, .667, 1); }
+  87.7% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.333, 0, .667, .333); }
+  100% { transform: translateY(0); }
 }
-@keyframes wm-ping { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(3.4); } }
-@keyframes wm-coin { 0% { opacity: 0; transform: translateY(-46px); } 100% { opacity: 1; transform: translateY(0); } }
 
 /* ── Sections: wide bands split by full-width rules; each opens with the serif title,
       the first band of a part with a small mono label above it ── */

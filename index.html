@@ -48,29 +48,38 @@
 <section class="hero">
   <div class="wrap">
     <h1 class="title">
-      <!-- Seven strokes, one per stage. Each starts at a rest state (the white dot).
-           Stroke 6 fails once and is redrawn from its own dot; strokes 1 to 5 are not replayed. -->
+      <!-- The word is there from the start, in grey. The token hops across it, colours each letter
+           it lands on, and stops as the dot of the i. -->
       <button type="button" class="wm-btn" id="wm" aria-label="Drill. Replay the animation.">
         <svg class="wm" viewBox="10 4 435 194" aria-hidden="true">
-          <path class="s s1" pathLength="1" d="M35,176 L35,26" style="--c:#11b8a4"/>
-          <path class="s s2" pathLength="1" d="M35,26 H68 A75,75 0 0 1 68,176 H35" style="--c:#12a5c6"/>
-          <path class="s s3" pathLength="1" d="M203,76 L203,176" style="--c:#2e8cf2"/>
-          <path class="s s4" pathLength="1" d="M203,128 A52,52 0 0 1 255,76 H262" style="--c:#3f72f6"/>
-          <path class="s s5" pathLength="1" d="M310,80 L310,176" style="--c:#5f5cf3"/>
-          <path class="s s6" pathLength="1" d="M365,26 L365,176" style="--c:#8150ee"/>
-          <path class="s s7" pathLength="1" d="M420,26 L420,176" style="--c:#a045e9"/>
-          <circle class="dot d1" cx="35" cy="176" r="5.5"/>
-          <circle class="dot d2" cx="35" cy="26" r="5.5"/>
-          <circle class="dot d3" cx="203" cy="76" r="5.5"/>
-          <circle class="dot d4" cx="203" cy="128" r="5.5"/>
-          <circle class="dot d5" cx="310" cy="80" r="5.5"/>
-          <circle class="dot d6" cx="365" cy="26" r="5.5"/>
-          <circle class="dot d7" cx="420" cy="26" r="5.5"/>
-          <circle class="ping" cx="365" cy="26" r="8"/>
-          <g class="tok">
+          <g class="ltr l1">
+            <path class="s" d="M35,176 L35,26" style="--c:#11b8a4"/>
+            <path class="s" d="M35,26 H68 A75,75 0 0 1 68,176 H35" style="--c:#12a5c6"/>
+            <circle class="dot" cx="35" cy="176" r="5.5"/>
+            <circle class="dot" cx="35" cy="26" r="5.5"/>
+          </g>
+          <g class="ltr l2">
+            <path class="s" d="M203,76 L203,176" style="--c:#2e8cf2"/>
+            <path class="s" d="M203,128 A52,52 0 0 1 255,76 H262" style="--c:#3f72f6"/>
+            <circle class="dot" cx="203" cy="76" r="5.5"/>
+            <circle class="dot" cx="203" cy="128" r="5.5"/>
+          </g>
+          <g class="ltr l3">
+            <path class="s" d="M310,80 L310,176" style="--c:#5f5cf3"/>
+            <circle class="dot" cx="310" cy="80" r="5.5"/>
+          </g>
+          <g class="ltr l4">
+            <path class="s" d="M365,26 L365,176" style="--c:#8150ee"/>
+            <circle class="dot" cx="365" cy="26" r="5.5"/>
+          </g>
+          <g class="ltr l5">
+            <path class="s" d="M420,26 L420,176" style="--c:#a045e9"/>
+            <circle class="dot" cx="420" cy="26" r="5.5"/>
+          </g>
+          <g class="hop"><g class="tok">
             <circle cx="310" cy="34" r="17" fill="#f7a80a"/>
             <circle cx="310" cy="34" r="9.5" fill="none" stroke="#fff" stroke-width="3"/>
-          </g>
+          </g></g>
         </svg>
       </button>
       <span class="title__text">Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling</span>
