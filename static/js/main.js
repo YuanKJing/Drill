@@ -171,37 +171,37 @@
     var seq7 = ['1', '2', '3', '4', '5', '6', '7'];
     var MECH = {
       retry: {
-        desc: 'When a check fails, Drill tries that step again in place with the next value from a search list. No model call, no reset.',
+        desc: 'A failed check tries the next value, in place.',
         cases: [
           { label: 'DexJoCo · Hanoi7', sub: 'passes on try 2', video: 'mech-retry', dur: 12.0, speed: '4×', tag: 'DexJoCo · Tower of Hanoi',
             steps: seq7, init: ['is-ok', 'is-ok', 'is-run', '', '', '', ''], initMsg: 'm3_pick · running',
             track: T([[1.92, 2, 'is-retry', 'm3_pick · check failed → try 2'], [7.28, 2, 'is-ok', 'm3_pick · check passed on try 2'], [9.44, 2, 'is-ok', 'move 3 · checks passed'], [10.61, 3, 'is-run', 'm4_pick · running']]),
             cues: [
-              { t: 1.92, kind: 'retry', pill: 'Check failed · no model call', title: 'The small-disk grasp missed, so Drill tries it again in place', text: 'The held check fails on try 1. The episode does not end and the model is not called: the runtime runs try 2 right away.' },
-              { t: 7.28, kind: 'ok', pill: 'Recovered in place', title: 'Try 2 passes and the run carries on', text: 'The second grasp lifts and seats the disk. Move 3 passes and the program goes straight on to move 4.' }] },
+              { t: 1.92, kind: 'retry', pill: 'Check failed · no model call', title: 'The grasp missed, so Drill tries again in place' },
+              { t: 7.28, kind: 'ok', pill: 'Recovered in place', title: 'Try 2 passes and the run carries on' }] },
           { label: 'RoboTwin · Hand over the block', sub: 'a deeper grasp', video: 'case-rt-handover', dur: 9.4, speed: '2×', tag: 'RoboTwin · Hand over the block',
             steps: ['pick', 'present', 'transfer', 'place'], init: ['is-run', '', '', ''], initMsg: 'pick · running',
             track: T([[2.93, 0, 'is-retry', 'pick · check failed → try 2 (pick_depth 0.036)'], [5.0, 0, 'is-ok', 'pick · check passed on try 2'], [5.05, 1, 'is-run', 'present · running'], [5.88, 1, 'is-ok', 'present · check passed'], [5.9, 2, 'is-run', 'transfer · running'], [7.6, 2, 'is-ok', 'transfer · check passed'], [7.62, 3, 'is-run', 'place · running'], [8.63, 3, 'is-ok', 'task check passed: success']]),
             cues: [
-              { t: 2.93, kind: 'retry', pill: 'Check failed · no model call', title: 'The grasp closed on the top of the block, so try 2 grasps 6 mm deeper', text: 'The gripper rises without the block and the held check fails. Try 2 takes the next value of pick_depth.' },
-              { t: 5.0, kind: 'ok', pill: 'Recovered in place', title: 'The block is lifted and handed over', text: 'No model call was needed. Across all 16 RoboTwin tasks, recovery lifts held-out success from 83.9% to 90.6%.' }] },
+              { t: 2.93, kind: 'retry', pill: 'Check failed · no model call', title: 'Too shallow, so try 2 grasps 6 mm deeper' },
+              { t: 5.0, kind: 'ok', pill: 'Recovered in place', title: 'The block is lifted and handed over' }] },
           { label: 'LIBERO · Mug in the microwave', sub: 'released 7 mm higher', video: 'case-lb-microwave', dur: 13.83, speed: '2×', tag: 'LIBERO · Mug into the microwave',
             steps: ['pickup', 'place', 'close'], init: ['is-run', '', ''], initMsg: 'pickup · running',
             track: T([[2.72, 0, 'is-ok', 'pickup · check passed'], [2.75, 1, 'is-run', 'place · running'], [5.72, 1, 'is-retry', 'place · check failed → try 2 (release_z 1.03)'], [10.12, 1, 'is-ok', 'place · check passed on try 2'], [10.15, 2, 'is-run', 'close · running'], [13.07, 2, 'is-ok', 'task check passed: success']]),
             cues: [
-              { t: 5.72, kind: 'retry', pill: 'Check failed · no model call', title: 'The mug stopped short of the opening, so try 2 releases it 7 mm higher', text: 'The placement check sees that the mug is not inside the microwave. Try 2 takes the next release height.' },
-              { t: 10.12, kind: 'ok', pill: 'Recovered in place', title: 'The mug clears the rim and the door closes', text: 'Placement passes on try 2. This program succeeds on 98% of LIBERO\u2019s 50 official initial states.' }] },
+              { t: 5.72, kind: 'retry', pill: 'Check failed · no model call', title: 'It stopped short, so try 2 releases 7 mm higher' },
+              { t: 10.12, kind: 'ok', pill: 'Recovered in place', title: 'The mug clears the rim and the door closes' }] },
           { label: 'DexJoCo · Hanoi7', sub: 'when the tries run out', video: 'mech-stop', dur: 10.7, speed: '8×', tag: 'DexJoCo · Tower of Hanoi',
             steps: seq7, init: ['is-ok', 'is-ok', 'is-ok', 'is-run', '', '', ''], initMsg: 'm4_pick · running',
             track: T([[1.64, 3, 'is-retry', 'm4_pick · check failed → try 2'], [4.19, 3, 'is-retry', 'm4_pick · check failed → try 3 (squeeze_gain 1.8)'], [6.75, 3, 'is-retry', 'm4_pick · check failed → try 4 (grasp_dz 0.014)'], [9.3, 3, 'is-no', 'm4_pick · tries ran out → the run stops at move 4']]),
             cues: [
-              { t: 4.19, kind: 'retry', pill: 'A bounded sweep · no model call', title: 'Drill tries other grasp values before it spends a token', text: 'Tries 3 and 4 take squeeze_gain 1.8 and grasp_dz 0.014 from the search list, in place.' },
-              { t: 9.3, kind: 'no', pill: 'Tries ran out · hand back to the agent', title: 'This is a real bug, and the run stops cleanly at move 4', text: 'When the bounded tries are used up the episode ends and reports move 4, so the agent can fix and drill just that step.' }] }
+              { t: 4.19, kind: 'retry', pill: 'A bounded sweep · no model call', title: 'Drill tries other grasp values before it spends a token' },
+              { t: 9.3, kind: 'no', pill: 'Tries ran out · hand back to the agent', title: 'A real bug: the run stops at move 4' }] }
         ]
       },
       drill: {
         split: true,
-        desc: 'Every passed step saves its end state. Both clips are the same layout and show the same robot time: the left one replays from the start, the right one begins at the step that failed.',
+        desc: 'Same layout, same robot time: from the start, or from the step that failed.',
         cases: [
           { label: 'DexJoCo · Hanoi7', sub: 'move 4', videoA: 'mech-start', videoB: 'mech-saved', dur: 10.87, speed: '6×', mult: 6,
             tagA: 'From the start', tagB: 'From the saved state',
@@ -210,9 +210,9 @@
             trackA: T([[0.89, 0, 'is-run', 'm1_pick · running'], [4.91, 0, 'is-ok', 'move 1 · checks passed'], [5.68, 1, 'is-run', 'm2_pick · running'], [9.09, 1, 'is-ok', 'move 2 · checks passed']]),
             trackB: T([[4.91, 3, 'is-ok', 'move 4 · checks passed'], [5.68, 4, 'is-run', 'm5_pick · running'], [9.14, 4, 'is-ok', 'move 5 · checks passed']]),
             cues: [
-              { t: 0.45, kind: 'drill', pill: 'Same layout · same robot time', title: 'Skip what already works and start at move 4', text: 'On the left the run replays moves 1 to 3. On the right Drill restores the state saved after move 3 and tries the edited move 4 at once.' },
-              { t: 4.91, kind: 'ok', pill: '29 s of robot time', title: 'Left has just finished move 1, right has already passed move 4', text: 'In the same robot time the left run is still repeating steps that passed before.' },
-              { t: 9.14, kind: 'drill', pill: '55 s of robot time', title: 'Moves 1 and 2 replayed against moves 4 and 5 worked on', text: 'Retrying move 7 from a saved state is 10.3\u00d7 faster. Across moves 2 to 7, including time to collect states, the speedup is 3.24\u00d7.' }] },
+              { t: 0.45, kind: 'drill', pill: 'Same layout · same robot time', title: 'Skip what already works and start at move 4' },
+              { t: 4.91, kind: 'ok', pill: '29 s of robot time', title: 'Left has finished move 1, right has passed move 4' },
+              { t: 9.14, kind: 'drill', pill: '55 s of robot time', title: 'Left replayed moves 1 and 2, right worked on 4 and 5' }] },
           { label: 'LIBERO · Mug and pudding', sub: 'three tries in the time of one', videoA: 'practice-lb-living6-from-start', videoB: 'practice-lb-living6-from-saved', dur: 12.43, speed: '3×', mult: 3,
             tagA: 'From the start', tagB: 'From the saved state',
             stepsA: ['mug', 'pudding'], initA: ['is-run', ''], initMsgA: 'place_mug · running',
@@ -220,9 +220,9 @@
             trackA: T([[3.8, 0, 'is-ok', 'place_mug · check passed'], [3.8, 1, 'is-run', 'place_pudding · running'], [8.71, 1, 'is-retry', 'place_pudding · check failed → try 2'], [11.94, 1, 'is-no', 'mug knocked off the plate · run stopped']]),
             trackB: T([[5.13, 1, 'is-retry', 'try 1 failed → restore, try 2 (right 0.132)'], [9.54, 1, 'is-retry', 'try 2 failed → restore, try 3 (right 0.139)'], [11.94, 1, 'is-retry', 'same robot time: three tries of the failed step']]),
             cues: [
-              { t: 0.45, kind: 'drill', pill: 'State after stage 1 restored', title: 'On the right the mug is already on the plate', text: 'The left run spends its first 11 s placing the mug again. The right run restores the saved state and works on the pudding step at once.' },
-              { t: 5.13, kind: 'retry', pill: 'Try 1 missed', title: 'The right run restores the state and starts try 2', text: 'Restoring takes 0.5 s in simulation. The left run has only just reached the pudding.' },
-              { t: 11.94, kind: 'drill', pill: 'Same robot time', title: 'One ruined run against three tries of the failed step', text: 'The retry on the left knocks the mug off the plate and ends the run. On the right, three tries fit in the same time.' }] },
+              { t: 0.45, kind: 'drill', pill: 'State after stage 1 restored', title: 'On the right the mug is already on the plate' },
+              { t: 5.13, kind: 'retry', pill: 'Try 1 missed', title: 'The right run restores the state and starts try 2' },
+              { t: 11.94, kind: 'drill', pill: 'Same robot time', title: 'One ruined run against three tries of the failed step' }] },
           { label: 'RoboTwin · Hang the mug', sub: 'after a detector fix', videoA: 'practice-rt-hanging_mug-from-start', videoB: 'practice-rt-hanging_mug-from-saved', dur: 8.6, speed: '2×', mult: 2,
             tagA: 'From the start', tagB: 'From the saved state',
             stepsA: ['stage mug', 'hang mug'], initA: ['is-run', ''], initMsgA: 'stage_mug · running',
@@ -230,32 +230,32 @@
             trackA: T([[4.82, 0, 'is-ok', 'stage_mug · check passed'], [4.82, 1, 'is-run', 'thread_handle · running'], [6.78, 1, 'is-no', 'thread_handle · failed: the rack was misdetected'], [7.85, 1, 'is-no', 'the mug ends on its side · run stopped']]),
             trackB: T([[5.57, 1, 'is-ok', 'try 1 passed → restore, try 2'], [5.65, 1, 'is-run', 'try 2 · running'], [7.8, 1, 'is-run', 'same robot time: the failed step already passed']]),
             cues: [
-              { t: 4.82, kind: 'drill', pill: 'After the agent fixed the rack detector', title: 'The left run has just stood the mug up', text: 'The system started this practice itself. Each try restores a state saved after stage 1 and runs only the hanging step.' },
-              { t: 6.78, kind: 'ok', pill: 'Same robot time', title: 'The left run fails at the rack, the right run is on its second try', text: 'In the session 10 of 16 tries pass, and the next two whole runs pass.' }] }
+              { t: 4.82, kind: 'drill', pill: 'After the agent fixed the rack detector', title: 'The left run has just stood the mug up' },
+              { t: 6.78, kind: 'ok', pill: 'Same robot time', title: 'Left fails at the rack, right is on try 2' }] }
         ]
       },
       whole: {
-        desc: 'A step can be practised alone, but a fix counts only once the whole program passes behind a live prefix on a layout it has not seen.',
+        desc: 'A fix counts once the whole program passes on a new layout.',
         cases: [
           { label: 'DexJoCo · Hanoi7', sub: 'seven moves on a new layout', video: 'mech-whole', dur: 13.67, speed: '16×', tag: 'DexJoCo · Tower of Hanoi',
             steps: seq7, init: ['', '', '', '', '', '', ''], initMsg: 'survey · running',
             track: T([[0.33, 0, 'is-run', 'm1_pick · running'], [1.67, 0, 'is-ok', 'move 1 · checks passed'], [1.96, 1, 'is-run', 'm2_pick · running'], [3.24, 1, 'is-ok', 'move 2 · checks passed'], [3.53, 2, 'is-run', 'm3_pick · running'], [4.89, 2, 'is-ok', 'move 3 · checks passed'], [5.19, 3, 'is-run', 'm4_pick · running'], [6.65, 3, 'is-ok', 'move 4 · checks passed'], [6.94, 4, 'is-run', 'm5_pick · running'], [8.22, 4, 'is-ok', 'move 5 · checks passed'], [8.51, 5, 'is-run', 'm6_pick · running'], [9.81, 5, 'is-ok', 'move 6 · checks passed'], [10.1, 6, 'is-run', 'm7_pick · running'], [11.65, 6, 'is-ok', 'all 7 moves · every check passed']]),
             cues: [
-              { t: 5.19, kind: 'drill', pill: 'A live composition test', title: 'Move 4, the move that failed, now runs behind live moves 1 to 3', text: 'A fix from local drilling is fast to test, but contact history can differ in a whole run. So Drill also checks whole episodes on fresh layouts.' },
-              { t: 6.65, kind: 'ok', pill: 'The fix holds in the flow', title: 'Move 4 passes in the full run', text: 'Moves 5 to 7 then run straight through.' },
-              { t: 11.65, kind: 'ok', pill: 'All 7 moves · no model call', title: 'The frozen program passes on a board pose it has not seen', text: 'At 32 units, Claude used about 45% less model time and 39% fewer tokens with Drill than with RAX. Continuing the three Drill runs to 76 units raised mean success to 83.3%.' }] },
+              { t: 5.19, kind: 'drill', pill: 'A live composition test', title: 'Move 4 now runs after live moves 1 to 3' },
+              { t: 6.65, kind: 'ok', pill: 'The fix holds in the flow', title: 'Move 4 passes in the full run' },
+              { t: 11.65, kind: 'ok', pill: 'All 7 moves · no model call', title: 'It passes on a board pose it has not seen' }] },
           { label: 'DexJoCo · Cook and pack', sub: 'one part of fourteen steps', video: 'mech-part', dur: 9.0, speed: '3×', tag: 'DexJoCo · Cook and pack',
             steps: ['door', 'hot dog', 'close', 'start', 'box', 'basket'], init: ['is-run', 'is-skip', 'is-skip', 'is-skip', 'is-skip', 'is-skip'], initMsg: 'steps 1 to 3 of 14 · open_door · running',
             track: T([[7.58, 0, 'is-ok', 'open_door · check passed · state saved']]),
             cues: [
-              { t: 0.45, kind: 'drill', pill: 'One part, practised alone', title: 'Only the door steps of the 14-step program run', text: 'The other steps are skipped while the agent works on opening the microwave door.' },
-              { t: 7.58, kind: 'ok', pill: 'State saved', title: 'The door passes and its end state is saved for the next part', text: 'On this six-sub-goal task every Drill session learned faster than every RAX session: 182 to 191 min against 255 to 441 min.' }] },
+              { t: 0.45, kind: 'drill', pill: 'One part, practised alone', title: 'Only the door steps of the 14-step program run' },
+              { t: 7.58, kind: 'ok', pill: 'State saved', title: 'The door passes and its end state is saved' }] },
           { label: 'LIBERO · Mug and pudding', sub: 'tries until it passes', video: 'practice-lb-living6-from-saved-all6', dur: 17.1, speed: '4×', tag: 'LIBERO · Mug and pudding',
             steps: ['mug', 'pudding'], init: ['is-saved', 'is-run'], initMsg: 'stage 1 state restored · try 1',
             track: T([[3.85, 1, 'is-retry', 'try 1 failed (1 of 2) → try 2'], [7.16, 1, 'is-retry', 'try 2 failed (0 of 2) → try 3'], [9.73, 1, 'is-retry', 'try 3: the check passed, but the mug fell (1 of 2) → try 4, new release height'], [12.12, 1, 'is-ok', 'try 4 passed (2 of 2)'], [14.35, 1, 'is-ok', 'try 5 passed (2 of 2)'], [16.73, 1, 'is-ok', 'try 6 passed (2 of 2): the new values go into the program']]),
             cues: [
-              { t: 9.73, kind: 'retry', pill: 'A side effect caught', title: 'Try 3 placed the pudding but knocked the mug over', text: 'The state is checked as a whole, so a regression on an earlier stage shows. Tries 4 to 6 use a new release height.' },
-              { t: 16.73, kind: 'ok', pill: 'Passes three times in a row', title: 'The fix goes into the frozen program', text: 'With it, 11 of 12 whole runs on new layouts pass. The submitted program succeeds on 100% of LIBERO\u2019s 50 official initial states.' }] }
+              { t: 9.73, kind: 'retry', pill: 'A side effect caught', title: 'Try 3 placed the pudding but knocked the mug over' },
+              { t: 16.73, kind: 'ok', pill: 'Passes three times in a row', title: 'The fix goes into the frozen program' }] }
         ]
       }
     };
@@ -266,7 +266,7 @@
       vid: G('ms-video'), vidA: G('ms-video-a'), vidB: G('ms-video-b'),
       tag: G('ms-tag'), tagA: G('ms-tag-a'), tagB: G('ms-tag-b'), clock: G('ms-clock'),
       desc: G('ms-desc'), cases: G('ms-cases'), speed: G('ms-speed'), auto: G('ms-autopause'),
-      co: G('ms-callout'), coPill: G('ms-co-pill'), coTitle: G('ms-co-title'), coText: G('ms-co-text'), coBar: G('ms-co-bar'), coGo: G('ms-co-go'),
+      co: G('ms-callout'), coPill: G('ms-co-pill'), coTitle: G('ms-co-title'), coBar: G('ms-co-bar'), coGo: G('ms-co-go'),
       play: G('ms-play'), prev: G('ms-prev'), next: G('ms-next'), scrub: G('ms-scrub'), fill: G('ms-fill'), dots: G('ms-dots'), time: G('ms-time'),
       wrap: G('ms-steps-wrap'), stepsA: G('ms-steps-a'), stepsB: G('ms-steps-b'),
       barA: G('ms-bar-a'), msgA: G('ms-msg-a'), barB: G('ms-bar-b'), msgB: G('ms-msg-b')
@@ -314,7 +314,7 @@
       each(function (v) { v.pause(); });
       S.pausedByCue = true; S.lastShown = i;
       els.co.className = 'ms-callout ms-callout--' + cue.kind;
-      els.coPill.textContent = cue.pill; els.coTitle.textContent = cue.title; els.coText.textContent = cue.text;
+      els.coPill.textContent = cue.pill; els.coTitle.textContent = cue.title;
       els.co.hidden = false;
       Array.prototype.forEach.call(els.dots.children, function (d, k) { d.classList.toggle('is-on', k === i); });
       clearTimeout(S.timer); S.timer = 0;
