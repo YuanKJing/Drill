@@ -298,25 +298,6 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 @keyframes coming-ping { 0% { opacity: .55; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(3); } }
 @keyframes coming-dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
 
-/* local retry: a fold under the Piper clips, three clips when open */
-.retry { margin-top: var(--gap); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
-.retry__head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 20px; border-radius: 17px; cursor: pointer; list-style: none; }
-.retry__head::-webkit-details-marker { display: none; }
-.retry__head::after { content: ""; flex: none; width: 34px; height: 34px; --bar: linear-gradient(var(--drill) 0 0) center / 12px 2px no-repeat; background: var(--bar), linear-gradient(var(--drill) 0 0) center / 2px 12px no-repeat, var(--card); border: 1px solid var(--rule); border-radius: 50%; transition: border-color .2s; }
-.retry[open] > .retry__head::after { background: var(--bar), var(--card); }
-.retry__head:hover::after { border-color: var(--drill); }
-.retry__title { display: block; font-size: 1.1rem; line-height: 1.3; }
-.retry__say { display: block; margin-top: 3px; font-size: .98rem; line-height: 1.5; color: var(--mute); }
-.retry__grid { padding: 4px var(--pp) var(--pp); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); align-items: start; }
-.rcard { margin: 0; min-width: 0; }
-.rcard__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #151821; }
-.rcard__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rcard__tag { position: absolute; top: 9px; left: 9px; display: inline-flex; align-items: center; gap: .45em; padding: .32em .62em .32em .5em; font-size: .8rem; font-weight: 600; line-height: 1.2; color: var(--ink); background: #fff; border-radius: 4px; }
-.rcard__tag::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--check); }
-.rcard__badge { position: absolute; right: 9px; bottom: 9px; padding: .38em .6em; font: 600 .7rem/1 var(--mono); letter-spacing: .05em; color: #fff; background: rgba(16, 19, 31, .78); border-radius: 4px; }
-.rcard__soon { position: absolute; inset: 0; display: grid; place-items: center; font-size: .85rem; color: #8b92a6; }
-.rcard figcaption { margin-top: 10px; font-size: .93rem; line-height: 1.45; color: var(--mute); }
-
 /* ── Learned in simulation: the band; its two halves are at the end of this file ── */
 .simsec { padding-block: clamp(40px, 4.4vw, 64px); border-bottom: 1px solid var(--rule); }
 .simhl { margin-top: clamp(24px, 2.6vw, 34px); }
@@ -586,7 +567,6 @@ td b { font-weight: 700; }
   .sec-head { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .retry__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
   .authors__row { display: contents; }
   .author { font-size: 1.08rem; }
