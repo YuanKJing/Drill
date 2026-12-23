@@ -161,8 +161,6 @@ sup { font-size: .68em; line-height: 0; }
 .toc__sub a::before { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1px; background: #d3d9e8; transition: background-color .2s; }
 .toc__sub a:hover::before { background: #9aa1b5; }
 .toc__sub a.is-here::before { background: var(--drill); }
-.toc__deep a { padding-left: 38px; }
-.toc__deep a::before { width: 24px; }
 .toc li:has(a.is-here) > a:not(.is-here) { color: var(--ink); }   /* the title of the part being read */
 @media (min-width: 1500px) {
   .page { grid-template-columns: minmax(0, 1fr); }
