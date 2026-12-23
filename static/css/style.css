@@ -705,9 +705,9 @@ td b { font-weight: 700; }
 .ltime__legend i { width: 14px; height: 14px; border-radius: 4px; background: #dfe4f0; }
 .ltime__legend .is-drill, .ltime__bar.is-drill { background-image: linear-gradient(90deg, #11b8a4, #2e8cf2 52%, #a045e9); }
 .ltime { margin: 0; padding: 0 0 4px; list-style: none; }
-.ltime li { display: grid; grid-template-columns: 222px minmax(0, 1fr) 92px 94px; align-items: center; gap: 6px clamp(12px, 2.2vw, 26px); padding: 14px 0; border-top: 1px solid var(--rule); }
+.ltime li { display: grid; grid-template-columns: 246px minmax(0, 1fr) 92px 94px; align-items: center; gap: 6px clamp(12px, 2.2vw, 26px); padding: 12px 0; border-top: 1px solid var(--rule); }
 .ltime__task { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.ltime__scene { flex: none; width: 84px; height: 56px; overflow: visible; }
+.ltime__scene { flex: none; width: 108px; height: 68px; overflow: visible; }
 .ltime__task b { display: block; font: 700 1rem/1.25 var(--tight); letter-spacing: -.01em; }
 .ltime__task small { display: block; margin-top: 2px; font-size: .82rem; color: var(--mute); }
 .ltime__bars { position: relative; align-self: stretch; display: grid; align-content: center; gap: 6px; min-width: 0; padding-right: 3.6em; }
@@ -719,7 +719,7 @@ td b { font-weight: 700; }
 .ltime__gain b { display: block; width: max-content; transform-origin: 0 60%; font: 800 1.7rem/1 var(--tight); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .ltime__score { font-size: .82rem; line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
 /* the race: the line of the clock runs through all rows, a bright tip marks every bar still under way */
-.motion .ltime__bars::before { content: ""; position: absolute; top: -14px; bottom: -15px; right: calc(100% - (100% - 3.6em) * var(--now, 0)); width: min(46px, (100% - 3.6em) * var(--now, 0)); border-right: 1.5px solid color-mix(in srgb, var(--drill) 55%, transparent); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--drill) 9%, transparent)); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.motion .ltime__bars::before { content: ""; position: absolute; top: -12px; bottom: -13px; right: calc(100% - (100% - 3.6em) * var(--now, 0)); width: min(46px, (100% - 3.6em) * var(--now, 0)); border-right: 1.5px solid color-mix(in srgb, var(--drill) 55%, transparent); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--drill) 9%, transparent)); opacity: 0; transition: opacity .5s; pointer-events: none; }
 .is-in.is-racing .ltime__bars::before { opacity: 1; transition-duration: .2s; }
 .ltime__bar::after { content: ""; position: absolute; inset: 0 0 0 auto; width: min(34px, 100%); border-radius: inherit; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .72)); opacity: 0; transition: opacity .35s; }
 .ltime__bar:not(.is-drill)::after { background: linear-gradient(90deg, transparent, #aab4d0); }
@@ -750,7 +750,7 @@ td b { font-weight: 700; }
 }
 @media (max-width: 420px) {
   .ltime__legend { gap: 16px; }
-  .ltime__task { gap: 10px; }
-  .ltime__scene { width: 60px; height: 40px; }
+  .ltime__task { gap: 8px; }
+  .ltime__scene { width: 68px; height: 42.8px; }
 }
 @media (max-width: 360px) { .ltime__clock span { display: none; } }
