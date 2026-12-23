@@ -145,7 +145,7 @@
     return racing || busy;
   }
   function tick(now) {
-    t += Math.min(50, now - last); last = now;
+    t += Math.min(500, now - last); last = now;   // real time, also when frames are slow; a tab left and come back to goes on where it was
     frame = draw() ? requestAnimationFrame(tick) : 0;
   }
   function go() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
