@@ -700,26 +700,6 @@
     });
   }
 
-  /* ── Experiments, results panel: one table at a time; a link to a table's id opens its tab ── */
-  (function () {
-    var tabs = $$('.embed__tab');
-    var show = function (b) {
-      var was = tabs.indexOf($('.embed__tab.is-on')), now = tabs.indexOf(b);
-      if (was === now) return;
-      tabs.forEach(function (x) {
-        var on = x === b, panel = $('#' + x.getAttribute('aria-controls'));
-        x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); panel.hidden = !on;
-        if (on) enter(panel, now > was ? 14 : -14, 0);
-      });
-    };
-    tabs.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
-    var fromHash = function () {
-      var b = tabs.filter(function (x) { return '#' + x.getAttribute('aria-controls') === location.hash; })[0];
-      if (b) { show(b); $('#results').scrollIntoView(); }
-    };
-    addEventListener('hashchange', fromHash); fromHash();
-  })();
-
   /* ── Experiments, success rates: Overview has one chart per benchmark (small tabs), the other tabs go task by task;
         the bars grow when the chart is first seen and again for each tab, and a wide chart fades at the right
         while there is more to scroll to ── */
@@ -784,17 +764,6 @@
     }, { threshold: 0.35 });
     seen.observe(box);
   })();
-
-  /* ── Experiments, recovery off and on: each line runs from its "off" value to its "on" value, row after row,
-        the first time the table is on screen ── */
-  var recov = $('.recov');
-  if (recov && !calm && 'IntersectionObserver' in window) {
-    $$('tbody tr', recov).forEach(function (tr, i) { tr.style.setProperty('--rd', (i * 0.05).toFixed(2) + 's'); });
-    var recovSeen = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { recov.classList.add('is-in'); recovSeen.disconnect(); }
-    }, { threshold: 0.2 });
-    recovSeen.observe(recov);
-  } else if (recov) recov.classList.add('is-in');
 
   /* ── Experiments, real-robot trials: each row's clip loads and plays only while the row is on screen ── */
   if (!calm && 'IntersectionObserver' in window) {

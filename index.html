@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=03c41c42">
+<link rel="stylesheet" href="static/css/style.css?v=896c6d9e">
 <link rel="stylesheet" href="static/css/method.css?v=bf6903f9">
 </head>
 <body>
@@ -500,7 +500,7 @@
     </div>
 <!-- sim-demos:end -->
 
-    <!-- Experiments, a part of Learned in simulation: the charts, then the tables -->
+    <!-- Experiments, a part of Learned in simulation: success rates -->
     <div class="simhl">
       <h3 class="robot__title" id="experiments">Experiments</h3>
       <div class="embed" id="benchmarks">
@@ -636,81 +636,6 @@
                 <li style="--i:10"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span><em>RAX</em></li>
               </ol>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="embed" id="results">
-        <div class="embed__tabs" role="tablist" aria-label="Tables">
-          <button type="button" class="embed__tab is-on" role="tab" aria-selected="true" aria-controls="runs">Learning runs</button>
-          <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="recovery">Practice &amp; recovery</button>
-        </div>
-
-        <div class="embed__panel" id="runs" role="tabpanel" aria-labelledby="t-runs">
-          <h4 id="t-runs">Our learning runs on four benchmarks</h4>
-          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-runs">
-            <table class="data data--runs" aria-labelledby="t-runs">
-              <thead>
-                <tr><th scope="col" rowspan="2">Benchmark</th><th scope="col" rowspan="2" class="is-wide">Stages</th><th scope="col" rowspan="2" class="is-wide">Tasks / runs</th><th scope="colgroup" colspan="2" class="grp">Score (%)</th><th scope="colgroup" colspan="2" class="grp">Time (h)</th><th scope="colgroup" colspan="2" class="grp">Tokens (M)</th></tr>
-                <tr><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">LIBERO-10<span class="bench__how">local drilling</span></th><td class="is-wide">1–2</td><td class="is-wide">10 / 20</td><td class="grp"><b>97.5</b></td><td>97.3</td><td class="grp">0.6</td><td>0.6</td><td class="grp">6.8</td><td>5.8</td></tr>
-                <tr><th scope="row">RoboTwin 2.0<span class="bench__how">recovery</span></th><td class="is-wide">1–3</td><td class="is-wide">16 / 33</td><td class="grp"><b>90.4</b></td><td>89.1</td><td class="grp">1.2</td><td>1.1</td><td class="grp">8.5</td><td>7.4</td></tr>
-                <tr><th scope="row">RoboTwin 2.0<span class="bench__how">local drilling</span></th><td class="is-wide">1–3</td><td class="is-wide">6 / 13</td><td class="grp">79.6</td><td>89.8</td><td class="grp"><b>1.1</b></td><td>1.4</td><td class="grp">11.4</td><td>9.6</td></tr>
-                <tr><th scope="row">RoboDojo<span class="bench__how">recovery</span></th><td class="is-wide">3–6</td><td class="is-wide">3 / 5</td><td class="grp">84.0</td><td>89.9</td><td class="grp">10.5</td><td>7.5</td><td class="grp">11.9</td><td>10.9</td></tr>
-                <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">local drilling</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp"><b>53.9</b></td><td>31.1</td><td class="grp"><b>7.1</b></td><td>17.2</td><td class="grp"><b>156.9</b></td><td>258.8</td></tr>
-                <tr><th scope="row">DexJoCo Stack6</th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">98.3</td><td>100.0</td><td class="grp"><b>2.1</b></td><td>3.6</td><td class="grp"><b>24.9</b></td><td>33.4</td></tr>
-              </tbody>
-              <tbody>
-                <tr class="runs__more"><th scope="rowgroup" colspan="9">More DexJoCo runs</th></tr>
-                <tr><th scope="row">Hanoi7<span class="bench__how">longer practice</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">83.3</td><td>–</td><td class="grp">13.2</td><td>–</td><td class="grp">281.9</td><td>–</td></tr>
-                <tr><th scope="row">Hanoi7<span class="bench__how">whole episodes only</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">63.3</td><td>–</td><td class="grp">5.2</td><td>–</td><td class="grp">152.2</td><td>–</td></tr>
-                <tr><th scope="row">Microwave Cook</th><td class="is-wide">4</td><td class="is-wide">1 / 3</td><td class="grp">93.9</td><td>96.7</td><td class="grp"><b>1.7</b></td><td>3.6</td><td class="grp"><b>52.4</b></td><td>83.6</td></tr>
-                <tr><th scope="row">Cook Pack<span class="bench__how">latest 3 runs</span></th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">79.4</td><td>89.4</td><td class="grp"><b>2.9</b></td><td>5.8</td><td class="grp">–</td><td>–</td></tr>
-                <tr><th scope="row">Microwave Serve</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">13.3</td><td>96.7</td><td class="grp"><b>8.4</b></td><td>12.2</td><td class="grp">–</td><td>–</td></tr>
-                <tr><th scope="row">Cook Deliver</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">63.3</td><td>85.0</td><td class="grp"><b>10.3</b></td><td>16.7</td><td class="grp">–</td><td>–</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="embed__panel" id="recovery" role="tabpanel" aria-labelledby="t-recovery" hidden>
-          <h4 id="t-practice">What practicing from a saved state saves</h4>
-          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-practice">
-            <table class="data data--big" aria-labelledby="t-practice">
-              <thead>
-                <tr><th scope="col">Benchmark</th><th scope="col">Faster retry, last stage</th><th scope="col">Faster retry, all stages</th><th scope="col">Fewer robot steps per fix</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.24&times;</b></td><td><b>3.6&times;</b></td></tr>
-                <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>2.57&times;</b></td><td><b>3.1&times;</b></td></tr>
-                <tr><th scope="row">RoboTwin 2.0</th><td><b>3.6&times;</b></td><td>–</td><td>–</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h4 id="t-recovery">Recovering from a miss in the same run</h4>
-          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-recovery">
-            <table class="recov" aria-labelledby="t-recovery">
-              <thead>
-                <tr><th scope="col">Task</th><th scope="col" class="num">Layouts</th><th scope="col">Success, recovery off <span class="arrow">to</span> on (%)</th><th scope="col" class="num">Wins / losses</th></tr>
-              </thead>
-              <tbody>
-                <tr class="recov__pool"><th scope="row">RoboTwin, all 16 tasks</th><td class="num">1,646</td><td><span class="bell" style="--a:83.9;--b:90.6"><i></i></span><span class="bell__n">83.9 <b>90.6</b></span></td><td class="num">127 / 17</td></tr>
-                <tr><th scope="row"><code>place_dual_shoes</code></th><td class="num">100</td><td><span class="bell" style="--a:51;--b:86"><i></i></span><span class="bell__n">51.0 <b>86.0</b></span></td><td class="num">38 / 3</td></tr>
-                <tr><th scope="row"><code>put_bottles_dustbin</code></th><td class="num">96</td><td><span class="bell" style="--a:63.5;--b:88.5"><i></i></span><span class="bell__n">63.5 <b>88.5</b></span></td><td class="num">25 / 1</td></tr>
-                <tr><th scope="row"><code>stack_bowls_three</code></th><td class="num">100</td><td><span class="bell" style="--a:70;--b:87"><i></i></span><span class="bell__n">70.0 <b>87.0</b></span></td><td class="num">20 / 3</td></tr>
-                <tr><th scope="row"><code>handover_block</code></th><td class="num">100</td><td><span class="bell" style="--a:67;--b:75"><i></i></span><span class="bell__n">67.0 <b>75.0</b></span></td><td class="num">13 / 5</td></tr>
-                <tr><th scope="row"><code>place_object_basket</code></th><td class="num">100</td><td><span class="bell" style="--a:76;--b:84"><i></i></span><span class="bell__n">76.0 <b>84.0</b></span></td><td class="num">9 / 1</td></tr>
-                <tr><th scope="row"><code>stack_blocks_three</code></th><td class="num">100</td><td><span class="bell" style="--a:94;--b:99"><i></i></span><span class="bell__n">94.0 <b>99.0</b></span></td><td class="num">5 / 0</td></tr>
-                <tr><th scope="row"><code>hanging_mug</code></th><td class="num">100</td><td><span class="bell" style="--a:73;--b:77"><i></i></span><span class="bell__n">73.0 <b>77.0</b></span></td><td class="num">5 / 1</td></tr>
-                <tr><th scope="row"><code>place_empty_cup</code></th><td class="num">100</td><td><span class="bell" style="--a:96;--b:99"><i></i></span><span class="bell__n">96.0 <b>99.0</b></span></td><td class="num">3 / 0</td></tr>
-                <tr><th scope="row"><code>place_a2b_left</code></th><td class="num">100</td><td><span class="bell" style="--a:83;--b:84"><i></i></span><span class="bell__n">83.0 <b>84.0</b></span></td><td class="num">3 / 2</td></tr>
-                <tr><th scope="row"><code>place_cans_plasticbox</code></th><td class="num">150</td><td><span class="bell" style="--a:88;--b:88.7"><i></i></span><span class="bell__n">88.0 <b>88.7</b></span></td><td class="num">2 / 1</td></tr>
-                <tr><th scope="row">Other six tasks</th><td class="num">600</td><td><span class="bell" style="--a:96.3;--b:97"><i></i></span><span class="bell__n">96.3 <b>97.0</b></span></td><td class="num">4 / 0</td></tr>
-                <tr><th scope="row">DexJoCo Hanoi7</th><td class="num">60</td><td><span class="bell" style="--a:36.7;--b:43.3"><i></i></span><span class="bell__n">36.7 <b>43.3</b></span></td><td class="num">4 / 0</td></tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
@@ -887,7 +812,7 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=047b2f63"></script>
+<script src="static/js/main.js?v=e2a30916"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>
 </body>
 </html>
