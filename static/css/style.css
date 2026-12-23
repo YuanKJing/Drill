@@ -413,8 +413,10 @@ td b { font-weight: 700; }
 .vs__plot--dense li:first-child span { margin-left: 0; }
 .vs__plot--dense li:last-child span { margin-right: 0; }
 .vs__plot em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.vs__tip { --arrow: 50%; position: absolute; z-index: 3; left: 0; top: 0; padding: .6em .95em; font-size: 1.02rem; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 30px -10px rgba(24, 32, 64, .28); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.vs__tip { --arrow: 50%; position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; padding: .5em .85em; font-size: 1.02rem; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 30px -10px rgba(24, 32, 64, .28); opacity: 0; pointer-events: none; transition: opacity .15s; }
 .vs__tip.is-on { opacity: 1; }
+.vs__tip img { width: 26px; height: 26px; object-fit: contain; border-radius: 5px; }
+.vs__tip img + span { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
 .vs__tip::after { content: ""; position: absolute; left: var(--arrow); bottom: -6px; width: 10px; height: 10px; margin-left: -5px; background: inherit; border: solid var(--rule); border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .motion .vs:not(.is-in) .vs__plot i { height: 0; }
 .motion .vs:not(.is-in) .vs__plot b { opacity: 0; }

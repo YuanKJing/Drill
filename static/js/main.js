@@ -640,15 +640,27 @@
         });
       });
     });
-    // by-task charts: pointing at a task (or tapping it) names the prior work behind its grey bar
+    // by-task charts: pointing at a task (or tapping it) shows the prior work behind its grey bar, with the
+    // paper's own icon or its first author's first affiliation
+    var ICON = {
+      'RAX': 'prior/rax.svg', 'SelfWAM': 'prior/selfwam.svg', 'MotuBrain': 'prior/motubrain.webp', 'AIM': 'prior/aim.webp',
+      'G0.5': 'prior/g05.webp', 'HoloBrain-0': 'prior/holobrain.webp',
+      'ImageWAM': 'affil/sjtu.png', 'Fast-WAM': 'affil/tsinghua.png', 'X-WAM': 'affil/tsinghua.png'
+    };
+    Object.keys(ICON).forEach(function (k) { var m = new Image(); m.alt = ''; m.src = 'static/images/' + ICON[k]; ICON[k] = m; });
     var tip = document.createElement('div');
     tip.className = 'vs__tip'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip);
     var hideTip = function () { tip.classList.remove('is-on'); };
     var showTip = function (li) {
-      tip.textContent = $('em', li).textContent;
-      var o = box.getBoundingClientRect(), r = li.getBoundingClientRect(), w = tip.offsetWidth;
-      var top = Math.min.apply(null, $$('b', li).map(function (b) { return b.getBoundingClientRect().top; }));
-      var mid = r.left + r.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
+      var who = $('em', li).textContent, name = document.createElement('span');
+      name.textContent = who; tip.textContent = '';
+      if (ICON[who]) tip.appendChild(ICON[who]);
+      tip.appendChild(name);
+      var o = box.getBoundingClientRect(), w = tip.offsetWidth;
+      // the bars may still be growing, so the card sits above where the taller one will end, value included
+      var tall = Math.max.apply(null, $$('i', li).map(function (b) { return +b.style.getPropertyValue('--v'); }));
+      var top = $('div', li).getBoundingClientRect().bottom - parseFloat(getComputedStyle(li).getPropertyValue('--h')) * tall / 100 - 18;
+      var g = $('i', li).getBoundingClientRect(), mid = g.left + g.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
       tip.style.left = left + 'px';
       tip.style.top = (top - o.top - tip.offsetHeight - 11) + 'px';
       tip.style.setProperty('--arrow', Math.max(14, Math.min(w - 14, mid - left)) + 'px');
