@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=d4d71371">
+<link rel="stylesheet" href="static/css/style.css?v=bfd44458">
 <link rel="stylesheet" href="static/css/method.css?v=64e1a5a8">
 </head>
 <body>
@@ -35,8 +35,8 @@
       <a href="#demos">Real robot</a>
       <a href="#sim-demos">Simulation</a>
       <a href="#sim">Benchmarks</a>
-      <a href="#method">Method</a>
       <a href="#experiments">Experiments</a>
+      <a href="#method">Method</a>
     </nav>
     <a class="bar__end" href="#bibtex">BibTeX</a>
   </div>
@@ -388,6 +388,43 @@
       <p class="coming" role="img" aria-label="More demos coming soon"><i class="coming__pulse"></i><span class="coming__text"><span style="--i:0">M</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">e</span><span style="--i:4">&nbsp;</span><span style="--i:5">d</span><span style="--i:6">e</span><span style="--i:7">m</span><span style="--i:8">o</span><span style="--i:9">s</span><span style="--i:10">&nbsp;</span><span style="--i:11">c</span><span style="--i:12">o</span><span style="--i:13">m</span><span style="--i:14">i</span><span style="--i:15">n</span><span style="--i:16">g</span><span style="--i:17">&nbsp;</span><span style="--i:18">s</span><span style="--i:19">o</span><span style="--i:20">o</span><span style="--i:21">n</span></span><span class="coming__dots"><i>.</i><i>.</i><i>.</i></span></p>
     </div>
 
+    <!-- Real-robot experiments: the frozen programs, twenty trials each -->
+    <div class="robot" id="real-trials">
+      <div class="sec-head">
+        <h3 class="robot__title" id="t-real">Real-robot experiments</h3>
+        <p>Frozen programs, scenes randomized.</p>
+      </div>
+      <div class="embed">
+        <div class="embed__panel">
+          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-real">
+            <table class="trials" aria-labelledby="t-real">
+              <thead>
+                <tr><th scope="col" colspan="2">Task</th><th scope="col">20 trials</th><th scope="col" class="num">Success</th></tr>
+              </thead>
+              <tbody>
+                <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 40 26"><path d="M3 24h12M9 24v-6l-4-7 8-6M13 5l3-2M13 5l4 2M25 24h12M31 24v-6l4-7-8-6M27 5l-3-2M27 5l-4 2"/></svg>Dual-arm Piper</span></th></tr>
+                <tr class="is-full" style="--k:20;--r:0"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/hanoi.jpg" src="static/videos/trials/hanoi.mp4"></video></td><th scope="row">Long Tower of Hanoi, rearranged</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+                <tr style="--k:18;--r:1"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/towel.jpg" src="static/videos/trials/towel.mp4"></video></td><th scope="row">Towel folding</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>18</b><span>/20</span></td></tr>
+                <tr class="is-full" style="--k:20;--r:2"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/wipe.jpg" src="static/videos/trials/wipe.mp4"></video></td><th scope="row">Whiteboard wiping</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+                <tr style="--k:15;--r:3"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/pen.jpg" src="static/videos/trials/pen.mp4"></video></td><th scope="row">Pen into holder</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>15</b><span>/20</span></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M8 24v-4L3.5 14.2a1.9 1.9 0 0 1 3-2.3L9 14.5V5a1.7 1.7 0 0 1 3.4 0v6V3.4a1.7 1.7 0 0 1 3.4 0V11V5a1.7 1.7 0 0 1 3.4 0v7V8.4a1.6 1.6 0 0 1 3.2 0V17c0 2.500-1.400 4-2.900 5v2"/></svg>Sharpa Dexterous hands</span></th></tr>
+                <tr class="is-full" style="--k:20;--r:4"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/table.jpg" src="static/videos/trials/table.mp4"></video></td><th scope="row">Clearing the table</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+                <tr class="is-full" style="--k:20;--r:5"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/bottle.jpg" src="static/videos/trials/bottle.mp4"></video></td><th scope="row">Grasping a bottle</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+                <tr style="--k:15;--r:6"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/cola.jpg" src="static/videos/trials/cola.mp4"></video></td><th scope="row">Taking the cola can, no bottle knocked over</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>15</b><span>/20</span></td></tr>
+                <tr style="--k:14;--r:7"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/pill.jpg" src="static/videos/trials/pill.mp4"></video></td><th scope="row">Grasping a pill bottle</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>14</b><span>/20</span></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 26 26"><rect x="9.500" y="2" width="7" height="6" rx="2.200"/><path d="M13 8v2M8 10h10v7H8zM8 11l-4 4 2 5M18 11l4 4-2 5M13 17v4M7.500 24.200h11M9 24l1.500-3h5l1.500 3"/></svg>Astribot</span></th></tr>
+                <tr class="is-full" style="--k:20;--r:8"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/bowls.jpg" src="static/videos/trials/bowls.mp4"></video></td><th scope="row">Bowl stacking with two arms</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -719,6 +756,222 @@
 
     </div>
     </div>
+
+    <!-- Experiments, a part of Learned in simulation: the charts, then the tables -->
+    <div class="simhl">
+      <h3 class="robot__title" id="experiments">Experiments</h3>
+      <div class="embed" id="benchmarks">
+        <div class="embed__panel vs" id="vs">
+          <h4>Success rate (%)</h4>
+          <div class="vs__tabs" role="tablist" aria-label="Success rate">
+            <button type="button" class="vs__tab is-on" role="tab" aria-selected="true" aria-controls="vs-overview">Overview</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-robotwin">RoboTwin 2.0 by task</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo by task</button>
+          </div>
+          <div id="vs-overview" role="tabpanel" aria-label="Overview">
+            <div class="vs__row vs__subs" role="tablist" aria-label="Benchmark">
+              <button type="button" class="vs__sub is-on" role="tab" aria-selected="true" aria-controls="by-robotwin">RoboTwin 2.0 <small>randomized</small></button>
+              <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-libero">LIBERO-10</button>
+              <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-dexjoco">DexJoCo <small>11 tasks</small></button>
+            </div>
+            <div class="vs__panel" id="by-robotwin" role="tabpanel" aria-label="RoboTwin 2.0, success rate by method" tabindex="0">
+              <ol class="vs__plot vs__plot--one" style="--n:9">
+                <li style="--i:0"><div><i style="--v:96.2"><b>96.2</b></i></div><span><a href="https://arxiv.org/abs/2609.25961">PatchWAM</a></span></li>
+                <li class="is-me" style="--i:1"><div><i class="is-drill" style="--v:95.8"><b>95.8</b></i></div><span>Drill</span></li>
+                <li style="--i:2"><div><i style="--v:94.1"><b>94.1</b></i></div><span><a href="#ref-rax">RAX</a></span></li>
+                <li style="--i:3"><div><i style="--v:91.9"><b>91.9</b></i></div><span><a href="https://arxiv.org/abs/2609.21449">ME-Dex</a></span></li>
+                <li style="--i:4"><div><i style="--v:91.8"><b>91.8</b></i></div><span><a href="https://arxiv.org/abs/2603.16666">Fast-WAM</a></span></li>
+                <li style="--i:5"><div><i style="--v:84.4"><b>84.4</b></i></div><span><a href="https://arxiv.org/abs/2602.05513">DECO</a></span></li>
+                <li style="--i:6"><div><i style="--v:76.8"><b>76.8</b></i></div><span><a href="https://arxiv.org/abs/2504.16054">&pi;<sub>0.5</sub></a></span></li>
+                <li style="--i:7"><div><i style="--v:72.8"><b>72.8</b></i></div><span><a href="https://arxiv.org/abs/2510.10274">X-VLA</a></span></li>
+                <li style="--i:8"><div><i style="--v:58.4"><b>58.4</b></i></div><span><a href="https://arxiv.org/abs/2410.24164">&pi;<sub>0</sub></a></span></li>
+              </ol>
+            </div>
+            <div class="vs__panel" id="by-libero" role="tabpanel" aria-label="LIBERO-10, success rate by method" tabindex="0" hidden>
+              <ol class="vs__plot vs__plot--one" style="--n:11">
+                <li style="--i:0"><div><i style="--v:98"><b>98.0</b></i></div><span><a href="https://arxiv.org/abs/2610.10270">VPP2</a></span></li>
+                <li style="--i:1"><div><i style="--v:98"><b>98.0</b></i></div><span><a href="https://arxiv.org/abs/2609.25961">PatchWAM</a></span></li>
+                <li style="--i:2"><div><i style="--v:97.6"><b>97.6</b></i></div><span><a href="https://arxiv.org/abs/2510.10274">X-VLA</a></span></li>
+                <li style="--i:3"><div><i style="--v:97.6"><b>97.6</b></i></div><span><a href="https://arxiv.org/abs/2601.16163">Cosmos Policy</a></span></li>
+                <li class="is-me" style="--i:4"><div><i class="is-drill" style="--v:97.5"><b>97.5</b></i></div><span>Drill</span></li>
+                <li style="--i:5"><div><i style="--v:96.2"><b>96.2</b></i></div><span><a href="#ref-rax">RAX</a></span></li>
+                <li style="--i:6"><div><i style="--v:95.2"><b>95.2</b></i></div><span><a href="https://arxiv.org/abs/2603.16666">Fast-WAM</a></span></li>
+                <li style="--i:7"><div><i style="--v:94.5"><b>94.5</b></i></div><span><a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a></span></li>
+                <li style="--i:8"><div><i style="--v:92.4"><b>92.4</b></i></div><span><a href="https://arxiv.org/abs/2504.16054">&pi;<sub>0.5</sub></a></span></li>
+                <li style="--i:9"><div><i style="--v:85.2"><b>85.2</b></i></div><span><a href="https://arxiv.org/abs/2410.24164">&pi;<sub>0</sub></a></span></li>
+                <li style="--i:10"><div><i style="--v:53.7"><b>53.7</b></i></div><span><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a></span></li>
+              </ol>
+            </div>
+            <div class="vs__panel" id="by-dexjoco" role="tabpanel" aria-label="DexJoCo, success rate by method" tabindex="0" hidden>
+              <ol class="vs__plot vs__plot--one" style="--n:12">
+                <li style="--i:0"><div><i style="--v:96.7"><b>96.7</b></i></div><span><a href="#ref-rax">RAX</a></span></li>
+                <li class="is-me" style="--i:1"><div><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>Drill</span></li>
+                <li style="--i:2"><div><i style="--v:65.3"><b>65.3</b></i></div><span><a href="https://arxiv.org/abs/2609.21449">ME-Dex</a></span></li>
+                <li style="--i:3"><div><i style="--v:61.8"><b>61.8</b></i></div><span><a href="https://arxiv.org/abs/2610.02840">PointWAM</a></span></li>
+                <li style="--i:4"><div><i style="--v:56.4"><b>56.4</b></i></div><span><a href="https://arxiv.org/abs/2602.05513">DECO</a></span></li>
+                <li style="--i:5"><div><i style="--v:54.1"><b>54.1</b></i></div><span><a href="https://arxiv.org/abs/2504.16054">&pi;<sub>0.5</sub></a></span></li>
+                <li style="--i:6"><div><i style="--v:52.9"><b>52.9</b></i></div><span><a href="https://arxiv.org/abs/2603.16666">Fast-WAM</a></span></li>
+                <li style="--i:7"><div><i style="--v:51.5"><b>51.5</b></i></div><span><a href="https://arxiv.org/abs/2503.14734">GR00T N1.6</a></span></li>
+                <li style="--i:8"><div><i style="--v:50.4"><b>50.4</b></i></div><span><a href="https://arxiv.org/abs/2303.04137">DP, Trans&shy;former</a></span></li>
+                <li style="--i:9"><div><i style="--v:47.6"><b>47.6</b></i></div><span><a href="https://arxiv.org/abs/2303.04137">DP, CNN</a></span></li>
+                <li style="--i:10"><div><i style="--v:40.2"><b>40.2</b></i></div><span><a href="https://arxiv.org/abs/2503.14734">GR00T N1.5</a></span></li>
+                <li style="--i:11"><div><i style="--v:35.5"><b>35.5</b></i></div><span><a href="https://arxiv.org/abs/2304.13705">ACT</a></span></li>
+              </ol>
+            </div>
+          </div>
+          <div id="vs-robotwin" role="tabpanel" aria-label="RoboTwin 2.0 by task" hidden>
+            <p class="vs__row vs__legend"><span><i></i>RAX</span><span><i class="is-drill"></i>Drill</span></p>
+            <div class="vs__panel" role="region" aria-label="RoboTwin 2.0 by task: RAX, then Drill" tabindex="0">
+              <ol class="vs__plot vs__plot--dense vs__plot--long" style="--n:50">
+                <li class="is-win" style="--i:0"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Adjust Bottle</span></li>
+                <li style="--i:1"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Beat Block Hammer</span></li>
+                <li class="is-win" style="--i:2"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking RGB</span></li>
+                <li class="is-win" style="--i:3"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking Size</span></li>
+                <li style="--i:4"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Alarm Clock</span></li>
+                <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Bell</span></li>
+                <li class="is-win" style="--i:6"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Dump Bin Bigbin</span></li>
+                <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Grab Roller</span></li>
+                <li class="is-win" style="--i:8"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:89"><b>89.0</b></i></div><span>Handover Block</span></li>
+                <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Handover Mic</span></li>
+                <li style="--i:10"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:87"><b>87.0</b></i></div><span>Hanging Mug</span></li>
+                <li style="--i:11"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Lift Pot</span></li>
+                <li style="--i:12"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Can Pot</span></li>
+                <li style="--i:13"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Pill Bottle Pad</span></li>
+                <li class="is-win" style="--i:14"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Move Playing Card Away</span></li>
+                <li style="--i:15"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Move Stapler Pad</span></li>
+                <li style="--i:16"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Open Laptop</span></li>
+                <li style="--i:17"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Open Microwave</span></li>
+                <li class="is-win" style="--i:18"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Diverse Bottles</span></li>
+                <li class="is-win" style="--i:19"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Dual Bottles</span></li>
+                <li style="--i:20"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:86"><b>86.0</b></i></div><span>Place A2B Left</span></li>
+                <li style="--i:21"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Place A2B Right</span></li>
+                <li style="--i:22"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Bread Basket</span></li>
+                <li class="is-win" style="--i:23"><div><i style="--v:82"><b>82.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Bread Skillet</span></li>
+                <li style="--i:24"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Burger Fries</span></li>
+                <li class="is-win" style="--i:25"><div><i style="--v:88"><b>88.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Can Basket</span></li>
+                <li class="is-win" style="--i:26"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Cans Plastic Box</span></li>
+                <li class="is-win" style="--i:27"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Container Plate</span></li>
+                <li class="is-win" style="--i:28"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Dual Shoes</span></li>
+                <li style="--i:29"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Empty Cup</span></li>
+                <li style="--i:30"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Fan</span></li>
+                <li class="is-win" style="--i:31"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Mouse Pad</span></li>
+                <li class="is-win" style="--i:32"><div><i style="--v:81"><b>81.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Object Basket</span></li>
+                <li class="is-win" style="--i:33"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Object Scale</span></li>
+                <li style="--i:34"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Object Stand</span></li>
+                <li style="--i:35"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Phone Stand</span></li>
+                <li style="--i:36"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Shoe</span></li>
+                <li class="is-win" style="--i:37"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Press Stapler</span></li>
+                <li class="is-win" style="--i:38"><div><i style="--v:78.7"><b>78.7</b></i><i class="is-drill" style="--v:90"><b>90.0</b></i></div><span>Put Bottles Dustbin</span></li>
+                <li class="is-win" style="--i:39"><div><i style="--v:91"><b>91.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Put Object Cabinet</span></li>
+                <li style="--i:40"><div><i style="--v:64"><b>64.0</b></i><i class="is-drill" style="--v:58"><b>58.0</b></i></div><span>Rotate QR Code</span></li>
+                <li style="--i:41"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Scan Object</span></li>
+                <li style="--i:42"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Shake Bottle</span></li>
+                <li style="--i:43"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Shake Bottle Horizontally</span></li>
+                <li style="--i:44"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Stack Blocks Three</span></li>
+                <li style="--i:45"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Blocks Two</span></li>
+                <li class="is-win" style="--i:46"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Stack Bowls Three</span></li>
+                <li style="--i:47"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Bowls Two</span></li>
+                <li style="--i:48"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stamp Seal</span></li>
+                <li class="is-win" style="--i:49"><div><i style="--v:94"><b>94.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Turn Switch</span></li>
+              </ol>
+            </div>
+          </div>
+          <div id="vs-dexjoco" role="tabpanel" aria-label="DexJoCo by task" hidden>
+            <p class="vs__row vs__legend"><span><i></i>RAX</span><span><i class="is-drill"></i>Drill</span></p>
+            <div class="vs__panel" role="region" aria-label="DexJoCo by task: RAX, then Drill" tabindex="0">
+              <ol class="vs__plot vs__plot--dense" style="--n:11">
+                <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Mouse</span></li>
+                <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Unlock iPad</span></li>
+                <li style="--i:2"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:99.3"><b>99.3</b></i></div><span>Hanoi</span></li>
+                <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Pick Bucket</span></li>
+                <li style="--i:4"><div><i style="--v:93.3"><b>93.3</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>Fold Glasses</span></li>
+                <li style="--i:5"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:89.3"><b>89.3</b></i></div><span>Microwave Cook</span></li>
+                <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Hammer Nail</span></li>
+                <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span></li>
+                <li style="--i:8"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span></li>
+                <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Photo</span></li>
+                <li style="--i:10"><div><i style="--v:72"><b>72.0</b></i><i class="is-drill" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="embed" id="results">
+        <div class="embed__tabs" role="tablist" aria-label="Tables">
+          <button type="button" class="embed__tab is-on" role="tab" aria-selected="true" aria-controls="runs">Learning runs</button>
+          <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="recovery">Practice &amp; recovery</button>
+        </div>
+
+        <div class="embed__panel" id="runs" role="tabpanel" aria-labelledby="t-runs">
+          <h4 id="t-runs">Our learning runs on four benchmarks</h4>
+          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-runs">
+            <table class="data data--runs" aria-labelledby="t-runs">
+              <thead>
+                <tr><th scope="col" rowspan="2">Benchmark</th><th scope="col" rowspan="2" class="is-wide">Stages</th><th scope="col" rowspan="2" class="is-wide">Tasks / runs</th><th scope="colgroup" colspan="2" class="grp">Score (%)</th><th scope="colgroup" colspan="2" class="grp">Time (h)</th><th scope="colgroup" colspan="2" class="grp">Tokens (M)</th></tr>
+                <tr><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">LIBERO-10<span class="bench__how">local drilling</span></th><td class="is-wide">1–2</td><td class="is-wide">10 / 20</td><td class="grp"><b>97.5</b></td><td>97.3</td><td class="grp">0.6</td><td>0.6</td><td class="grp">6.8</td><td>5.8</td></tr>
+                <tr><th scope="row">RoboTwin 2.0<span class="bench__how">recovery</span></th><td class="is-wide">1–3</td><td class="is-wide">16 / 33</td><td class="grp"><b>90.4</b></td><td>89.1</td><td class="grp">1.2</td><td>1.1</td><td class="grp">8.5</td><td>7.4</td></tr>
+                <tr><th scope="row">RoboTwin 2.0<span class="bench__how">local drilling</span></th><td class="is-wide">1–3</td><td class="is-wide">6 / 13</td><td class="grp">79.6</td><td>89.8</td><td class="grp"><b>1.1</b></td><td>1.4</td><td class="grp">11.4</td><td>9.6</td></tr>
+                <tr><th scope="row">RoboDojo<span class="bench__how">recovery</span></th><td class="is-wide">3–6</td><td class="is-wide">3 / 5</td><td class="grp">84.0</td><td>89.9</td><td class="grp">10.5</td><td>7.5</td><td class="grp">11.9</td><td>10.9</td></tr>
+                <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">local drilling</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp"><b>53.9</b></td><td>31.1</td><td class="grp"><b>7.1</b></td><td>17.2</td><td class="grp"><b>156.9</b></td><td>258.8</td></tr>
+                <tr><th scope="row">DexJoCo Stack6</th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">98.3</td><td>100.0</td><td class="grp"><b>2.1</b></td><td>3.6</td><td class="grp"><b>24.9</b></td><td>33.4</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="runs__more"><th scope="rowgroup" colspan="9">More DexJoCo runs</th></tr>
+                <tr><th scope="row">Hanoi7<span class="bench__how">longer practice</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">83.3</td><td>–</td><td class="grp">13.2</td><td>–</td><td class="grp">281.9</td><td>–</td></tr>
+                <tr><th scope="row">Hanoi7<span class="bench__how">whole episodes only</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">63.3</td><td>–</td><td class="grp">5.2</td><td>–</td><td class="grp">152.2</td><td>–</td></tr>
+                <tr><th scope="row">Microwave Cook</th><td class="is-wide">4</td><td class="is-wide">1 / 3</td><td class="grp">93.9</td><td>96.7</td><td class="grp"><b>1.7</b></td><td>3.6</td><td class="grp"><b>52.4</b></td><td>83.6</td></tr>
+                <tr><th scope="row">Cook Pack<span class="bench__how">latest 3 runs</span></th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">79.4</td><td>89.4</td><td class="grp"><b>2.9</b></td><td>5.8</td><td class="grp">–</td><td>–</td></tr>
+                <tr><th scope="row">Microwave Serve</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">13.3</td><td>96.7</td><td class="grp"><b>8.4</b></td><td>12.2</td><td class="grp">–</td><td>–</td></tr>
+                <tr><th scope="row">Cook Deliver</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">63.3</td><td>85.0</td><td class="grp"><b>10.3</b></td><td>16.7</td><td class="grp">–</td><td>–</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="embed__panel" id="recovery" role="tabpanel" aria-labelledby="t-recovery" hidden>
+          <h4 id="t-practice">What practicing from a saved state saves</h4>
+          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-practice">
+            <table class="data data--big" aria-labelledby="t-practice">
+              <thead>
+                <tr><th scope="col">Benchmark</th><th scope="col">Faster retry, last stage</th><th scope="col">Faster retry, all stages</th><th scope="col">Fewer robot steps per fix</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.24&times;</b></td><td><b>3.6&times;</b></td></tr>
+                <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>2.57&times;</b></td><td><b>3.1&times;</b></td></tr>
+                <tr><th scope="row">RoboTwin 2.0</th><td><b>3.6&times;</b></td><td>–</td><td>–</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="t-recovery">Recovering from a miss in the same run</h4>
+          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-recovery">
+            <table class="recov" aria-labelledby="t-recovery">
+              <thead>
+                <tr><th scope="col">Task</th><th scope="col" class="num">Layouts</th><th scope="col">Success, recovery off <span class="arrow">to</span> on (%)</th><th scope="col" class="num">Wins / losses</th></tr>
+              </thead>
+              <tbody>
+                <tr class="recov__pool"><th scope="row">RoboTwin, all 16 tasks</th><td class="num">1,646</td><td><span class="bell" style="--a:83.9;--b:90.6"><i></i></span><span class="bell__n">83.9 <b>90.6</b></span></td><td class="num">127 / 17</td></tr>
+                <tr><th scope="row"><code>place_dual_shoes</code></th><td class="num">100</td><td><span class="bell" style="--a:51;--b:86"><i></i></span><span class="bell__n">51.0 <b>86.0</b></span></td><td class="num">38 / 3</td></tr>
+                <tr><th scope="row"><code>put_bottles_dustbin</code></th><td class="num">96</td><td><span class="bell" style="--a:63.5;--b:88.5"><i></i></span><span class="bell__n">63.5 <b>88.5</b></span></td><td class="num">25 / 1</td></tr>
+                <tr><th scope="row"><code>stack_bowls_three</code></th><td class="num">100</td><td><span class="bell" style="--a:70;--b:87"><i></i></span><span class="bell__n">70.0 <b>87.0</b></span></td><td class="num">20 / 3</td></tr>
+                <tr><th scope="row"><code>handover_block</code></th><td class="num">100</td><td><span class="bell" style="--a:67;--b:75"><i></i></span><span class="bell__n">67.0 <b>75.0</b></span></td><td class="num">13 / 5</td></tr>
+                <tr><th scope="row"><code>place_object_basket</code></th><td class="num">100</td><td><span class="bell" style="--a:76;--b:84"><i></i></span><span class="bell__n">76.0 <b>84.0</b></span></td><td class="num">9 / 1</td></tr>
+                <tr><th scope="row"><code>stack_blocks_three</code></th><td class="num">100</td><td><span class="bell" style="--a:94;--b:99"><i></i></span><span class="bell__n">94.0 <b>99.0</b></span></td><td class="num">5 / 0</td></tr>
+                <tr><th scope="row"><code>hanging_mug</code></th><td class="num">100</td><td><span class="bell" style="--a:73;--b:77"><i></i></span><span class="bell__n">73.0 <b>77.0</b></span></td><td class="num">5 / 1</td></tr>
+                <tr><th scope="row"><code>place_empty_cup</code></th><td class="num">100</td><td><span class="bell" style="--a:96;--b:99"><i></i></span><span class="bell__n">96.0 <b>99.0</b></span></td><td class="num">3 / 0</td></tr>
+                <tr><th scope="row"><code>place_a2b_left</code></th><td class="num">100</td><td><span class="bell" style="--a:83;--b:84"><i></i></span><span class="bell__n">83.0 <b>84.0</b></span></td><td class="num">3 / 2</td></tr>
+                <tr><th scope="row"><code>place_cans_plasticbox</code></th><td class="num">150</td><td><span class="bell" style="--a:88;--b:88.7"><i></i></span><span class="bell__n">88.0 <b>88.7</b></span></td><td class="num">2 / 1</td></tr>
+                <tr><th scope="row">Other six tasks</th><td class="num">600</td><td><span class="bell" style="--a:96.3;--b:97"><i></i></span><span class="bell__n">96.3 <b>97.0</b></span></td><td class="num">4 / 0</td></tr>
+                <tr><th scope="row">DexJoCo Hanoi7</th><td class="num">60</td><td><span class="bell" style="--a:36.7;--b:43.3"><i></i></span><span class="bell__n">36.7 <b>43.3</b></span></td><td class="num">4 / 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -733,15 +986,16 @@
             <li><a href="#dual-arm-piper">Dual-arm Piper</a></li>
             <li><a href="#dexterous-hands">Sharpa Dexterous hands</a></li>
             <li><a href="#astribot">Astribot</a></li>
+            <li><a href="#real-trials">Real-robot experiments</a></li>
           </ul>
         </li>
         <li><a href="#sim-demos">Learned in simulation</a>
           <ul class="toc__sub">
             <li><a href="#sim">Simulation highlights</a></li>
+            <li><a href="#experiments">Experiments</a></li>
           </ul>
         </li>
         <li><a href="#method">Method</a></li>
-        <li><a href="#experiments">Experiments</a></li>
         <li><a href="#references">References</a></li>
         <li><a href="#bibtex">BibTeX</a></li>
       </ul>
@@ -846,269 +1100,6 @@
 
     </section>
 
-    <section class="psec" aria-labelledby="experiments">
-      <h2 id="experiments">Experiments</h2>
-    <div class="embed" id="results">
-      <div class="embed__tabs" role="tablist" aria-label="Results">
-        <button type="button" class="embed__tab is-on" role="tab" aria-selected="true" aria-controls="benchmarks">Benchmarks</button>
-        <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="real-trials">Real robot</button>
-        <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="recovery">Practice &amp; recovery</button>
-      </div>
-
-      <div class="embed__panel" id="benchmarks" role="tabpanel" aria-labelledby="t-benchmarks">
-        <h3 id="t-benchmarks">Success rate by method (%)</h3>
-        <div class="boards">
-          <table class="board">
-            <caption>RoboTwin 2.0 <span>randomized</span></caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">Success (%)</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2609.25961">PatchWAM</a><i style="--v:96.2" aria-hidden="true"></i></th><td>96.2</td></tr>
-              <tr class="is-drill"><th scope="row">Drill<i style="--v:95.8" aria-hidden="true"></i></th><td>95.8</td></tr>
-              <tr><th scope="row"><a href="#ref-rax">RAX</a><i style="--v:94.1" aria-hidden="true"></i></th><td>94.1</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2609.21449">ME-Dex</a><i style="--v:91.9" aria-hidden="true"></i></th><td>91.9</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2603.16666">Fast-WAM</a><i style="--v:91.8" aria-hidden="true"></i></th><td>91.8</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2602.05513">DECO</a><i style="--v:84.4" aria-hidden="true"></i></th><td>84.4</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2504.16054">&pi;<sub>0.5</sub></a><i style="--v:76.8" aria-hidden="true"></i></th><td>76.8</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2510.10274">X-VLA</a><i style="--v:72.8" aria-hidden="true"></i></th><td>72.8</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2410.24164">&pi;<sub>0</sub></a><i style="--v:58.4" aria-hidden="true"></i></th><td>58.4</td></tr>
-            </tbody>
-          </table>
-          <table class="board">
-            <caption>LIBERO-10</caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">Success (%)</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2610.10270">VPP2</a><i style="--v:98" aria-hidden="true"></i></th><td>98.0</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2609.25961">PatchWAM</a><i style="--v:98" aria-hidden="true"></i></th><td>98.0</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2510.10274">X-VLA</a><i style="--v:97.6" aria-hidden="true"></i></th><td>97.6</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2601.16163">Cosmos Policy</a><i style="--v:97.6" aria-hidden="true"></i></th><td>97.6</td></tr>
-              <tr class="is-drill"><th scope="row">Drill<i style="--v:97.5" aria-hidden="true"></i></th><td>97.5</td></tr>
-              <tr><th scope="row"><a href="#ref-rax">RAX</a><i style="--v:96.2" aria-hidden="true"></i></th><td>96.2</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2603.16666">Fast-WAM</a><i style="--v:95.2" aria-hidden="true"></i></th><td>95.2</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a><i style="--v:94.5" aria-hidden="true"></i></th><td>94.5</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2504.16054">&pi;<sub>0.5</sub></a><i style="--v:92.4" aria-hidden="true"></i></th><td>92.4</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2410.24164">&pi;<sub>0</sub></a><i style="--v:85.2" aria-hidden="true"></i></th><td>85.2</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a><i style="--v:53.7" aria-hidden="true"></i></th><td>53.7</td></tr>
-            </tbody>
-          </table>
-          <table class="board">
-            <caption>DexJoCo <span>11 tasks</span></caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">Success (%)</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="#ref-rax">RAX</a><i style="--v:96.7" aria-hidden="true"></i></th><td>96.7</td></tr>
-              <tr class="is-drill"><th scope="row">Drill<i style="--v:91.3" aria-hidden="true"></i></th><td>91.3</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2609.21449">ME-Dex</a><i style="--v:65.3" aria-hidden="true"></i></th><td>65.3</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2610.02840">PointWAM</a><i style="--v:61.8" aria-hidden="true"></i></th><td>61.8</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2602.05513">DECO</a><i style="--v:56.4" aria-hidden="true"></i></th><td>56.4</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2504.16054">&pi;<sub>0.5</sub></a><i style="--v:54.1" aria-hidden="true"></i></th><td>54.1</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2603.16666">Fast-WAM</a><i style="--v:52.9" aria-hidden="true"></i></th><td>52.9</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2503.14734">GR00T N1.6</a><i style="--v:51.5" aria-hidden="true"></i></th><td>51.5</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2303.04137">DP, Transformer</a><i style="--v:50.4" aria-hidden="true"></i></th><td>50.4</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2303.04137">DP, CNN</a><i style="--v:47.6" aria-hidden="true"></i></th><td>47.6</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2503.14734">GR00T N1.5</a><i style="--v:40.2" aria-hidden="true"></i></th><td>40.2</td></tr>
-              <tr><th scope="row"><a href="https://arxiv.org/abs/2304.13705">ACT</a><i style="--v:35.5" aria-hidden="true"></i></th><td>35.5</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <!-- vs: per-task scores, RAX and Drill -->
-        <div class="vs" id="vs">
-          <h3 id="t-vs">Success rate by task (%)</h3>
-          <div class="vs__tabs" role="tablist" aria-label="Benchmark">
-            <button type="button" class="vs__tab is-on" role="tab" aria-selected="true" aria-controls="vs-all">Overview</button>
-            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-robotwin">RoboTwin 2.0</button>
-            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-libero">LIBERO-10</button>
-            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo</button>
-          </div>
-          <p class="vs__legend"><span><i></i>RAX</span><span><i class="is-drill"></i>Drill</span></p>
-          <div class="vs__panel" id="vs-all" role="tabpanel" aria-label="Overview: RAX, then Drill" tabindex="0">
-            <ol class="vs__plot" style="--n:3">
-              <li class="is-win" style="--i:0"><div><i style="--v:94.1"><b>94.1</b></i><i class="is-drill" style="--v:95.8"><b>95.8</b></i></div><span>RoboTwin 2.0</span></li>
-              <li class="is-win" style="--i:1"><div><i style="--v:96.2"><b>96.2</b></i><i class="is-drill" style="--v:97.5"><b>97.5</b></i></div><span>LIBERO-10</span></li>
-              <li style="--i:2"><div><i style="--v:96.7"><b>96.7</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>DexJoCo</span></li>
-            </ol>
-          </div>
-          <div class="vs__panel" id="vs-robotwin" role="tabpanel" aria-label="RoboTwin 2.0: RAX, then Drill" tabindex="0" hidden>
-            <ol class="vs__plot vs__plot--dense vs__plot--long" style="--n:50">
-              <li class="is-win" style="--i:0"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Adjust Bottle</span></li>
-              <li style="--i:1"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Beat Block Hammer</span></li>
-              <li class="is-win" style="--i:2"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking RGB</span></li>
-              <li class="is-win" style="--i:3"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking Size</span></li>
-              <li style="--i:4"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Alarm Clock</span></li>
-              <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Bell</span></li>
-              <li class="is-win" style="--i:6"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Dump Bin Bigbin</span></li>
-              <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Grab Roller</span></li>
-              <li class="is-win" style="--i:8"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:89"><b>89.0</b></i></div><span>Handover Block</span></li>
-              <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Handover Mic</span></li>
-              <li style="--i:10"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:87"><b>87.0</b></i></div><span>Hanging Mug</span></li>
-              <li style="--i:11"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Lift Pot</span></li>
-              <li style="--i:12"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Can Pot</span></li>
-              <li style="--i:13"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Pill Bottle Pad</span></li>
-              <li class="is-win" style="--i:14"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Move Playing Card Away</span></li>
-              <li style="--i:15"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Move Stapler Pad</span></li>
-              <li style="--i:16"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Open Laptop</span></li>
-              <li style="--i:17"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Open Microwave</span></li>
-              <li class="is-win" style="--i:18"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Diverse Bottles</span></li>
-              <li class="is-win" style="--i:19"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Dual Bottles</span></li>
-              <li style="--i:20"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:86"><b>86.0</b></i></div><span>Place A2B Left</span></li>
-              <li style="--i:21"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Place A2B Right</span></li>
-              <li style="--i:22"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Bread Basket</span></li>
-              <li class="is-win" style="--i:23"><div><i style="--v:82"><b>82.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Bread Skillet</span></li>
-              <li style="--i:24"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Burger Fries</span></li>
-              <li class="is-win" style="--i:25"><div><i style="--v:88"><b>88.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Can Basket</span></li>
-              <li class="is-win" style="--i:26"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Cans Plastic Box</span></li>
-              <li class="is-win" style="--i:27"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Container Plate</span></li>
-              <li class="is-win" style="--i:28"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Dual Shoes</span></li>
-              <li style="--i:29"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Empty Cup</span></li>
-              <li style="--i:30"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Fan</span></li>
-              <li class="is-win" style="--i:31"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Mouse Pad</span></li>
-              <li class="is-win" style="--i:32"><div><i style="--v:81"><b>81.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Object Basket</span></li>
-              <li class="is-win" style="--i:33"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Object Scale</span></li>
-              <li style="--i:34"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Object Stand</span></li>
-              <li style="--i:35"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Phone Stand</span></li>
-              <li style="--i:36"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Shoe</span></li>
-              <li class="is-win" style="--i:37"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Press Stapler</span></li>
-              <li class="is-win" style="--i:38"><div><i style="--v:78.7"><b>78.7</b></i><i class="is-drill" style="--v:90"><b>90.0</b></i></div><span>Put Bottles Dustbin</span></li>
-              <li class="is-win" style="--i:39"><div><i style="--v:91"><b>91.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Put Object Cabinet</span></li>
-              <li style="--i:40"><div><i style="--v:64"><b>64.0</b></i><i class="is-drill" style="--v:58"><b>58.0</b></i></div><span>Rotate QR Code</span></li>
-              <li style="--i:41"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Scan Object</span></li>
-              <li style="--i:42"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Shake Bottle</span></li>
-              <li style="--i:43"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Shake Bottle Horizontally</span></li>
-              <li style="--i:44"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Stack Blocks Three</span></li>
-              <li style="--i:45"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Blocks Two</span></li>
-              <li class="is-win" style="--i:46"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Stack Bowls Three</span></li>
-              <li style="--i:47"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Bowls Two</span></li>
-              <li style="--i:48"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stamp Seal</span></li>
-              <li class="is-win" style="--i:49"><div><i style="--v:94"><b>94.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Turn Switch</span></li>
-            </ol>
-          </div>
-          <div class="vs__panel" id="vs-libero" role="tabpanel" aria-label="LIBERO-10: RAX, then Drill" tabindex="0" hidden>
-            <ol class="vs__plot vs__plot--dense" style="--n:10">
-              <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Moka pot on stove</span></li>
-              <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:86"><b>86.0</b></i></div><span>Bowl in drawer</span></li>
-              <li class="is-win" style="--i:2"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:97"><b>97.0</b></i></div><span>Mug in microwave</span></li>
-              <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Two moka pots</span></li>
-              <li class="is-win" style="--i:4"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Soup and cheese</span></li>
-              <li class="is-win" style="--i:5"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:95"><b>95.0</b></i></div><span>Cheese and butter</span></li>
-              <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Soup and sauce</span></li>
-              <li class="is-win" style="--i:7"><div><i style="--v:95"><b>95.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Mugs on two plates</span></li>
-              <li style="--i:8"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:99"><b>99.0</b></i></div><span>Mug and pudding</span></li>
-              <li class="is-win" style="--i:9"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Book in caddy</span></li>
-            </ol>
-          </div>
-          <div class="vs__panel" id="vs-dexjoco" role="tabpanel" aria-label="DexJoCo: RAX, then Drill" tabindex="0" hidden>
-            <ol class="vs__plot vs__plot--dense" style="--n:11">
-              <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Mouse</span></li>
-              <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Unlock iPad</span></li>
-              <li style="--i:2"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:99.3"><b>99.3</b></i></div><span>Hanoi</span></li>
-              <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Pick Bucket</span></li>
-              <li style="--i:4"><div><i style="--v:93.3"><b>93.3</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>Fold Glasses</span></li>
-              <li style="--i:5"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:89.3"><b>89.3</b></i></div><span>Microwave Cook</span></li>
-              <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Hammer Nail</span></li>
-              <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span></li>
-              <li style="--i:8"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span></li>
-              <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Photo</span></li>
-              <li style="--i:10"><div><i style="--v:72"><b>72.0</b></i><i class="is-drill" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span></li>
-            </ol>
-          </div>
-        </div>
-        <!-- /vs -->
-        <h3 id="t-runs">Our learning runs on four benchmarks</h3>
-        <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-runs">
-          <table class="data data--runs" aria-labelledby="t-runs">
-            <thead>
-              <tr><th scope="col" rowspan="2">Benchmark</th><th scope="col" rowspan="2" class="is-wide">Stages</th><th scope="col" rowspan="2" class="is-wide">Tasks / runs</th><th scope="colgroup" colspan="2" class="grp">Score (%)</th><th scope="colgroup" colspan="2" class="grp">Time (h)</th><th scope="colgroup" colspan="2" class="grp">Tokens (M)</th></tr>
-              <tr><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">LIBERO-10<span class="bench__how">local drilling</span></th><td class="is-wide">1–2</td><td class="is-wide">10 / 20</td><td class="grp"><b>97.5</b></td><td>97.3</td><td class="grp">0.6</td><td>0.6</td><td class="grp">6.8</td><td>5.8</td></tr>
-              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">recovery</span></th><td class="is-wide">1–3</td><td class="is-wide">16 / 33</td><td class="grp"><b>90.4</b></td><td>89.1</td><td class="grp">1.2</td><td>1.1</td><td class="grp">8.5</td><td>7.4</td></tr>
-              <tr><th scope="row">RoboTwin 2.0<span class="bench__how">local drilling</span></th><td class="is-wide">1–3</td><td class="is-wide">6 / 13</td><td class="grp">79.6</td><td>89.8</td><td class="grp"><b>1.1</b></td><td>1.4</td><td class="grp">11.4</td><td>9.6</td></tr>
-              <tr><th scope="row">RoboDojo<span class="bench__how">recovery</span></th><td class="is-wide">3–6</td><td class="is-wide">3 / 5</td><td class="grp">84.0</td><td>89.9</td><td class="grp">10.5</td><td>7.5</td><td class="grp">11.9</td><td>10.9</td></tr>
-              <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">local drilling</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp"><b>53.9</b></td><td>31.1</td><td class="grp"><b>7.1</b></td><td>17.2</td><td class="grp"><b>156.9</b></td><td>258.8</td></tr>
-              <tr><th scope="row">DexJoCo Stack6</th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">98.3</td><td>100.0</td><td class="grp"><b>2.1</b></td><td>3.6</td><td class="grp"><b>24.9</b></td><td>33.4</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="runs__more"><th scope="rowgroup" colspan="9">More DexJoCo runs</th></tr>
-              <tr><th scope="row">Hanoi7<span class="bench__how">longer practice</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">83.3</td><td>–</td><td class="grp">13.2</td><td>–</td><td class="grp">281.9</td><td>–</td></tr>
-              <tr><th scope="row">Hanoi7<span class="bench__how">whole episodes only</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">63.3</td><td>–</td><td class="grp">5.2</td><td>–</td><td class="grp">152.2</td><td>–</td></tr>
-              <tr><th scope="row">Microwave Cook</th><td class="is-wide">4</td><td class="is-wide">1 / 3</td><td class="grp">93.9</td><td>96.7</td><td class="grp"><b>1.7</b></td><td>3.6</td><td class="grp"><b>52.4</b></td><td>83.6</td></tr>
-              <tr><th scope="row">Cook Pack<span class="bench__how">latest 3 runs</span></th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">79.4</td><td>89.4</td><td class="grp"><b>2.9</b></td><td>5.8</td><td class="grp">–</td><td>–</td></tr>
-              <tr><th scope="row">Microwave Serve</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">13.3</td><td>96.7</td><td class="grp"><b>8.4</b></td><td>12.2</td><td class="grp">–</td><td>–</td></tr>
-              <tr><th scope="row">Cook Deliver</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">63.3</td><td>85.0</td><td class="grp"><b>10.3</b></td><td>16.7</td><td class="grp">–</td><td>–</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="embed__panel" id="real-trials" role="tabpanel" aria-labelledby="t-real" hidden>
-        <h3 id="t-real">Frozen programs on real robots, scenes randomized</h3>
-        <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-real">
-          <table class="trials" aria-labelledby="t-real">
-            <thead>
-              <tr><th scope="col" colspan="2">Task</th><th scope="col">20 trials</th><th scope="col" class="num">Success</th></tr>
-            </thead>
-            <tbody>
-              <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 40 26"><path d="M3 24h12M9 24v-6l-4-7 8-6M13 5l3-2M13 5l4 2M25 24h12M31 24v-6l4-7-8-6M27 5l-3-2M27 5l-4 2"/></svg>Dual-arm Piper</span></th></tr>
-              <tr class="is-full" style="--k:20;--r:0"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/hanoi.jpg" src="static/videos/trials/hanoi.mp4"></video></td><th scope="row">Long Tower of Hanoi, rearranged</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
-              <tr style="--k:18;--r:1"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/towel.jpg" src="static/videos/trials/towel.mp4"></video></td><th scope="row">Towel folding</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>18</b><span>/20</span></td></tr>
-              <tr class="is-full" style="--k:20;--r:2"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/wipe.jpg" src="static/videos/trials/wipe.mp4"></video></td><th scope="row">Whiteboard wiping</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
-              <tr style="--k:15;--r:3"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/pen.jpg" src="static/videos/trials/pen.mp4"></video></td><th scope="row">Pen into holder</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>15</b><span>/20</span></td></tr>
-            </tbody>
-            <tbody>
-              <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M8 24v-4L3.5 14.2a1.9 1.9 0 0 1 3-2.3L9 14.5V5a1.7 1.7 0 0 1 3.4 0v6V3.4a1.7 1.7 0 0 1 3.4 0V11V5a1.7 1.7 0 0 1 3.4 0v7V8.4a1.6 1.6 0 0 1 3.2 0V17c0 2.500-1.400 4-2.900 5v2"/></svg>Sharpa Dexterous hands</span></th></tr>
-              <tr class="is-full" style="--k:20;--r:4"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/table.jpg" src="static/videos/trials/table.mp4"></video></td><th scope="row">Clearing the table</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
-              <tr class="is-full" style="--k:20;--r:5"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/bottle.jpg" src="static/videos/trials/bottle.mp4"></video></td><th scope="row">Grasping a bottle</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
-              <tr style="--k:15;--r:6"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/cola.jpg" src="static/videos/trials/cola.mp4"></video></td><th scope="row">Taking the cola can, no bottle knocked over</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>15</b><span>/20</span></td></tr>
-              <tr style="--k:14;--r:7"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/pill.jpg" src="static/videos/trials/pill.mp4"></video></td><th scope="row">Grasping a pill bottle</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>14</b><span>/20</span></td></tr>
-            </tbody>
-            <tbody>
-              <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 26 26"><rect x="9.500" y="2" width="7" height="6" rx="2.200"/><path d="M13 8v2M8 10h10v7H8zM8 11l-4 4 2 5M18 11l4 4-2 5M13 17v4M7.500 24.200h11M9 24l1.500-3h5l1.500 3"/></svg>Astribot</span></th></tr>
-              <tr class="is-full" style="--k:20;--r:8"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/bowls.jpg" src="static/videos/trials/bowls.mp4"></video></td><th scope="row">Bowl stacking with two arms</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="embed__panel" id="recovery" role="tabpanel" aria-labelledby="t-recovery" hidden>
-        <h3 id="t-practice">What practicing from a saved state saves</h3>
-        <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-practice">
-          <table class="data data--big" aria-labelledby="t-practice">
-            <thead>
-              <tr><th scope="col">Benchmark</th><th scope="col">Faster retry, last stage</th><th scope="col">Faster retry, all stages</th><th scope="col">Fewer robot steps per fix</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.24&times;</b></td><td><b>3.6&times;</b></td></tr>
-              <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>2.57&times;</b></td><td><b>3.1&times;</b></td></tr>
-              <tr><th scope="row">RoboTwin 2.0</th><td><b>3.6&times;</b></td><td>–</td><td>–</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3 id="t-recovery">Recovering from a miss in the same run</h3>
-        <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-recovery">
-          <table class="recov" aria-labelledby="t-recovery">
-            <thead>
-              <tr><th scope="col">Task</th><th scope="col" class="num">Layouts</th><th scope="col">Success, recovery off <span class="arrow">to</span> on (%)</th><th scope="col" class="num">Wins / losses</th></tr>
-            </thead>
-            <tbody>
-              <tr class="recov__pool"><th scope="row">RoboTwin, all 16 tasks</th><td class="num">1,646</td><td><span class="bell" style="--a:83.9;--b:90.6"><i></i></span><span class="bell__n">83.9 <b>90.6</b></span></td><td class="num">127 / 17</td></tr>
-              <tr><th scope="row"><code>place_dual_shoes</code></th><td class="num">100</td><td><span class="bell" style="--a:51;--b:86"><i></i></span><span class="bell__n">51.0 <b>86.0</b></span></td><td class="num">38 / 3</td></tr>
-              <tr><th scope="row"><code>put_bottles_dustbin</code></th><td class="num">96</td><td><span class="bell" style="--a:63.5;--b:88.5"><i></i></span><span class="bell__n">63.5 <b>88.5</b></span></td><td class="num">25 / 1</td></tr>
-              <tr><th scope="row"><code>stack_bowls_three</code></th><td class="num">100</td><td><span class="bell" style="--a:70;--b:87"><i></i></span><span class="bell__n">70.0 <b>87.0</b></span></td><td class="num">20 / 3</td></tr>
-              <tr><th scope="row"><code>handover_block</code></th><td class="num">100</td><td><span class="bell" style="--a:67;--b:75"><i></i></span><span class="bell__n">67.0 <b>75.0</b></span></td><td class="num">13 / 5</td></tr>
-              <tr><th scope="row"><code>place_object_basket</code></th><td class="num">100</td><td><span class="bell" style="--a:76;--b:84"><i></i></span><span class="bell__n">76.0 <b>84.0</b></span></td><td class="num">9 / 1</td></tr>
-              <tr><th scope="row"><code>stack_blocks_three</code></th><td class="num">100</td><td><span class="bell" style="--a:94;--b:99"><i></i></span><span class="bell__n">94.0 <b>99.0</b></span></td><td class="num">5 / 0</td></tr>
-              <tr><th scope="row"><code>hanging_mug</code></th><td class="num">100</td><td><span class="bell" style="--a:73;--b:77"><i></i></span><span class="bell__n">73.0 <b>77.0</b></span></td><td class="num">5 / 1</td></tr>
-              <tr><th scope="row"><code>place_empty_cup</code></th><td class="num">100</td><td><span class="bell" style="--a:96;--b:99"><i></i></span><span class="bell__n">96.0 <b>99.0</b></span></td><td class="num">3 / 0</td></tr>
-              <tr><th scope="row"><code>place_a2b_left</code></th><td class="num">100</td><td><span class="bell" style="--a:83;--b:84"><i></i></span><span class="bell__n">83.0 <b>84.0</b></span></td><td class="num">3 / 2</td></tr>
-              <tr><th scope="row"><code>place_cans_plasticbox</code></th><td class="num">150</td><td><span class="bell" style="--a:88;--b:88.7"><i></i></span><span class="bell__n">88.0 <b>88.7</b></span></td><td class="num">2 / 1</td></tr>
-              <tr><th scope="row">Other six tasks</th><td class="num">600</td><td><span class="bell" style="--a:96.3;--b:97"><i></i></span><span class="bell__n">96.3 <b>97.0</b></span></td><td class="num">4 / 0</td></tr>
-              <tr><th scope="row">DexJoCo Hanoi7</th><td class="num">60</td><td><span class="bell" style="--a:36.7;--b:43.3"><i></i></span><span class="bell__n">36.7 <b>43.3</b></span></td><td class="num">4 / 0</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    </section>
-
     <section class="psec" aria-labelledby="references">
       <h2 id="references">References</h2>
       <ul class="refs">
@@ -1162,7 +1153,7 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=525b1ee7"></script>
+<script src="static/js/main.js?v=057a929d"></script>
 <script src="static/js/method.js?v=a3774ef1"></script>
 </body>
 </html>

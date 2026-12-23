@@ -653,25 +653,30 @@
     addEventListener('hashchange', fromHash); fromHash();
   })();
 
-  /* ── Experiments, success by task: one benchmark at a time; the bars grow when the chart is first seen
-        and again for each tab, and a wide chart fades at the right while there is more to scroll to ── */
+  /* ── Experiments, success rates: Overview has one chart per benchmark (small tabs), the other tabs go task by task;
+        the bars grow when the chart is first seen and again for each tab, and a wide chart fades at the right
+        while there is more to scroll to ── */
   (function () {
     var box = $('#vs');
     if (!box) return;
-    var tabs = $$('.vs__tab', box), panels = $$('.vs__panel', box);
+    var panels = $$('.vs__panel', box);
     var more = function (p) { p.classList.toggle('is-more', p.scrollWidth - p.clientWidth - p.scrollLeft > 4); };
     var grow = function () {
       box.classList.add('is-still'); box.classList.remove('is-in');
       void box.offsetWidth;
       box.classList.remove('is-still'); void box.offsetWidth; box.classList.add('is-in');
     };
-    tabs.forEach(function (b, k) {
-      b.addEventListener('click', function () {
-        tabs.forEach(function (x, j) { x.classList.toggle('is-on', j === k); x.setAttribute('aria-selected', String(j === k)); panels[j].hidden = j !== k; });
-        panels[k].scrollLeft = 0; more(panels[k]); grow();
+    ['.vs__tab', '.vs__sub'].forEach(function (cls) {
+      var tabs = $$(cls, box);
+      tabs.forEach(function (b) {
+        b.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); $('#' + x.getAttribute('aria-controls')).hidden = x !== b; });
+          panels.forEach(function (p) { p.scrollLeft = 0; more(p); });
+          grow();
+        });
       });
     });
-    panels.forEach(function (p) { p.addEventListener('scroll', function () { more(p); }, { passive: true }); });
+    panels.forEach(function (p) { more(p); p.addEventListener('scroll', function () { more(p); }, { passive: true }); });
     addEventListener('resize', function () { panels.forEach(more); });
     if (calm || !('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
     var seen = new IntersectionObserver(function (en) {
@@ -696,11 +701,12 @@
     var clipSeen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) { e.target.pause(); return; }
+        e.target.closest('tr').classList.add('is-in');   // the row's dots light up
         var p = e.target.play(); if (p) p.catch(function () {});
       });
     }, { threshold: 0.2 });
     $$('.trials video').forEach(function (v) { clipSeen.observe(v); });
-  }
+  } else $$('.trials tr').forEach(function (tr) { tr.classList.add('is-in'); });
 
   /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
         both lists mark the section being read (the last one at the very bottom), and on wide
