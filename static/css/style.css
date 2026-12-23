@@ -320,8 +320,7 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 /* ── Learned in simulation: the band; its two halves are at the end of this file ── */
 .simsec { padding-block: clamp(40px, 4.4vw, 64px); border-bottom: 1px solid var(--rule); }
 .simhl { margin-top: clamp(24px, 2.6vw, 34px); }
-:is(.simhl, #real-trials) .sec-head p { margin-top: 8px; }
-#real-trials .embed { margin-top: 16px; }
+.simhl .sec-head p { margin-top: 8px; }
 
 /* ── What Drill is: the paragraph and four cards above the film ── */
 .about { max-width: calc(1120px + 2 * var(--pad)); margin-inline: auto; padding: 0 var(--pad) clamp(40px, 4.6vw, 64px); }
@@ -476,6 +475,27 @@ td b { font-weight: 700; }
 .motion .trials tr:not(.is-in) .pips { --lit: 0; }
 .motion .trials .is-in .pips { animation: pips calc(var(--k) * 45ms) linear calc(var(--r) * 70ms + 120ms) backwards; }
 @keyframes pips { from { --lit: 0; } }
+/* the table folded under the three robots: its first rows, the rest fading out, and one button that opens it.
+   --fade is how much of the card's lower end fades; opening takes it to 0 while the script grows the card */
+@property --fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.fold { --shut: 296px; margin-top: clamp(30px, 3.2vw, 42px); }
+.fold__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; }
+.fold__head p { font-size: 1.02rem; line-height: 1.45; color: var(--mute); }
+.fold .embed { margin-top: 14px; --fade: 0px; transition: --fade .6s var(--ease);
+  -webkit-mask: linear-gradient(#000 calc(100% - var(--fade)), transparent calc(100% - var(--fade) * .08)); mask: linear-gradient(#000 calc(100% - var(--fade)), transparent calc(100% - var(--fade) * .08)); }
+.fold.is-folded .embed { height: var(--shut); --fade: 108px; }
+.fold.is-open .embed { -webkit-mask: none; mask: none; }
+.fold__bar { position: relative; display: grid; justify-items: center; margin-top: 16px; transition: margin-top .6s var(--ease); pointer-events: none; }
+.fold.is-folded .fold__bar { margin-top: -46px; }
+.fold__btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 20px; font: 600 1rem/1 var(--font); color: var(--ink); background: var(--card); border: 1px solid #cfd5e4; border-radius: 999px; box-shadow: 0 1px 2px rgba(22, 26, 46, .06), 0 10px 24px -12px rgba(22, 26, 46, .32); pointer-events: auto; transition: border-color .2s, color .2s, box-shadow .2s; }
+.fold.is-folded .fold__btn::after { content: ""; position: absolute; inset: -110px 0 0; cursor: pointer; }   /* the faded rows open it too */
+.fold__btn:hover { color: var(--drill); border-color: var(--drill); }
+.fold__btn span { display: flex; align-items: center; gap: 9px; }
+.fold.is-folded .fold__less, .fold:not(.is-folded) .fold__more { display: none; }
+.fold__btn svg { height: 20px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fold__arrow { transition: transform .45s var(--ease); }
+.fold:not(.is-folded) .fold__arrow { transform: rotate(180deg); }
+.fold.is-folded .fold__btn:hover .fold__arrow { transform: translateY(2px); }
 .refs li:target a { color: var(--drill); }
 @media (max-width: 700px) {
   .embed__panel { padding: 18px 16px 12px; }
@@ -508,6 +528,8 @@ td b { font-weight: 700; }
   .trials .pips { width: 80px; aspect-ratio: 5 / 1; -webkit-mask-size: 10% 50%; mask-size: 10% 50%;   /* two rows of ten */
     background: linear-gradient(#12b5a8 0 0) 0 0 / clamp(0%, var(--lit) * 10%, 100%) 50% no-repeat, linear-gradient(#12b5a8 0 0) 0 100% / clamp(0%, (var(--lit) - 10) * 10%, 100%) 50% no-repeat, #dde1ec; }
   .trials .num b { font-size: 1.25rem; }
+  .fold { --shut: 279px; }
+  .fold.is-folded .embed { --fade: 100px; }
 }
 
 /* References: one linked title per line, as on Fast-RUA */

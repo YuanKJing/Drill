@@ -777,6 +777,24 @@
     $$('.trials video').forEach(function (v) { clipSeen.observe(v); });
   } else $$('.trials tr').forEach(function (tr) { tr.classList.add('is-in'); });
 
+  /* ── Fold: a tall table shows its first rows and fades out; the button opens and closes it.
+        On closing, the button stays where it is on the screen (or is brought back onto it) and the page folds up above it ── */
+  $$('.fold').forEach(function (fold) {
+    var box = $('.embed', fold), btn = $('.fold__btn', fold), run = null;
+    btn.addEventListener('click', function () {
+      var from = box.offsetHeight, at = Math.max(90, Math.min(btn.getBoundingClientRect().top, window.innerHeight - 90));
+      if (run) { run.onfinish = null; run.cancel(); run = null; }
+      var shut = fold.classList.toggle('is-folded');
+      fold.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', String(!shut));
+      var hold = function () { if (shut) window.scrollBy({ top: btn.getBoundingClientRect().top - at, behavior: 'instant' }); };
+      if (calm || !box.animate) { fold.classList.toggle('is-open', !shut); hold(); return; }
+      var me = run = box.animate([{ height: from + 'px' }, { height: box.offsetHeight + 'px' }], { duration: shut ? 480 : 620, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+      me.onfinish = function () { run = null; fold.classList.toggle('is-open', !shut); hold(); };
+      (function follow() { hold(); if (run === me) requestAnimationFrame(follow); })();
+    });
+  });
+
   /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
         both lists mark the section being read (the last one at the very bottom), and on wide
         screens "On this page" shows up once the film has scrolled away ── */

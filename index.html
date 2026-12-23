@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=896c6d9e">
+<link rel="stylesheet" href="static/css/style.css?v=71894a94">
 <link rel="stylesheet" href="static/css/method.css?v=bf6903f9">
 </head>
 <body>
@@ -331,13 +331,14 @@
       </div>
     </div>
 
-    <!-- Real-robot experiments: the frozen programs, twenty trials each -->
-    <div class="robot" id="real-trials">
-      <div class="sec-head">
+    <!-- Real-robot experiments: the frozen programs, twenty trials each.
+         Folded, only the first rows show and the rest fades out; the button opens the whole table ("Fold" in main.js) -->
+    <div class="fold is-folded" id="real-trials">
+      <div class="fold__head">
         <h3 class="robot__title" id="t-real">Real-robot experiments</h3>
         <p>Frozen programs, scenes randomized.</p>
       </div>
-      <div class="embed">
+      <div class="embed" id="real-trials-table">
         <div class="embed__panel">
           <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-real">
             <table class="trials" aria-labelledby="t-real">
@@ -365,6 +366,13 @@
             </table>
           </div>
         </div>
+      </div>
+      <div class="fold__bar">
+        <button type="button" class="fold__btn" aria-expanded="false" aria-controls="real-trials-table">
+          <span class="fold__more"><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M8 24v-4L3.5 14.2a1.9 1.9 0 0 1 3-2.3L9 14.5V5a1.7 1.7 0 0 1 3.4 0v6V3.4a1.7 1.7 0 0 1 3.4 0V11V5a1.7 1.7 0 0 1 3.4 0v7V8.4a1.6 1.6 0 0 1 3.2 0V17c0 2.500-1.400 4-2.900 5v2"/></svg><svg aria-hidden="true" viewBox="0 0 26 26"><rect x="9.500" y="2" width="7" height="6" rx="2.200"/><path d="M13 8v2M8 10h10v7H8zM8 11l-4 4 2 5M18 11l4 4-2 5M13 17v4M7.500 24.200h11M9 24l1.500-3h5l1.500 3"/></svg>More real-robot results</span>
+          <span class="fold__less">Show less</span>
+          <svg class="fold__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5l5-5"/></svg>
+        </button>
       </div>
     </div>
 
@@ -812,7 +820,7 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=e2a30916"></script>
+<script src="static/js/main.js?v=f9e5f046"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>
 </body>
 </html>
