@@ -395,7 +395,7 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 
 /* ── Results: one table at a time in an embedded panel, picked by the tabs along its top ── */
 .embed { margin-top: clamp(28px, 3.4vw, 40px); background: var(--card); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
-.embed__tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 10px 14px; background: var(--tint); border-bottom: 1px solid var(--rule); }
+.embed__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 10px 14px; background: var(--tint); border-bottom: 1px solid var(--rule); }
 .embed__tab { padding: .5em .72em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--mute); background: none; border: 0; border-radius: 999px; transition: background-color .2s, color .2s, box-shadow .2s; }
 .embed__tab:hover { color: var(--ink); }
 .embed__tab.is-on { color: var(--ink); background: var(--card); box-shadow: 0 1px 3px rgba(22, 26, 46, .14); }
@@ -474,7 +474,7 @@ td b { font-weight: 700; }
 @keyframes pips { from { --lit: 0; } }
 .refs li:target a { color: var(--drill); }
 @media (max-width: 700px) {
-  .embed__tabs { gap: 0; padding: 7px 6px; }
+  .embed__tabs { grid-template-columns: repeat(3, auto); gap: 0; padding: 7px 6px; }
   .embed__tab { padding: .5em; font-size: .84rem; }
   .embed__panel { padding: 18px 16px 12px; }
   table { font-size: .88rem; }
