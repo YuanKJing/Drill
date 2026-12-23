@@ -775,3 +775,40 @@ td b { font-weight: 700; }
   .duo__end { margin-left: auto; }
   .duo__thumb { height: 48px; }
 }
+
+/* ── Learning time: Drill and RAX side by side on the long DexJoCo tasks (one common scale, hours) ── */
+.ltime__lead { max-width: 46em; margin: -4px 0 14px; font-size: .98rem; line-height: 1.5; color: var(--mute); }
+.ltime__legend { display: flex; gap: 22px; margin: 0 0 6px; font-size: .95rem; font-weight: 600; line-height: 1.2; }
+.ltime__legend span { display: inline-flex; align-items: center; gap: 8px; }
+.ltime__legend i { width: 14px; height: 14px; border-radius: 4px; background: #dfe4f0; }
+.ltime__legend .is-drill, .ltime__bar.is-drill { background: linear-gradient(90deg, #11b8a4, #2e8cf2 52%, #a045e9); }
+.ltime { margin: 0; padding: 0; list-style: none; }
+.ltime li { display: grid; grid-template-columns: minmax(128px, 17%) minmax(0, 1fr) minmax(96px, auto) minmax(92px, auto); align-items: center; gap: 6px clamp(12px, 2.2vw, 26px); padding: 16px 0; border-top: 1px solid var(--rule); }
+.ltime__task b { display: block; font: 700 1rem/1.25 var(--tight); letter-spacing: -.01em; }
+.ltime__task small { display: block; margin-top: 2px; font-size: .82rem; color: var(--mute); }
+.ltime__bars { display: grid; gap: 6px; min-width: 0; padding-right: 3.6em; }
+.ltime__bar { position: relative; display: block; height: 20px; width: calc(var(--v) / var(--max) * 100%); min-width: 4px; border-radius: 0 6px 6px 0; background: #dfe4f0; transform-origin: left; }
+.ltime__bar.is-drill { box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--drill) 70%, transparent); }
+.ltime__bar b { position: absolute; left: 100%; top: 50%; transform: translate(8px, -50%); font: 600 .86rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
+.ltime__bar.is-drill b { font-weight: 800; color: var(--ink); }
+.ltime__gain { font-size: .9rem; color: var(--mute); white-space: nowrap; }
+.ltime__gain b { display: block; font: 800 1.7rem/1 var(--tight); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.ltime__score { font-size: .82rem; line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
+.ltime__note { margin: 0 0 8px; padding: 14px 0 0; border-top: 1px solid var(--rule); font-size: .88rem; line-height: 1.5; color: var(--mute); }
+@media (prefers-reduced-motion: no-preference) {
+  .ltime__bar { animation: ltime-grow .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .ltime li:nth-child(2) .ltime__bar { animation-delay: .08s; }
+  .ltime li:nth-child(3) .ltime__bar { animation-delay: .16s; }
+  .ltime li:nth-child(4) .ltime__bar { animation-delay: .24s; }
+  .ltime__bar b { animation: ltime-fade .5s .7s both; }
+}
+@keyframes ltime-grow { from { transform: scaleX(0); } }
+@keyframes ltime-fade { from { opacity: 0; } }
+@media (max-width: 700px) {
+  .ltime li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ltime__bars { grid-column: 1 / -1; grid-row: 2; }
+  .ltime__gain { grid-column: 2; grid-row: 1; text-align: right; }
+  .ltime__gain b { display: inline; font-size: 1.3rem; }
+  .ltime__score { grid-column: 1 / -1; grid-row: 3; }
+  .ltime__score br { display: none; }
+}

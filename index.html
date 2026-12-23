@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=03c41c42">
+<link rel="stylesheet" href="static/css/style.css?v=a3205492">
 <link rel="stylesheet" href="static/css/method.css?v=bf6903f9">
 </head>
 <body>
@@ -642,37 +642,53 @@
 
       <div class="embed" id="results">
         <div class="embed__tabs" role="tablist" aria-label="Tables">
-          <button type="button" class="embed__tab is-on" role="tab" aria-selected="true" aria-controls="runs">Learning runs</button>
+          <button type="button" class="embed__tab is-on" role="tab" aria-selected="true" aria-controls="runs">Learning time</button>
           <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="recovery">Practice &amp; recovery</button>
         </div>
 
         <div class="embed__panel" id="runs" role="tabpanel" aria-labelledby="t-runs">
-          <h4 id="t-runs">Our learning runs on four benchmarks</h4>
-          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-runs">
-            <table class="data data--runs" aria-labelledby="t-runs">
-              <thead>
-                <tr><th scope="col" rowspan="2">Benchmark</th><th scope="col" rowspan="2" class="is-wide">Stages</th><th scope="col" rowspan="2" class="is-wide">Tasks / runs</th><th scope="colgroup" colspan="2" class="grp">Score (%)</th><th scope="colgroup" colspan="2" class="grp">Time (h)</th><th scope="colgroup" colspan="2" class="grp">Tokens (M)</th></tr>
-                <tr><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th><th scope="col" class="grp">Drill</th><th scope="col"><a href="#ref-rax">RAX</a></th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">LIBERO-10<span class="bench__how">local drilling</span></th><td class="is-wide">1–2</td><td class="is-wide">10 / 20</td><td class="grp"><b>97.5</b></td><td>97.3</td><td class="grp">0.6</td><td>0.6</td><td class="grp">6.8</td><td>5.8</td></tr>
-                <tr><th scope="row">RoboTwin 2.0<span class="bench__how">recovery</span></th><td class="is-wide">1–3</td><td class="is-wide">16 / 33</td><td class="grp"><b>90.4</b></td><td>89.1</td><td class="grp">1.2</td><td>1.1</td><td class="grp">8.5</td><td>7.4</td></tr>
-                <tr><th scope="row">RoboTwin 2.0<span class="bench__how">local drilling</span></th><td class="is-wide">1–3</td><td class="is-wide">6 / 13</td><td class="grp">79.6</td><td>89.8</td><td class="grp"><b>1.1</b></td><td>1.4</td><td class="grp">11.4</td><td>9.6</td></tr>
-                <tr><th scope="row">RoboDojo<span class="bench__how">recovery</span></th><td class="is-wide">3–6</td><td class="is-wide">3 / 5</td><td class="grp">84.0</td><td>89.9</td><td class="grp">10.5</td><td>7.5</td><td class="grp">11.9</td><td>10.9</td></tr>
-                <tr><th scope="row">DexJoCo Hanoi7<span class="bench__how">local drilling</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp"><b>53.9</b></td><td>31.1</td><td class="grp"><b>7.1</b></td><td>17.2</td><td class="grp"><b>156.9</b></td><td>258.8</td></tr>
-                <tr><th scope="row">DexJoCo Stack6</th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">98.3</td><td>100.0</td><td class="grp"><b>2.1</b></td><td>3.6</td><td class="grp"><b>24.9</b></td><td>33.4</td></tr>
-              </tbody>
-              <tbody>
-                <tr class="runs__more"><th scope="rowgroup" colspan="9">More DexJoCo runs</th></tr>
-                <tr><th scope="row">Hanoi7<span class="bench__how">longer practice</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">83.3</td><td>–</td><td class="grp">13.2</td><td>–</td><td class="grp">281.9</td><td>–</td></tr>
-                <tr><th scope="row">Hanoi7<span class="bench__how">whole episodes only</span></th><td class="is-wide">7</td><td class="is-wide">1 / 3</td><td class="grp">63.3</td><td>–</td><td class="grp">5.2</td><td>–</td><td class="grp">152.2</td><td>–</td></tr>
-                <tr><th scope="row">Microwave Cook</th><td class="is-wide">4</td><td class="is-wide">1 / 3</td><td class="grp">93.9</td><td>96.7</td><td class="grp"><b>1.7</b></td><td>3.6</td><td class="grp"><b>52.4</b></td><td>83.6</td></tr>
-                <tr><th scope="row">Cook Pack<span class="bench__how">latest 3 runs</span></th><td class="is-wide">6</td><td class="is-wide">1 / 3</td><td class="grp">79.4</td><td>89.4</td><td class="grp"><b>2.9</b></td><td>5.8</td><td class="grp">–</td><td>–</td></tr>
-                <tr><th scope="row">Microwave Serve</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">13.3</td><td>96.7</td><td class="grp"><b>8.4</b></td><td>12.2</td><td class="grp">–</td><td>–</td></tr>
-                <tr><th scope="row">Cook Deliver</th><td class="is-wide">8</td><td class="is-wide">1 / 1</td><td class="grp">63.3</td><td>85.0</td><td class="grp"><b>10.3</b></td><td>16.7</td><td class="grp">–</td><td>–</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <h4 id="t-runs">Long tasks that Drill learns faster than RAX</h4>
+          <p class="ltime__lead">Hours from the first trial to the submitted program, on four DexJoCo tasks. Each bar is the mean of three learning runs.</p>
+          <p class="ltime__legend" aria-hidden="true"><span><i class="is-drill"></i>Drill</span><span><i></i><a href="#ref-rax">RAX</a></span></p>
+          <ol class="ltime" style="--max:17.2">
+              <li>
+                <div class="ltime__task"><b>Tower of Hanoi</b><small>7 moves</small></div>
+                <div class="ltime__bars">
+                  <span class="ltime__bar is-drill" style="--v:7.1" title="Drill: 7.1 hours, mean of three runs"><b>7.1 h</b></span>
+                  <span class="ltime__bar" style="--v:17.2" title="RAX: 17.2 hours, mean of three runs"><b>17.2 h</b></span>
+                </div>
+                <div class="ltime__gain"><b>2.4&times;</b> faster</div>
+                <div class="ltime__score">success <br>53.9 vs 31.1%</div>
+              </li>
+              <li>
+                <div class="ltime__task"><b>Microwave Cook</b><small>4 stages</small></div>
+                <div class="ltime__bars">
+                  <span class="ltime__bar is-drill" style="--v:1.7" title="Drill: 1.7 hours, mean of three runs"><b>1.7 h</b></span>
+                  <span class="ltime__bar" style="--v:3.6" title="RAX: 3.6 hours, mean of three runs"><b>3.6 h</b></span>
+                </div>
+                <div class="ltime__gain"><b>2.1&times;</b> faster</div>
+                <div class="ltime__score">success <br>93.9 vs 96.7%</div>
+              </li>
+              <li>
+                <div class="ltime__task"><b>Cook Pack</b><small>6 stages</small></div>
+                <div class="ltime__bars">
+                  <span class="ltime__bar is-drill" style="--v:2.9" title="Drill: 2.9 hours, mean of three runs"><b>2.9 h</b></span>
+                  <span class="ltime__bar" style="--v:5.8" title="RAX: 5.8 hours, mean of three runs"><b>5.8 h</b></span>
+                </div>
+                <div class="ltime__gain"><b>2.0&times;</b> faster</div>
+                <div class="ltime__score">success <br>79.4 vs 89.4%</div>
+              </li>
+              <li>
+                <div class="ltime__task"><b>Block Stacking</b><small>6 layers</small></div>
+                <div class="ltime__bars">
+                  <span class="ltime__bar is-drill" style="--v:2.1" title="Drill: 2.1 hours, mean of three runs"><b>2.1 h</b></span>
+                  <span class="ltime__bar" style="--v:3.6" title="RAX: 3.6 hours, mean of three runs"><b>3.6 h</b></span>
+                </div>
+                <div class="ltime__gain"><b>1.7&times;</b> faster</div>
+                <div class="ltime__score">success <br>98.3 vs 100%</div>
+              </li>
+          </ol>
+          <p class="ltime__note">Cook Pack: the latest three runs of each method. On two eight-stage tasks with one run each, Microwave Serve and Cook Deliver, Drill also finished sooner (8.4 vs 12.2 h and 10.3 vs 16.7 h) but scored lower (13.3 vs 96.7% and 63.3 vs 85.0%).</p>
         </div>
 
         <div class="embed__panel" id="recovery" role="tabpanel" aria-labelledby="t-recovery" hidden>
