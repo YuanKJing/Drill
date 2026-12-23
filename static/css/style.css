@@ -195,7 +195,7 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .player { margin: 0; }
 .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #10131f; border-radius: 12px; }
 .player__meta { margin-top: 14px; padding-inline: 2px; }
-.player__meta h4 { font-size: 1.1rem; }
+.player__meta h4 { font-size: 1.1rem; text-wrap: balance; }
 .player__meta p { margin-top: 3px; font-size: .98rem; color: var(--mute); max-width: 44em; }
 
 .speed { display: inline-flex; flex: none; padding: 3px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; }
