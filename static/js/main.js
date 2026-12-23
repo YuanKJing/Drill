@@ -53,75 +53,178 @@
     }, 1400);
   }
 
-  /* ── Player and playlist ── */
-  var player = $('#player');
-  var clips = $$('.clip');
-  var speedBtns = $$('#player-speed button');
-  var speed = 1;
-  var activeClip = $('.clip.is-on');
-  var sourceSpeed = 1;
-  var pendingPlayback = null;
+  /* ── Real robots: one stage, three windows. The open robot shows its player; the other two are slits of a portrait
+        loop. place() gives every panel its position and the part of it that shows, in hundredths of the stage's
+        width, for the wide layout (x, l, r) and the phone layout (y, t, b); the style sheet moves them. The first
+        time the stage comes into view it shows three equal windows, then the first one opens. ── */
+  var bots = $('#bots');
+  if (bots) (function () {
+    var stage = $('.bots__stage', bots), decksBox = $('.bots__decks', bots), decks = $$('.deck', bots);
+    var speedBtns = $$('#player-speed button'), speed = 1;
+    var open = 0, peek = -1, seen = false, moving = 0, GO = calm ? 0 : 900;
+    var robots = $$('.bot', bots).map(function (el, i) {
+      var clips = $$('.clip', decks[i]);
+      // sourceSpeed: a pre-rendered 4x clip plays at 1x, keeping decoding at its encoded frame rate
+      return { el: el, video: $('.bot__video', el), loop: $('.bot__cover', el), clips: clips, clip: clips[0], sourceSpeed: 1, pending: null };
+    });
+    var tryPlay = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
 
-  function playPlayer() {
-    var p = player.play();
-    if (p && p.catch) p.catch(function () {});
-  }
+    var place = function () {
+      var W = 11.5, G = 1.1, B = 74.8, V = 15, H = 2, D = 56.25, n = robots.length;
+      robots.forEach(function (r, i) {
+        var w, h, left, top, l, rr, t, s = 1, extra = 0;
+        if (open < 0) {                      // three equal windows
+          w = (100 - (n - 1) * G) / n; left = i * (w + G); l = rr = (B - w) / 2;
+          h = (D + (n - 1) * V) / n; top = i * (h + H); t = (D - h) / 2;
+        } else if (i === open) {
+          l = peek >= 0 && peek < open ? 1.5 : 0; rr = peek > open ? 1.5 : 0; left = open * (W + G) + l; s = B / 32.6;
+          top = open * (V + H); t = 0;
+        } else {                             // a window under the pointer widens a little, the open one gives way
+          if (peek === i) extra = 1.5;
+          w = W + extra; l = rr = (B - w) / 2;
+          if (i < open) left = i * (W + G) + (peek >= 0 && peek < i ? 1.5 : 0);
+          else left = 100 - (n - i) * W - (n - 1 - i) * G - (peek >= i ? 1.5 : 0);
+          t = (D - V) / 2; top = i < open ? i * (V + H) : i * (V + H) + D - V;
+        }
+        var st = r.el.style, set = function (k, v) { st.setProperty('--' + k, v.toFixed(3)); };
+        set('x', left - l); set('l', l); set('r', rr); set('s', s); set('y', top - t); set('t', t); set('b', t);
+      });
+    };
+    var still = function (f) { bots.classList.add('is-still'); f(); void stage.offsetWidth; bots.classList.remove('is-still'); };
 
-  function loadPlayer(time, resume) {
-    // A pre-rendered 4x clip plays at 1x, keeping decoding at its encoded frame rate.
-    var fastSource = speed === 4 && activeClip.dataset.src4x;
-    var src = fastSource || activeClip.dataset.src;
-    sourceSpeed = fastSource ? 4 : 1;
-    if (player.getAttribute('src') !== src) {
-      pendingPlayback = { time: time, resume: resume };
-      player.src = src;
-    } else if (resume && !pendingPlayback) {
-      playPlayer();
+    // the loops run only in closed windows, and only while the stage is on screen
+    var loops = function () {
+      robots.forEach(function (r, i) { if (seen && !calm && i !== open) tryPlay(r.loop); else r.loop.pause(); });
+    };
+
+    var load = function (r, time, resume) {
+      var fast = speed === 4 && r.clip.dataset.src4x, src = fast || r.clip.dataset.src;
+      r.sourceSpeed = fast ? 4 : 1;
+      if (r.video.getAttribute('src') !== src) {
+        r.pending = { time: time, resume: resume };
+        r.video.preload = 'metadata';
+        r.video.src = src;
+      } else if (resume && !r.pending) {
+        tryPlay(r.video);
+      }
+      r.video.playbackRate = speed / r.sourceSpeed;
+    };
+
+    var show = function (i, play) {
+      if (i === open) return;
+      var was = open, r = robots[i], dir = i < was ? -1 : 1, deck = decks[i], h = decksBox.offsetHeight, id = ++moving;
+      open = i; peek = -1;
+      bots.classList.remove('is-equal');
+      bots.classList.add('is-moving');
+      if (was >= 0) {
+        robots[was].video.pause();
+        robots[was].video.controls = false;
+        robots[was].el.classList.remove('is-on');
+      }
+      // the loops are 60 fps and keep running: next to 30 fps clips alone the browser drops the whole page to 30 fps
+      if (was >= 0 && seen && !calm) tryPlay(robots[was].loop);
+      r.el.classList.add('is-on');
+      place();
+      if (deck.hidden) {
+        decks.forEach(function (d) { d.hidden = d !== deck; });
+        r.video.playbackRate = speed / r.sourceSpeed;
+        if (!calm && deck.animate) {
+          var h2 = decksBox.offsetHeight;
+          if (h2 !== h) { decksBox.style.height = h + 'px'; void decksBox.offsetWidth; decksBox.style.height = h2 + 'px'; }
+          [$('.deck__head', deck)].concat($$('.reel > *', deck)).forEach(function (el, k) {
+            el.animate([{ opacity: 0, transform: 'translateX(' + dir * 34 + 'px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 560, delay: 90 + k * 38, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' });
+          });
+        }
+      }
+      if (typeof mark === 'function') mark();
+      setTimeout(function () {             // the player wakes up once its window is open
+        if (id !== moving) return;
+        bots.classList.remove('is-moving');
+        decksBox.style.height = '';
+        r.video.controls = true;
+        loops();
+        if (r.video.preload === 'none') r.video.preload = 'metadata';
+        if (play) load(r, 0, true);
+      }, GO);
+    };
+
+    robots.forEach(function (r, i) {
+      var btn = $('.bot__open', r.el);
+      btn.addEventListener('click', function () { show(i, true); r.el.focus({ preventScroll: true }); });
+      var over = function (v) { return function () { if (open >= 0 && i !== open && !bots.classList.contains('is-moving')) { peek = v; place(); } }; };
+      btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over(i)(); });
+      btn.addEventListener('pointerleave', over(-1));
+      r.clips.forEach(function (clip) {
+        clip.addEventListener('click', function () {
+          if (open < 0) show(i, false);
+          if (clip === r.clip) { if (r.video.paused) tryPlay(r.video); else r.video.pause(); return; }
+          r.clip.classList.remove('is-on'); r.clip.removeAttribute('aria-current'); r.clip.style.removeProperty('--p');
+          clip.classList.add('is-on'); clip.setAttribute('aria-current', 'true');
+          r.clip = clip;
+          r.video.poster = clip.dataset.poster;
+          var now = $('.deck__clip', decks[i]);
+          $('b', now).textContent = clip.dataset.title;
+          $('span', now).textContent = clip.dataset.text || '';
+          enter(now, 0, 6);
+          load(r, 0, true);
+        });
+      });
+      r.video.addEventListener('loadedmetadata', function () {
+        r.video.playbackRate = speed / r.sourceSpeed;
+        if (!r.pending) return;
+        var p = r.pending; r.pending = null;
+        r.video.currentTime = Math.min(p.time / r.sourceSpeed, r.video.duration);
+        if (p.resume) tryPlay(r.video);
+      });
+      r.video.addEventListener('timeupdate', function () {
+        if (r.video.duration) r.clip.style.setProperty('--p', (r.video.currentTime / r.video.duration).toFixed(4));
+      });
+    });
+
+    speedBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = robots[Math.max(open, 0)];
+        var time = r.pending ? r.pending.time : r.video.currentTime * r.sourceSpeed;
+        var resume = r.pending ? r.pending.resume : !r.video.paused;
+        speed = +b.dataset.speed;
+        load(r, time, resume);
+        speedBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+
+    // a link to a robot opens its window
+    var toRobot = function (hash) {
+      robots.forEach(function (r, i) { if (hash === '#' + r.el.id) show(i, false); });
+      if (hash === '#local-retry') show(0, false);
+    };
+    $$('a[href^="#"]').forEach(function (l) { l.addEventListener('click', function () { toRobot(l.getAttribute('href')); }); });
+    addEventListener('hashchange', function () { toRobot(location.hash); });
+
+    if ('ResizeObserver' in window) {        // a resized window follows at once instead of easing after it
+      var settle = 0, width = 0;
+      new ResizeObserver(function () {
+        if (stage.offsetWidth === width) return;
+        width = stage.offsetWidth;
+        bots.classList.add('is-still');
+        clearTimeout(settle);
+        settle = setTimeout(function () { bots.classList.remove('is-still'); }, 120);
+      }).observe(stage);
     }
-    player.playbackRate = speed / sourceSpeed;
-  }
-
-  function setSpeed(group, v) {
-    group.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.speed === v)); });
-  }
-  speedBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var time = pendingPlayback ? pendingPlayback.time : player.currentTime * sourceSpeed;
-      var resume = pendingPlayback ? pendingPlayback.resume : !player.paused;
-      speed = +b.dataset.speed;
-      loadPlayer(time, resume);
-      setSpeed(speedBtns, speed);
-    });
-  });
-
-  clips.forEach(function (clip) {
-    clip.addEventListener('click', function () {
-      if (clip.classList.contains('is-on')) {
-        if (player.paused) player.play(); else player.pause();
-        return;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; loops(); }, { rootMargin: '120px 0px' }).observe(stage);
+      if (!calm) {
+        still(function () { open = -1; bots.classList.add('is-equal'); robots[0].el.classList.remove('is-on'); robots[0].video.controls = false; place(); });
+        var first = new IntersectionObserver(function (en) {
+          if (!en[en.length - 1].isIntersecting) return;
+          first.disconnect();
+          setTimeout(function () { if (open < 0) show(0, false); }, 700);
+        }, { threshold: .55 });
+        first.observe(stage);
       }
-      clips.forEach(function (c) { c.classList.remove('is-on'); c.removeAttribute('aria-current'); });
-      clip.classList.add('is-on');
-      clip.setAttribute('aria-current', 'true');
-      activeClip = clip;
-      player.poster = clip.dataset.poster;
-      $('#clip-title').textContent = clip.dataset.title;
-      $('#clip-text').textContent = clip.dataset.text;
-      enter($('#clip-title').parentNode, 0, 6);
-      loadPlayer(0, true);
-    });
-  });
-  if (player) {
-    player.addEventListener('loadedmetadata', function () {
-      player.playbackRate = speed / sourceSpeed;
-      if (pendingPlayback) {
-        var pending = pendingPlayback;
-        pendingPlayback = null;
-        player.currentTime = Math.min(pending.time / sourceSpeed, player.duration);
-        if (pending.resume) playPlayer();
-      }
-    });
-  }
+    }
+    toRobot(location.hash);
+  })();
 
   /* ── Film: at rest it shows its cover (the title card: the wall, the authors, the affiliations).
         It starts when the viewer starts it, with its music; it pauses while it is scrolled away,
@@ -640,15 +743,27 @@
         });
       });
     });
-    // by-task charts: pointing at a task (or tapping it) names the prior work behind its grey bar
+    // by-task charts: pointing at a task (or tapping it) shows the prior work behind its grey bar, with the
+    // paper's own icon or its first author's first affiliation
+    var ICON = {
+      'RAX': 'prior/rax.svg', 'SelfWAM': 'prior/selfwam.svg', 'MotuBrain': 'prior/motubrain.webp', 'AIM': 'prior/aim.webp',
+      'G0.5': 'prior/g05.webp', 'HoloBrain-0': 'prior/holobrain.webp',
+      'ImageWAM': 'affil/sjtu.png', 'Fast-WAM': 'affil/tsinghua.png', 'X-WAM': 'affil/tsinghua.png'
+    };
+    Object.keys(ICON).forEach(function (k) { var m = new Image(); m.alt = ''; m.src = 'static/images/' + ICON[k]; ICON[k] = m; });
     var tip = document.createElement('div');
     tip.className = 'vs__tip'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip);
     var hideTip = function () { tip.classList.remove('is-on'); };
     var showTip = function (li) {
-      tip.textContent = $('em', li).textContent;
-      var o = box.getBoundingClientRect(), r = li.getBoundingClientRect(), w = tip.offsetWidth;
-      var top = Math.min.apply(null, $$('b', li).map(function (b) { return b.getBoundingClientRect().top; }));
-      var mid = r.left + r.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
+      var who = $('em', li).textContent, name = document.createElement('span');
+      name.textContent = who; tip.textContent = '';
+      if (ICON[who]) tip.appendChild(ICON[who]);
+      tip.appendChild(name);
+      var o = box.getBoundingClientRect(), w = tip.offsetWidth;
+      // the bars may still be growing, so the card sits above where the taller one will end, value included
+      var tall = Math.max.apply(null, $$('i', li).map(function (b) { return +b.style.getPropertyValue('--v'); }));
+      var top = $('div', li).getBoundingClientRect().bottom - parseFloat(getComputedStyle(li).getPropertyValue('--h')) * tall / 100 - 18;
+      var g = $('i', li).getBoundingClientRect(), mid = g.left + g.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
       tip.style.left = left + 'px';
       tip.style.top = (top - o.top - tip.offsetHeight - 11) + 'px';
       tip.style.setProperty('--arrow', Math.max(14, Math.min(w - 14, mid - left)) + 'px');
@@ -718,9 +833,11 @@
       var before = -1;
       sp.targets.forEach(function (el, i) {
         if (!el) return;
+        var robot = el.classList.contains('bot');
+        if (robot && !el.classList.contains('is-on')) return;   // a closed robot is not being read
         var top = el.getBoundingClientRect().top;
-        // a subtitle right under its section's title waits until that title has scrolled away
-        if (top <= line && !(before > 40 && top - before < 120)) here = i;
+        // a subtitle right under its section's title waits until that title has scrolled away; the open robot does not
+        if (top <= line && (robot || !(before > 40 && top - before < 120))) here = i;
         before = top;
       });
       if (atEnd) here = sp.targets.length - 1;

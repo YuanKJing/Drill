@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=eb259e2b">
+<link rel="stylesheet" href="static/css/style.css?v=053a8ab9">
 <link rel="stylesheet" href="static/css/method.css?v=bf6903f9">
 </head>
 <body>
@@ -170,222 +170,165 @@
 <section class="theater" aria-labelledby="demos">
   <div class="wrap">
     <div class="head">
-      <h2 id="demos">Real-robot demos</h2>
+      <h2 id="demos">Learned on real robots</h2>
     </div>
 
-    <!-- Dual-arm Piper: the player and its playlist; the speed buttons act on this player only -->
-    <div class="robot" id="dual-arm-piper">
-      <header class="demo-head">
-        <h3 class="robot__title">Dual-arm Piper</h3>
+    <!-- The three robots share one stage: the chosen one is open, the other two are narrow windows that keep running a
+         clip of the robot. Choosing a window opens it in place while the open one closes. Clips and titles are in the decks. -->
+    <div class="bots" id="bots">
+      <div class="bots__stage" role="group" aria-label="Robots">
+        <div class="bot is-on" id="dual-arm-piper" tabindex="-1" style="--x:0;--l:0;--r:0;--y:0;--t:0;--b:0;--s:2.294">
+          <div class="bot__cut"><div class="bot__body">
+          <video class="bot__video" id="player" controls playsinline muted preload="metadata" poster="static/images/poster-hanoi-rollout-layout.jpg" src="static/videos/hanoi-rollout-layout.mp4" aria-label="Dual-arm Piper"></video>
+          <video class="bot__cover" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="644" height="864" poster="static/videos/robots/piper.webp" src="static/videos/robots/piper.mp4"></video>
+          <button type="button" class="bot__open" aria-label="Show Dual-arm Piper">
+            <span class="bot__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span>
+            <span class="bot__name">Dual-arm Piper</span>
+            <span class="bot__big">Dual-arm Piper</span>
+          </button>
+          </div></div>
+        </div>
+        <div class="bot" id="dexterous-hands" tabindex="-1" style="--x:44.25;--l:31.65;--r:31.65;--y:37.625;--t:20.625;--b:20.625;--s:1">
+          <div class="bot__cut"><div class="bot__body">
+          <video class="bot__video" id="dex-player" playsinline muted preload="none" poster="static/images/poster-table-to-box-hand-types.jpg" src="static/videos/table-to-box-hand-types.mp4" aria-label="Sharpa Dexterous hands"></video>
+          <video class="bot__cover" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="644" height="864" poster="static/videos/robots/sharpa.webp" src="static/videos/robots/sharpa.mp4"></video>
+          <button type="button" class="bot__open" aria-label="Show Sharpa Dexterous hands">
+            <span class="bot__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span>
+            <span class="bot__name">Sharpa Dexterous hands</span>
+            <span class="bot__big">Sharpa Dexterous hands</span>
+          </button>
+          </div></div>
+        </div>
+        <div class="bot" id="astribot" tabindex="-1" style="--x:56.85;--l:31.65;--r:31.65;--y:54.625;--t:20.625;--b:20.625;--s:1">
+          <div class="bot__cut"><div class="bot__body">
+          <video class="bot__video" id="astribot-player" playsinline muted preload="none" poster="static/images/poster-astribot-stack-bowls.jpg" src="static/videos/astribot-stack-bowls.mp4" aria-label="Astribot"></video>
+          <video class="bot__cover" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="644" height="864" poster="static/videos/robots/astribot.webp" src="static/videos/robots/astribot.mp4"></video>
+          <button type="button" class="bot__open" aria-label="Show Astribot">
+            <span class="bot__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span>
+            <span class="bot__name">Astribot</span>
+            <span class="bot__big">Astribot</span>
+          </button>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="bots__decks">
         <div class="speed" id="player-speed" role="group" aria-label="Playback speed">
           <button type="button" data-speed="1" aria-pressed="true">1×</button>
           <button type="button" data-speed="2" aria-pressed="false">2×</button>
           <button type="button" data-speed="4" aria-pressed="false">4×</button>
         </div>
-      </header>
-
-      <div class="stage">
-        <figure class="player">
-          <video id="player" controls playsinline muted preload="metadata"
-                 poster="static/images/poster-hanoi-rollout-layout.jpg"
-                 src="static/videos/hanoi-rollout-layout.mp4"></video>
-          <figcaption class="player__meta">
-            <h4 id="clip-title">Two-arm Tower of Hanoi</h4>
-            <p id="clip-text">Three disks, seven moves.</p>
-          </figcaption>
-        </figure>
-
-        <nav class="playlist" aria-label="Dual-arm Piper videos">
-          <div class="playlist__group">
-            <button type="button" class="clip is-on" aria-current="true"
-                  data-src="static/videos/hanoi-rollout-layout.mp4"
-                  data-src4x="static/videos/hanoi-rollout-layout-4x.mp4"
-                  data-poster="static/images/poster-hanoi-rollout-layout.jpg"
-                  data-title="Two-arm Tower of Hanoi"
-                  data-text="Three disks, seven moves.">
-              <img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="160" height="90">
-              <span class="clip__body">
-                <span class="clip__title">Tower of Hanoi</span>
-                <span class="clip__time">6:12</span>
-              </span>
+        <div class="deck">
+          <div class="deck__head">
+            <h3 class="robot__title">Dual-arm Piper</h3>
+            <p class="deck__clip"><b>Two-arm Tower of Hanoi</b> <span>Three disks, seven moves.</span></p>
+          </div>
+          <div class="reel" role="group" aria-label="Dual-arm Piper videos">
+            <button type="button" class="clip is-on" aria-current="true" data-src="static/videos/hanoi-rollout-layout.mp4" data-src4x="static/videos/hanoi-rollout-layout-4x.mp4" data-poster="static/images/poster-hanoi-rollout-layout.jpg" data-title="Two-arm Tower of Hanoi" data-text="Three disks, seven moves.">
+              <span class="clip__pic"><img src="static/images/poster-hanoi-rollout-layout.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">6:12</span><i></i></span>
+              <span class="clip__title">Tower of Hanoi</span>
             </button>
-            <button type="button" class="clip"
-                  data-src="static/videos/single-arm-hanoi.mp4"
-                  data-poster="static/images/poster-single-arm-hanoi.jpg"
-                  data-title="One-arm Tower of Hanoi"
-                  data-text="One arm moves the tower to another peg.">
-              <img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="160" height="90">
-              <span class="clip__body">
-                <span class="clip__title">One-arm Tower of Hanoi</span>
-                <span class="clip__time">2:29</span>
-              </span>
+            <button type="button" class="clip" data-src="static/videos/single-arm-hanoi.mp4" data-poster="static/images/poster-single-arm-hanoi.jpg" data-title="One-arm Tower of Hanoi" data-text="One arm moves the tower to another peg.">
+              <span class="clip__pic"><img src="static/images/poster-single-arm-hanoi.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">2:29</span><i></i></span>
+              <span class="clip__title">One-arm Tower of Hanoi</span>
             </button>
-            <button type="button" class="clip"
-                  data-src="static/videos/towel-fold-live-drill.mp4"
-                  data-poster="static/images/poster-towel-fold-live-drill.jpg"
-                  data-title="Two-arm towel folding"
-                  data-text="The first fold is refused. The agent patches it and retries.">
-              <img src="static/images/poster-towel-fold-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-              <span class="clip__body">
-                <span class="clip__title">Towel folding</span>
-                <span class="clip__time">3:38</span>
-              </span>
+            <button type="button" class="clip" data-src="static/videos/towel-fold-live-drill.mp4" data-poster="static/images/poster-towel-fold-live-drill.jpg" data-title="Two-arm towel folding" data-text="The first fold is refused. The agent patches it and retries.">
+              <span class="clip__pic"><img src="static/images/poster-towel-fold-live-drill.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">3:38</span><i></i></span>
+              <span class="clip__title">Towel folding</span>
             </button>
-            <button type="button" class="clip"
-                  data-src="static/videos/whiteboard-erase-live-drill.mp4"
-                  data-poster="static/images/poster-whiteboard-erase-live-drill.jpg"
-                  data-title="One-arm whiteboard wiping"
-                  data-text="The program just fixed, on a fresh layout.">
-              <img src="static/images/poster-whiteboard-erase-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-              <span class="clip__body">
-                <span class="clip__title">Whiteboard wiping</span>
-                <span class="clip__time">1:25</span>
-              </span>
+            <button type="button" class="clip" data-src="static/videos/whiteboard-erase-live-drill.mp4" data-poster="static/images/poster-whiteboard-erase-live-drill.jpg" data-title="One-arm whiteboard wiping" data-text="The program just fixed, on a fresh layout.">
+              <span class="clip__pic"><img src="static/images/poster-whiteboard-erase-live-drill.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">1:25</span><i></i></span>
+              <span class="clip__title">Whiteboard wiping</span>
             </button>
-            <button type="button" class="clip"
-                  data-src="static/videos/pen-holder-live-drill.mp4"
-                  data-poster="static/images/poster-pen-holder-live-drill.jpg"
-                  data-title="Two-arm pen into holder"
-                  data-text="The left arm hands the pen to the right.">
-              <img src="static/images/poster-pen-holder-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-              <span class="clip__body">
-                <span class="clip__title">Pen into holder</span>
-                <span class="clip__time">1:46</span>
-              </span>
+            <button type="button" class="clip" data-src="static/videos/pen-holder-live-drill.mp4" data-poster="static/images/poster-pen-holder-live-drill.jpg" data-title="Two-arm pen into holder" data-text="The left arm hands the pen to the right.">
+              <span class="clip__pic"><img src="static/images/poster-pen-holder-live-drill.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">1:46</span><i></i></span>
+              <span class="clip__title">Pen into holder</span>
             </button>
-            <button type="button" class="clip"
-                    data-src="static/videos/tube-rack-live-drill.mp4"
-                    data-poster="static/images/poster-tube-rack-live-drill.jpg"
-                    data-title="Two-arm tubes into rack"
-                    data-text="Each arm seats a tube in the rack.">
-              <img src="static/images/poster-tube-rack-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-              <span class="clip__body">
-                <span class="clip__title">Tubes into rack</span>
-                <span class="clip__time">1:06</span>
-              </span>
+            <button type="button" class="clip" data-src="static/videos/tube-rack-live-drill.mp4" data-poster="static/images/poster-tube-rack-live-drill.jpg" data-title="Two-arm tubes into rack" data-text="Each arm seats a tube in the rack.">
+              <span class="clip__pic"><img src="static/images/poster-tube-rack-live-drill.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">1:06</span><i></i></span>
+              <span class="clip__title">Tubes into rack</span>
             </button>
-            <button type="button" class="clip"
-                    data-src="static/videos/cup-pour-live-drill.mp4"
-                    data-poster="static/images/poster-cup-pour-live-drill.jpg"
-                    data-title="Two-arm pouring water"
-                    data-text="The bottle slips, so the grasp is retried lower.">
-              <img src="static/images/poster-cup-pour-live-drill.jpg" alt="" loading="lazy" width="160" height="90">
-              <span class="clip__body">
-                <span class="clip__title">Pouring water</span>
-                <span class="clip__time">4:56</span>
-              </span>
+            <button type="button" class="clip" data-src="static/videos/cup-pour-live-drill.mp4" data-poster="static/images/poster-cup-pour-live-drill.jpg" data-title="Two-arm pouring water" data-text="The bottle slips, so the grasp is retried lower.">
+              <span class="clip__pic"><img src="static/images/poster-cup-pour-live-drill.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">4:56</span><i></i></span>
+              <span class="clip__title">Pouring water</span>
             </button>
           </div>
-        </nav>
-      </div>
 
-      <!-- Local retry: one real-robot run in three parts, folded until opened -->
-      <details class="retry" id="local-retry">
-        <summary class="retry__head">
-          <span class="retry__text">
-            <b class="retry__title">Local retry</b>
-            <span class="retry__say">A dropped ring restarts one step. A missed grasp is tried again in place.</span>
-          </span>
-        </summary>
-        <div class="retry__grid">
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg?v=2" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
-              <span class="rcard__tag">Failure</span>
-              <span class="rcard__badge">4×</span>
+          <!-- Local retry: one real-robot run in three parts, folded until opened -->
+          <details class="retry" id="local-retry">
+            <summary class="retry__head">
+              <span class="retry__text">
+                <b class="retry__title">Local retry</b>
+                <span class="retry__say">A dropped ring restarts one step. A missed grasp is tried again in place.</span>
+              </span>
+            </summary>
+            <div class="retry__grid">
+              <figure class="rcard">
+                <div class="rcard__media">
+                  <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-fail.jpg?v=2" src="static/videos/retry-real-fail.mp4" aria-label="Failure"></video>
+                  <span class="rcard__tag">Failure</span>
+                  <span class="rcard__badge">4×</span>
+                </div>
+              </figure>
+              <figure class="rcard">
+                <div class="rcard__media">
+                  <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg?v=2" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
+                  <span class="rcard__tag">Retry in place</span>
+                  <span class="rcard__badge">4×</span>
+                </div>
+              </figure>
+              <figure class="rcard">
+                <div class="rcard__media">
+                  <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg?v=2" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
+                  <span class="rcard__tag">Success</span>
+                  <span class="rcard__badge">4×</span>
+                </div>
+              </figure>
             </div>
-          </figure>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-retry.jpg?v=2" src="static/videos/retry-real-retry.mp4" aria-label="Retry in place"></video>
-              <span class="rcard__tag">Retry in place</span>
-              <span class="rcard__badge">4×</span>
-            </div>
-          </figure>
-          <figure class="rcard">
-            <div class="rcard__media">
-              <video muted loop playsinline preload="none" poster="static/images/poster-retry-real-success.jpg?v=2" src="static/videos/retry-real-success.mp4" aria-label="Success"></video>
-              <span class="rcard__tag">Success</span>
-              <span class="rcard__badge">4×</span>
-            </div>
-          </figure>
+          </details>
         </div>
-      </details>
-    </div>
-
-    <!-- Sharpa Dexterous hands: five clips outside the playlist, three on top and two below -->
-    <div class="robot dex" id="dexterous-hands">
-      <h3 class="robot__title">Sharpa Dexterous hands</h3>
-      <div class="dex__grid">
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-table-to-box-hand-types.jpg"
-                   src="static/videos/table-to-box-hand-types.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h4>Clearing the table</h4>
+        <div class="deck" hidden>
+          <div class="deck__head">
+            <h3 class="robot__title">Sharpa Dexterous hands</h3>
+            <p class="deck__clip"><b>Clearing the table</b> <span></span></p>
+          </div>
+          <div class="reel" role="group" aria-label="Sharpa Dexterous hands videos">
+            <button type="button" class="clip is-on" aria-current="true" data-src="static/videos/table-to-box-hand-types.mp4" data-poster="static/images/poster-table-to-box-hand-types.jpg" data-title="Clearing the table">
+              <span class="clip__pic"><img src="static/images/poster-table-to-box-hand-types.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">1:29</span><i></i></span>
+              <span class="clip__title">Clearing the table</span>
+            </button>
+            <button type="button" class="clip" data-src="static/videos/bottle-into-box-hand-change.mp4" data-poster="static/images/poster-bottle-into-box-hand-change.jpg" data-title="Changing hand type for a vertical bottle grasp">
+              <span class="clip__pic"><img src="static/images/poster-bottle-into-box-hand-change.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">2:17</span><i></i></span>
+              <span class="clip__title">Changing hand type</span>
+            </button>
+            <button type="button" class="clip" data-src="static/videos/cola-into-box-between-bottles.mp4" data-poster="static/images/poster-cola-into-box-between-bottles.jpg" data-title="Picking out the cola can without knocking over the bottles">
+              <span class="clip__pic"><img src="static/images/poster-cola-into-box-between-bottles.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">0:43</span><i></i></span>
+              <span class="clip__title">Picking out the cola can</span>
+            </button>
+            <button type="button" class="clip" data-src="static/videos/cola-into-box-replan.mp4" data-poster="static/images/poster-cola-into-box-replan.jpg" data-title="Adjusting the grasp and target to pick up the cola can">
+              <span class="clip__pic"><img src="static/images/poster-cola-into-box-replan.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">1:41</span><i></i></span>
+              <span class="clip__title">Adjusting the grasp</span>
+            </button>
+            <button type="button" class="clip" data-src="static/videos/small-into-box-over-budget.mp4" data-poster="static/images/poster-small-into-box-over-budget.jpg" data-title="Grasping small objects, with a failure case">
+              <span class="clip__pic"><img src="static/images/poster-small-into-box-over-budget.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">4:52</span><i></i></span>
+              <span class="clip__title">Small objects</span>
+            </button>
           </div>
         </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-2" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-bottle-into-box-hand-change.jpg"
-                   src="static/videos/bottle-into-box-hand-change.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h4>Changing hand type for a vertical bottle grasp</h4>
+        <div class="deck" hidden>
+          <div class="deck__head">
+            <h3 class="robot__title">Astribot</h3>
+            <p class="deck__clip"><b>Stacking the bowls</b> <span></span></p>
           </div>
-        </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-3" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-cola-into-box-between-bottles.jpg"
-                   src="static/videos/cola-into-box-between-bottles.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h4>Picking out the cola can without knocking over the bottles</h4>
-          </div>
-        </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-4" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-cola-into-box-replan.jpg"
-                   src="static/videos/cola-into-box-replan.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h4>Adjusting the grasp and target to pick up the cola can</h4>
-          </div>
-        </div>
-        <div class="dex__item">
-          <figure class="player">
-            <video id="dex-player-5" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-small-into-box-over-budget.jpg"
-                   src="static/videos/small-into-box-over-budget.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h4>Grasping small objects, with a failure case</h4>
+          <div class="reel" role="group" aria-label="Astribot videos">
+            <button type="button" class="clip is-on" aria-current="true" data-src="static/videos/astribot-stack-bowls.mp4" data-poster="static/images/poster-astribot-stack-bowls.jpg" data-title="Stacking the bowls">
+              <span class="clip__pic"><img src="static/images/poster-astribot-stack-bowls.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">0:55</span><i></i></span>
+              <span class="clip__title">Stacking the bowls</span>
+            </button>
+            <p class="coming" role="img" aria-label="More demos coming soon"><i class="coming__pulse"></i><span class="coming__text"><span style="--i:0">M</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">e</span><span style="--i:4">&nbsp;</span><span style="--i:5">d</span><span style="--i:6">e</span><span style="--i:7">m</span><span style="--i:8">o</span><span style="--i:9">s</span><span style="--i:10">&nbsp;</span><span style="--i:11">c</span><span style="--i:12">o</span><span style="--i:13">m</span><span style="--i:14">i</span><span style="--i:15">n</span><span style="--i:16">g</span><span style="--i:17">&nbsp;</span><span style="--i:18">s</span><span style="--i:19">o</span><span style="--i:20">o</span><span style="--i:21">n</span></span><span class="coming__dots"><i>.</i><i>.</i><i>.</i></span></p>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Astribot: Drill on the Astribot S1 (both arms; waist, head and base stay put), one clip outside the playlist -->
-    <div class="robot dex astribot" id="astribot">
-      <h3 class="robot__title">Astribot</h3>
-      <div class="dex__grid dex__grid--one">
-        <div class="dex__item">
-          <figure class="player">
-            <video id="astribot-player" controls playsinline muted preload="metadata"
-                   poster="static/images/poster-astribot-stack-bowls.jpg"
-                   src="static/videos/astribot-stack-bowls.mp4"></video>
-          </figure>
-          <div class="player__meta">
-            <h4>Stacking the bowls</h4>
-          </div>
-        </div>
-      </div>
-      <p class="coming" role="img" aria-label="More demos coming soon"><i class="coming__pulse"></i><span class="coming__text"><span style="--i:0">M</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">e</span><span style="--i:4">&nbsp;</span><span style="--i:5">d</span><span style="--i:6">e</span><span style="--i:7">m</span><span style="--i:8">o</span><span style="--i:9">s</span><span style="--i:10">&nbsp;</span><span style="--i:11">c</span><span style="--i:12">o</span><span style="--i:13">m</span><span style="--i:14">i</span><span style="--i:15">n</span><span style="--i:16">g</span><span style="--i:17">&nbsp;</span><span style="--i:18">s</span><span style="--i:19">o</span><span style="--i:20">o</span><span style="--i:21">n</span></span><span class="coming__dots"><i>.</i><i>.</i><i>.</i></span></p>
     </div>
 
     <!-- Real-robot experiments: the frozen programs, twenty trials each -->
@@ -575,7 +518,7 @@
               <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-dexjoco">DexJoCo <small>11 tasks</small></button>
             </div>
             <div class="vs__panel" id="by-robotwin" role="tabpanel" aria-label="RoboTwin 2.0, success rate by method" tabindex="0">
-              <ol class="vs__plot vs__plot--one" style="--n:10">
+              <ol class="vs__plot vs__plot--one" style="--n:9">
                 <li style="--i:0"><div><i style="--v:96.2"><b>96.2</b></i></div><span><a href="https://arxiv.org/abs/2609.25961">PatchWAM</a></span></li>
                 <li style="--i:1"><div><i style="--v:96.1"><b>96.1</b></i></div><span><a href="https://arxiv.org/abs/2604.27792">MotuBrain</a></span></li>
                 <li class="is-me" style="--i:2"><div><i class="is-drill" style="--v:95.8"><b>95.8</b></i></div><span>Drill<small>3 demos</small></span></li>
@@ -624,56 +567,56 @@
             <p class="vs__row vs__legend"><span><i></i>Prior SOTA</span><span><i class="is-drill"></i>Drill</span></p>
             <div class="vs__panel" role="region" aria-label="RoboTwin 2.0 by task: prior SOTA, then Drill" tabindex="0">
               <ol class="vs__plot vs__plot--dense vs__plot--long" style="--n:50">
-                <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Adjust Bottle</span><em>MotuBrain</em></li>
-                <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Beat Block Hammer</span><em>MotuBrain</em></li>
-                <li style="--i:2"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking RGB</span><em>MotuBrain</em></li>
-                <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking Size</span><em>MotuBrain</em></li>
-                <li style="--i:4"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Alarm Clock</span><em>MotuBrain</em></li>
-                <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Bell</span><em>MotuBrain</em></li>
-                <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Dump Bin Bigbin</span><em>MotuBrain</em></li>
-                <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Grab Roller</span><em>MotuBrain</em></li>
-                <li style="--i:8"><div><i style="--v:95"><b>95.0</b></i><i class="is-drill" style="--v:89"><b>89.0</b></i></div><span>Handover Block</span><em>MotuBrain</em></li>
-                <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Handover Mic</span><em>MotuBrain</em></li>
-                <li style="--i:10"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:87"><b>87.0</b></i></div><span>Hanging Mug</span><em>RAX</em></li>
-                <li style="--i:11"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Lift Pot</span><em>MotuBrain</em></li>
-                <li style="--i:12"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Can Pot</span><em>MotuBrain</em></li>
-                <li style="--i:13"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Pill Bottle Pad</span><em>MotuBrain</em></li>
-                <li style="--i:14"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Move Playing Card Away</span><em>MotuBrain</em></li>
-                <li style="--i:15"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Move Stapler Pad</span><em>RAX</em></li>
-                <li style="--i:16"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Open Laptop</span><em>AIM</em></li>
-                <li style="--i:17"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Open Microwave</span><em>MotuBrain</em></li>
-                <li class="is-win" style="--i:18"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Diverse Bottles</span><em>AIM</em></li>
-                <li style="--i:19"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Dual Bottles</span><em>MotuBrain</em></li>
-                <li style="--i:20"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:86"><b>86.0</b></i></div><span>Place A2B Left</span><em>MotuBrain</em></li>
-                <li style="--i:21"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Place A2B Right</span><em>SelfWAM</em></li>
-                <li style="--i:22"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Bread Basket</span><em>MotuBrain</em></li>
-                <li style="--i:23"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Bread Skillet</span><em>AIM</em></li>
-                <li style="--i:24"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Burger Fries</span><em>MotuBrain</em></li>
-                <li class="is-win" style="--i:25"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Can Basket</span><em>MotuBrain</em></li>
-                <li style="--i:26"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Cans Plastic Box</span><em>MotuBrain</em></li>
-                <li style="--i:27"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Container Plate</span><em>MotuBrain</em></li>
-                <li style="--i:28"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Dual Shoes</span><em>AIM</em></li>
-                <li style="--i:29"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Empty Cup</span><em>MotuBrain</em></li>
-                <li style="--i:30"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Fan</span><em>RAX</em></li>
-                <li class="is-win" style="--i:31"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Mouse Pad</span><em>RAX</em></li>
-                <li class="is-win" style="--i:32"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Object Basket</span><em>MotuBrain</em></li>
-                <li style="--i:33"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Object Scale</span><em>MotuBrain</em></li>
-                <li style="--i:34"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Object Stand</span><em>AIM</em></li>
-                <li style="--i:35"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Phone Stand</span><em>ImageWAM</em></li>
-                <li style="--i:36"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Shoe</span><em>SelfWAM</em></li>
-                <li style="--i:37"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Press Stapler</span><em>MotuBrain</em></li>
-                <li style="--i:38"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:90"><b>90.0</b></i></div><span>Put Bottles Dustbin</span><em>HoloBrain-0-QW</em></li>
-                <li class="is-win" style="--i:39"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Put Object Cabinet</span><em>MotuBrain</em></li>
-                <li style="--i:40"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:58"><b>58.0</b></i></div><span>Rotate QR Code</span><em>G0.5</em></li>
-                <li style="--i:41"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Scan Object</span><em>AIM</em></li>
-                <li style="--i:42"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Shake Bottle</span><em>MotuBrain</em></li>
-                <li style="--i:43"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Shake Bottle Horizontally</span><em>MotuBrain</em></li>
-                <li style="--i:44"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Stack Blocks Three</span><em>MotuBrain</em></li>
-                <li style="--i:45"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Blocks Two</span><em>MotuBrain</em></li>
-                <li style="--i:46"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Stack Bowls Three</span><em>AIM</em></li>
-                <li style="--i:47"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Bowls Two</span><em>RAX</em></li>
-                <li style="--i:48"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stamp Seal</span><em>AIM</em></li>
-                <li style="--i:49"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Turn Switch</span><em>AIM</em></li>
+                <li class="is-win" style="--i:0"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Diverse Bottles</span><em>AIM</em></li>
+                <li class="is-win" style="--i:1"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Mouse Pad</span><em>RAX</em></li>
+                <li class="is-win" style="--i:2"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Can Basket</span><em>MotuBrain</em></li>
+                <li class="is-win" style="--i:3"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Object Basket</span><em>MotuBrain</em></li>
+                <li class="is-win" style="--i:4"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Put Object Cabinet</span><em>MotuBrain</em></li>
+                <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking RGB</span><em>G0.5</em></li>
+                <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking Size</span><em>ImageWAM</em></li>
+                <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Alarm Clock</span><em>ImageWAM</em></li>
+                <li style="--i:8"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Bell</span><em>ImageWAM</em></li>
+                <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Dump Bin Bigbin</span><em>AIM</em></li>
+                <li style="--i:10"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Grab Roller</span><em>ImageWAM</em></li>
+                <li style="--i:11"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Handover Mic</span><em>ImageWAM</em></li>
+                <li style="--i:12"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Move Playing Card Away</span><em>SelfWAM</em></li>
+                <li style="--i:13"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Move Stapler Pad</span><em>RAX</em></li>
+                <li style="--i:14"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Open Laptop</span><em>AIM</em></li>
+                <li style="--i:15"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Dual Bottles</span><em>X-WAM</em></li>
+                <li style="--i:16"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Empty Cup</span><em>ImageWAM</em></li>
+                <li style="--i:17"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Fan</span><em>RAX</em></li>
+                <li style="--i:18"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Object Scale</span><em>MotuBrain</em></li>
+                <li style="--i:19"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Shoe</span><em>SelfWAM</em></li>
+                <li style="--i:20"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Press Stapler</span><em>ImageWAM</em></li>
+                <li style="--i:21"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Scan Object</span><em>AIM</em></li>
+                <li style="--i:22"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Blocks Two</span><em>ImageWAM</em></li>
+                <li style="--i:23"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Stack Bowls Three</span><em>AIM</em></li>
+                <li style="--i:24"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Bowls Two</span><em>RAX</em></li>
+                <li style="--i:25"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stamp Seal</span><em>AIM</em></li>
+                <li style="--i:26"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Turn Switch</span><em>AIM</em></li>
+                <li style="--i:27"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Adjust Bottle</span><em>SelfWAM</em></li>
+                <li style="--i:28"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Open Microwave</span><em>MotuBrain</em></li>
+                <li style="--i:29"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Cans Plastic Box</span><em>G0.5</em></li>
+                <li style="--i:30"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Container Plate</span><em>Fast-WAM</em></li>
+                <li style="--i:31"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Phone Stand</span><em>ImageWAM</em></li>
+                <li style="--i:32"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Shake Bottle</span><em>ImageWAM</em></li>
+                <li style="--i:33"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Beat Block Hammer</span><em>AIM</em></li>
+                <li style="--i:34"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Bread Skillet</span><em>AIM</em></li>
+                <li style="--i:35"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Burger Fries</span><em>ImageWAM</em></li>
+                <li style="--i:36"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Object Stand</span><em>AIM</em></li>
+                <li style="--i:37"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Shake Bottle Horizontally</span><em>ImageWAM</em></li>
+                <li style="--i:38"><div><i style="--v:95"><b>95.0</b></i><i class="is-drill" style="--v:89"><b>89.0</b></i></div><span>Handover Block</span><em>ImageWAM</em></li>
+                <li style="--i:39"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:87"><b>87.0</b></i></div><span>Hanging Mug</span><em>RAX</em></li>
+                <li style="--i:40"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Can Pot</span><em>MotuBrain</em></li>
+                <li style="--i:41"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Pill Bottle Pad</span><em>ImageWAM</em></li>
+                <li style="--i:42"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Lift Pot</span><em>ImageWAM</em></li>
+                <li style="--i:43"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Place A2B Right</span><em>SelfWAM</em></li>
+                <li style="--i:44"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:90"><b>90.0</b></i></div><span>Put Bottles Dustbin</span><em>HoloBrain-0</em></li>
+                <li style="--i:45"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Stack Blocks Three</span><em>G0.5</em></li>
+                <li style="--i:46"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Dual Shoes</span><em>AIM</em></li>
+                <li style="--i:47"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Bread Basket</span><em>MotuBrain</em></li>
+                <li style="--i:48"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:86"><b>86.0</b></i></div><span>Place A2B Left</span><em>SelfWAM</em></li>
+                <li style="--i:49"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:58"><b>58.0</b></i></div><span>Rotate QR Code</span><em>G0.5</em></li>
               </ol>
             </div>
           </div>
@@ -683,14 +626,14 @@
               <ol class="vs__plot vs__plot--dense" style="--n:11">
                 <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Mouse</span><em>RAX</em></li>
                 <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Unlock iPad</span><em>RAX</em></li>
-                <li style="--i:2"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:99.3"><b>99.3</b></i></div><span>Hanoi</span><em>RAX</em></li>
-                <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Pick Bucket</span><em>RAX</em></li>
-                <li style="--i:4"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>Fold Glasses</span><em>RAX</em></li>
-                <li style="--i:5"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:89.3"><b>89.3</b></i></div><span>Microwave Cook</span><em>RAX</em></li>
-                <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Hammer Nail</span><em>RAX</em></li>
-                <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span><em>RAX</em></li>
-                <li style="--i:8"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span><em>RAX</em></li>
-                <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Photo</span><em>RAX</em></li>
+                <li style="--i:2"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Hammer Nail</span><em>RAX</em></li>
+                <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:99.3"><b>99.3</b></i></div><span>Hanoi</span><em>RAX</em></li>
+                <li style="--i:4"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Pick Bucket</span><em>RAX</em></li>
+                <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Photo</span><em>RAX</em></li>
+                <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>Fold Glasses</span><em>RAX</em></li>
+                <li style="--i:7"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:89.3"><b>89.3</b></i></div><span>Microwave Cook</span><em>RAX</em></li>
+                <li style="--i:8"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span><em>RAX</em></li>
+                <li style="--i:9"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span><em>RAX</em></li>
                 <li style="--i:10"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span><em>RAX</em></li>
               </ol>
             </div>
@@ -772,7 +715,7 @@
     <details open>
       <summary>On this page</summary>
       <ul>
-        <li><a href="#demos">Real-robot demos</a>
+        <li><a href="#demos">Learned on real robots</a>
           <ul class="toc__sub">
             <li><a href="#dual-arm-piper">Dual-arm Piper</a></li>
             <li><a href="#dexterous-hands">Sharpa Dexterous hands</a></li>
@@ -935,7 +878,7 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=66010dbc"></script>
+<script src="static/js/main.js?v=047b2f63"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>
 </body>
 </html>

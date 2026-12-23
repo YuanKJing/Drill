@@ -182,41 +182,101 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .prose p + p { margin-top: .9em; }
 
 /* ── Real robot ── */
-.theater { --rail: clamp(15rem, 25vw, 20rem); --gap: clamp(16px, 2vw, 26px); --pp: clamp(10px, 1.3vw, 16px); }
-/* one title, then one part per robot under it (Dual-arm Piper, Sharpa Dexterous hands, Astribot): a smaller serif
-   subtitle each, the parts split by rules as wide as the text */
-.robot { margin-top: clamp(22px, 2.6vw, 32px); }
-.robot + .robot { margin-top: clamp(36px, 4vw, 52px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--rule); }
+.theater { --gap: clamp(16px, 2vw, 26px); --pp: clamp(10px, 1.3vw, 16px); }
+/* a part of a section: a smaller serif subtitle, split from the part above by a rule as wide as the text */
+.robot { margin-top: clamp(36px, 4vw, 52px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--rule); }
 .robot__title { font: 500 clamp(1.5rem, 2.2vw, 1.875rem)/1.1 var(--serif); letter-spacing: -.005em; }
-.demo-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
-.stage { margin-top: clamp(14px, 1.8vw, 20px); display: grid; grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--gap); align-items: start; padding: var(--pp); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
-.player { margin: 0; }
-.player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #10131f; border-radius: 12px; }
-.player__meta { margin-top: 14px; padding-inline: 2px; }
-.player__meta h4 { font-size: 1.1rem; text-wrap: balance; }
-.player__meta p { margin-top: 3px; font-size: .98rem; color: var(--mute); max-width: 44em; }
 
 .speed { display: inline-flex; flex: none; padding: 3px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; }
-.speed button { font: 600 .8rem/1 var(--mono); font-variant-numeric: tabular-nums; padding: .4em .85em; background: transparent; color: var(--mute); border: 0; border-radius: 999px; }
+.speed button { font: 600 .84rem/1 var(--sans); font-variant-numeric: tabular-nums; padding: .42em .85em; background: transparent; color: var(--mute); border: 0; border-radius: 999px; }
 .speed button:hover { color: var(--ink); }
 .speed button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(22, 26, 46, .16); }
 
-/* dexterous hands: five clips, three on top and two below (six columns: 2+2+2, 3+3); title and text under each clip */
-.dex__grid { --cg: clamp(16px, 2vw, 26px); margin-top: clamp(18px, 2.2vw, 26px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 40px) var(--cg); align-items: start; }
-.dex__item { grid-column: span 2; min-width: 0; }
-.dex__item:nth-child(n + 4) { grid-column: span 3; }
-.dex .player__meta { margin-top: 12px; }
-.dex .player__meta p { font-size: .93rem; line-height: 1.5; }
-.dex__grid--one .dex__item { grid-column: 2 / span 4; }   /* a single clip (Astribot): two thirds wide, centred */
-@media (max-width: 860px) {   /* two per row; an odd last clip keeps the same width, centred */
-  .dex__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dex__item, .dex__item:nth-child(n + 4) { grid-column: auto; }
-  .dex__item:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--cg) / 2); }
-  .dex__grid--one .dex__item:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
+/* the three robots share one stage. Every robot has a full-size panel, and only a window of it shows: the whole
+   panel when it is open, a narrow slit of a portrait loop when it is not. The window is cut by two nested frames,
+   .bot for its left edge and .bot__cut for its right edge, and .bot__body holds the picture still behind them; the
+   script sets where the panel is and how much is cut on each side (--x, --l, --r, in hundredths of the stage's width).
+   Only transforms move, so opening one while the other closes stays smooth and no video is ever resized.
+   Under 620px the same thing runs top to bottom (--y, --t, --b). */
+.bots { container: bots / inline-size; margin-top: clamp(20px, 2.4vw, 30px); --go: .9s cubic-bezier(.66, 0, .14, 1); }
+.bots__stage { position: relative; height: 42.075cqw; overflow: clip; }
+.bot, .bot__cut, .bot__body { position: absolute; top: 0; left: 0; width: 74.8cqw; height: 42.075cqw; will-change: transform; transition: transform .42s var(--ease); }
+.bot, .bot__cut { overflow: hidden; border-radius: 18px; }
+.bot { transform: translateX(calc((var(--x) + var(--l)) * 1cqw)); }
+.bot__cut { transform: translateX(calc((var(--l) + var(--r)) * -1cqw)); }
+.bot__body { transform: translateX(calc(var(--r) * 1cqw)); background: #10131f; }
+.is-moving .bot, .is-moving .bot__cut, .is-moving .bot__body { transition: transform var(--go); }
+.is-still .bot, .is-still .bot__cut, .is-still .bot__body, .is-still .bot__cover { transition: none; }
+.bot:focus { outline: none; }
+.bot__video { width: 100%; height: 100%; object-fit: cover; }
+.bot__cover { position: absolute; top: 0; left: 50%; width: 32.7cqw; max-width: none; height: 100%; object-fit: cover; transform: translateX(-50%) scale(var(--s)); transition: transform var(--go), opacity .36s; }
+.bot__open { position: absolute; inset: 0; width: 100%; padding: 0; color: #fff; background: linear-gradient(to top, rgba(13, 16, 32, .84), rgba(13, 16, 32, .3) 52%, rgba(13, 16, 32, .1)); border: 0; transition: opacity .36s; }
+.is-moving .bot__cover { transition: transform var(--go), opacity .36s .46s; }
+.is-moving .bot__open { transition: opacity .36s .46s; }
+.bot__name { position: absolute; left: 50%; bottom: 24px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font: 500 clamp(1.35rem, 2.9cqw, 1.95rem)/1 var(--serif); white-space: nowrap; }
+/* the same name lying down, for the three equal windows of the first moment */
+.bot__big { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); font: 500 clamp(1.35rem, 2.7cqw, 1.85rem)/1 var(--serif); white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.bot__name, .bot__big { text-shadow: 0 1px 14px rgba(13, 16, 32, .7); }
+.bot__name { transition: opacity .3s .5s; }
+.is-equal .bot__name { opacity: 0; }
+.is-equal .bot__big { opacity: 1; }
+.bot__go { position: absolute; left: 50%; top: 18px; width: 38px; height: 38px; margin-left: -19px; display: grid; place-items: center; border-radius: 50%; background: rgba(13, 16, 32, .42); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); transition: background-color .25s, color .25s, transform .35s var(--ease); }
+.bot__go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bot__open:hover .bot__go, .bot__open:focus-visible .bot__go { background: #fff; color: var(--ink); transform: scale(1.1); }
+.bot__open:focus-visible { outline: none; }
+.bot__open:focus-visible .bot__go { box-shadow: 0 0 0 3px var(--drill); }
+.bot.is-on .bot__cover { opacity: 0; visibility: hidden; transition: transform var(--go), opacity .34s .04s, visibility 0s .5s; }
+.bot.is-on .bot__open { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+
+/* under the stage: the robot's name, what is playing, and its clips. Seven to a row on every robot, so nothing below moves */
+.bots__decks { position: relative; margin-top: 18px; }
+.is-moving .bots__decks { overflow: clip; overflow-clip-margin: 8px; transition: height var(--go); }
+.bots .speed { position: absolute; top: 1px; right: 0; z-index: 1; }
+.deck__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; min-height: 36px; padding-right: 170px; }
+.deck__clip { font-size: 1.02rem; line-height: 1.45; color: var(--mute); }
+.deck__clip b { color: var(--ink); font-weight: 600; margin-right: .3em; }
+.reel { margin-top: 14px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.clip { display: block; min-width: 0; padding: 0; text-align: left; background: none; border: 0; }
+.clip__pic { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; transition: box-shadow .25s, transform .3s var(--ease); }
+.clip__pic img { width: 100%; height: 100%; object-fit: cover; }
+.clip__pic i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--grad); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.clip:hover .clip__pic { transform: translateY(-2px); box-shadow: 0 10px 18px -10px rgba(22, 26, 46, .5); }
+.clip.is-on .clip__pic { box-shadow: 0 0 0 2px var(--card), 0 0 0 4.5px var(--drill); }
+.clip__time { position: absolute; right: 6px; bottom: 8px; padding: .28em .5em; font: 600 .78rem/1 var(--sans); font-variant-numeric: tabular-nums; color: #fff; background: rgba(13, 16, 32, .76); border-radius: 5px; }
+.clip__title { display: block; margin-top: 10px; font-size: .93rem; font-weight: 600; line-height: 1.28; text-wrap: balance; transition: color .2s; }
+.clip:hover .clip__title, .clip.is-on .clip__title { color: var(--drill); }
+.reel .coming { grid-column: 2 / -1; align-self: center; justify-content: flex-start; margin: 0 0 0 18px; }
+.bots .retry { margin-top: 22px; }
+
+@container bots (max-width: 860px) {   /* the clips become one row to swipe */
+  .reel { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 148px; margin-inline: calc(var(--pad) * -1); padding: 6px var(--pad) 4px; overflow-x: auto; scroll-padding-inline: var(--pad); scroll-snap-type: x proximity; scrollbar-width: none; }
+  .reel::-webkit-scrollbar { display: none; }
+  .clip { scroll-snap-align: start; }
+  .reel .coming { grid-column: auto; }
 }
-@media (max-width: 600px) {
-  .dex__grid { grid-template-columns: minmax(0, 1fr); }
-  .dex__item:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
+@container bots (min-width: 621px) and (max-width: 800px) {   /* a lower stage: the name keeps clear of the arrows */
+  .bot__name { bottom: 16px; font-size: 1.2rem; }
+  .bot__go { top: 12px; width: 32px; height: 32px; margin-left: -16px; }
+}
+@container bots (max-width: 620px) {   /* phones: the windows are stacked, and open downwards */
+  .bots__stage { height: 90.25cqw; }
+  .bot, .bot__cut, .bot__body { width: 100cqw; height: 56.25cqw; }
+  .bot, .bot__cut { border-radius: 13px; }
+  .bot { transform: translateY(calc((var(--y) + var(--t)) * 1cqw)); }
+  .bot__cut { transform: translateY(calc((var(--t) + var(--b)) * -1cqw)); }
+  .bot__body { transform: translateY(calc(var(--b) * 1cqw)); }
+  .bot__cover { width: 100%; left: 0; transform: none; }
+  .bot__open { background: linear-gradient(to right, rgba(13, 16, 32, .82), rgba(13, 16, 32, .34) 60%, rgba(13, 16, 32, .2)); }
+  .bot__name { left: 18px; bottom: 50%; writing-mode: horizontal-tb; transform: translateY(50%); font-size: 1.35rem; }
+  .bot__big { display: none; }
+  .is-equal .bot__name { opacity: 1; }
+  .bot__go { left: auto; right: 13px; top: 50%; width: 34px; height: 34px; margin: -17px 0 0; }
+  .bot__go svg { transform: rotate(90deg); }
+  .deck__head { padding-right: 0; gap: 8px 22px; }
+  .deck__head .robot__title { width: 100%; }
+  .deck__clip b, .deck__clip span { display: block; }
+  .deck__clip b { min-height: 32px; padding-right: 133px; }   /* beside the speed control */
+  .bots .speed { top: 34px; }
 }
 
 /* "More demos coming soon": one wave runs through the letters, lifting and tinting each in turn, beside a
@@ -238,7 +298,7 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 @keyframes coming-ping { 0% { opacity: .55; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(3); } }
 @keyframes coming-dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
 
-/* local retry: a fold under the Piper player, three clips when open */
+/* local retry: a fold under the Piper clips, three clips when open */
 .retry { margin-top: var(--gap); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
 .retry__head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 20px; border-radius: 17px; cursor: pointer; list-style: none; }
 .retry__head::-webkit-details-marker { display: none; }
@@ -256,20 +316,6 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .rcard__badge { position: absolute; right: 9px; bottom: 9px; padding: .38em .6em; font: 600 .7rem/1 var(--mono); letter-spacing: .05em; color: #fff; background: rgba(16, 19, 31, .78); border-radius: 4px; }
 .rcard__soon { position: absolute; inset: 0; display: grid; place-items: center; font-size: .85rem; color: #8b92a6; }
 .rcard figcaption { margin-top: 10px; font-size: .93rem; line-height: 1.45; color: var(--mute); }
-
-/* playlist: white rows on the panel beside the player, the playing one outlined */
-.playlist { display: grid; gap: 14px; align-content: start; }
-.playlist__group { display: grid; gap: 8px; }
-.playlist__group + .playlist__group { border-top: 1px solid var(--rule); padding-top: 14px; }
-.clip { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 6px 10px 6px 6px; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; transition: border-color .2s, background-color .2s, transform .2s var(--ease), box-shadow .2s; }
-.clip:hover { border-color: #c5cce0; transform: translateY(-1px); box-shadow: 0 1px 2px rgba(22, 26, 46, .05), 0 8px 16px -10px rgba(22, 26, 46, .24); }
-.clip.is-on { border-color: var(--drill); background: color-mix(in srgb, var(--drill) 6%, #fff); }
-.clip img { display: block; width: 92px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
-.clip__body { display: grid; gap: 3px; min-width: 0; }
-.clip__title { font-size: .95rem; font-weight: 600; line-height: 1.28; }
-.clip.is-on .clip__title { color: var(--drill); }
-.clip__time { font: 500 .76rem/1 var(--mono); color: var(--mute); font-variant-numeric: tabular-nums; }
-
 
 /* ── Learned in simulation: the band; its two halves are at the end of this file ── */
 .simsec { padding-block: clamp(40px, 4.4vw, 64px); border-bottom: 1px solid var(--rule); }
@@ -414,8 +460,10 @@ td b { font-weight: 700; }
 .vs__plot--dense li:first-child span { margin-left: 0; }
 .vs__plot--dense li:last-child span { margin-right: 0; }
 .vs__plot em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.vs__tip { --arrow: 50%; position: absolute; z-index: 3; left: 0; top: 0; padding: .6em .95em; font-size: 1.02rem; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 30px -10px rgba(24, 32, 64, .28); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.vs__tip { --arrow: 50%; position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; padding: .5em .85em; font-size: 1.02rem; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 30px -10px rgba(24, 32, 64, .28); opacity: 0; pointer-events: none; transition: opacity .15s; }
 .vs__tip.is-on { opacity: 1; }
+.vs__tip img { width: 26px; height: 26px; object-fit: contain; border-radius: 5px; }
+.vs__tip img + span { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
 .vs__tip::after { content: ""; position: absolute; left: var(--arrow); bottom: -6px; width: 10px; height: 10px; margin-left: -5px; background: inherit; border: solid var(--rule); border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .motion .vs:not(.is-in) .vs__plot i { height: 0; }
 .motion .vs:not(.is-in) .vs__plot b { opacity: 0; }
@@ -538,13 +586,6 @@ td b { font-weight: 700; }
 .watch .zoom__close { background: #fff; color: var(--ink); }
 
 /* ── Smaller screens ── */
-@media (min-width: 861px) {   /* the speed buttons end where the video ends */
-  .demo-head { margin-right: calc(var(--rail) + var(--gap) + var(--pp) + 1px); }
-}
-@media (max-width: 860px) {
-  .stage { grid-template-columns: minmax(0, 1fr); }
-  .playlist__group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 12px; }
-}
 /* twelve authors: two rows of six while they fit, then one wrapping list, four a row */
 @media (max-width: 1000px) {
   .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; max-width: 640px; }
@@ -567,7 +608,6 @@ td b { font-weight: 700; }
 }
 @media (max-width: 600px) {
   .retry__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .playlist__group { grid-template-columns: minmax(0, 1fr); }
   .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
   .authors__row { display: contents; }
   .author { font-size: 1.08rem; }
