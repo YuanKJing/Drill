@@ -664,6 +664,17 @@
     recovSeen.observe(recov);
   } else if (recov) recov.classList.add('is-in');
 
+  /* ── Experiments, real-robot trials: each row's clip loads and plays only while the row is on screen ── */
+  if (!calm && 'IntersectionObserver' in window) {
+    var clipSeen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) { e.target.pause(); return; }
+        var p = e.target.play(); if (p) p.catch(function () {});
+      });
+    }, { threshold: 0.2 });
+    $$('.trials video').forEach(function (v) { clipSeen.observe(v); });
+  }
+
   /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
         both lists mark the section being read (the last one at the very bottom), and on wide
         screens "On this page" shows up once the film has scrolled away ── */

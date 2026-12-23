@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=0608d153">
+<link rel="stylesheet" href="static/css/style.css?v=839a63ed">
 </head>
 <body>
 
@@ -786,6 +786,7 @@
     <div class="embed" id="results">
       <div class="embed__tabs" role="tablist" aria-label="Results">
         <button type="button" class="embed__tab is-on" role="tab" aria-selected="true" aria-controls="recovery">Recovery</button>
+        <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="real-trials">Real robot</button>
         <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="benchmarks">Benchmarks</button>
         <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="practice">Practice speed</button>
         <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="hanoi-runs">Tower of Hanoi</button>
@@ -814,6 +815,31 @@
               <tr><th scope="row"><code>place_cans_plasticbox</code></th><td class="num">150</td><td><span class="bell" style="--a:88;--b:88.7"><i></i></span><span class="bell__n">88.0 <b>88.7</b></span></td><td class="num">2 / 1</td></tr>
               <tr><th scope="row">Other six tasks</th><td class="num">600</td><td><span class="bell" style="--a:96.3;--b:97"><i></i></span><span class="bell__n">96.3 <b>97.0</b></span></td><td class="num">4 / 0</td></tr>
               <tr><th scope="row">DexJoCo Hanoi7</th><td class="num">60</td><td><span class="bell" style="--a:36.7;--b:43.3"><i></i></span><span class="bell__n">36.7 <b>43.3</b></span></td><td class="num">4 / 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="embed__panel" id="real-trials" role="tabpanel" aria-labelledby="t-real" hidden>
+        <h3 id="t-real">Frozen programs on real robots, scenes randomized</h3>
+        <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-real">
+          <table class="trials" aria-labelledby="t-real">
+            <thead>
+              <tr><th scope="col" colspan="2">Task</th><th scope="col">20 trials</th><th scope="col" class="num">Success</th></tr>
+            </thead>
+            <tbody>
+              <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 40 26"><path d="M3 24h12M9 24v-6l-4-7 8-6M13 5l3-2M13 5l4 2M25 24h12M31 24v-6l4-7-8-6M27 5l-3-2M27 5l-4 2"/></svg>Dual-arm Piper</span></th></tr>
+              <tr class="is-full" style="--k:20;--r:0"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/hanoi.jpg" src="static/videos/trials/hanoi.mp4"></video></td><th scope="row">Long Tower of Hanoi, rearranged</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+              <tr style="--k:18;--r:1"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/towel.jpg" src="static/videos/trials/towel.mp4"></video></td><th scope="row">Towel folding</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>18</b><span>/20</span></td></tr>
+              <tr style="--k:19;--r:2"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/wipe.jpg" src="static/videos/trials/wipe.mp4"></video></td><th scope="row">Whiteboard wiping</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>19</b><span>/20</span></td></tr>
+              <tr style="--k:15;--r:3"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/pen.jpg" src="static/videos/trials/pen.mp4"></video></td><th scope="row">Pen into holder</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>15</b><span>/20</span></td></tr>
+            </tbody>
+            <tbody>
+              <tr class="trials__robot"><th scope="rowgroup" colspan="4"><span><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M8 24v-4L3.5 14.2a1.9 1.9 0 0 1 3-2.3L9 14.5V5a1.7 1.7 0 0 1 3.4 0v6V3.4a1.7 1.7 0 0 1 3.4 0V11V5a1.7 1.7 0 0 1 3.4 0v7V8.4a1.6 1.6 0 0 1 3.2 0V17c0 2.500-1.400 4-2.900 5v2"/></svg>Sharpa Dexterous hands</span></th></tr>
+              <tr class="is-full" style="--k:20;--r:4"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/table.jpg" src="static/videos/trials/table.mp4"></video></td><th scope="row">Clearing the table</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+              <tr class="is-full" style="--k:20;--r:5"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/bottle.jpg" src="static/videos/trials/bottle.mp4"></video></td><th scope="row">Grasping a bottle</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>20</b><span>/20</span></td></tr>
+              <tr style="--k:15;--r:6"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/cola.jpg" src="static/videos/trials/cola.mp4"></video></td><th scope="row">Taking the cola can, no bottle knocked over</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>15</b><span>/20</span></td></tr>
+              <tr style="--k:14;--r:7"><td class="trials__clip"><video muted loop playsinline preload="none" width="240" height="150" tabindex="-1" aria-hidden="true" poster="static/images/trials/pill.jpg" src="static/videos/trials/pill.mp4"></video></td><th scope="row">Grasping a pill bottle</th><td><i class="pips" aria-hidden="true"></i></td><td class="num"><b>14</b><span>/20</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1004,6 +1030,6 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=3417bdfd"></script>
+<script src="static/js/main.js?v=dab8e679"></script>
 </body>
 </html>

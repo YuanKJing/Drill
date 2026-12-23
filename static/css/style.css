@@ -397,8 +397,8 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 
 /* ── Results: one table at a time in an embedded panel, picked by the tabs along its top ── */
 .embed { margin-top: clamp(28px, 3.4vw, 40px); background: var(--card); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
-.embed__tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 14px; background: var(--tint); border-bottom: 1px solid var(--rule); }
-.embed__tab { padding: .5em .95em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--mute); background: none; border: 0; border-radius: 999px; transition: background-color .2s, color .2s, box-shadow .2s; }
+.embed__tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 10px 14px; background: var(--tint); border-bottom: 1px solid var(--rule); }
+.embed__tab { padding: .5em .72em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--mute); background: none; border: 0; border-radius: 999px; transition: background-color .2s, color .2s, box-shadow .2s; }
 .embed__tab:hover { color: var(--ink); }
 .embed__tab.is-on { color: var(--ink); background: var(--card); box-shadow: 0 1px 3px rgba(22, 26, 46, .14); }
 .embed__panel { padding: 22px 26px 16px; }
@@ -445,6 +445,24 @@ td b { font-weight: 700; }
 @property --grow { syntax: "<number>"; inherits: true; initial-value: 1; }
 .motion .recov:not(.is-in) .bell i { --grow: 0; }
 .motion .recov:not(.is-in) .bell__n b { opacity: 0; }
+/* real-robot trials: a looping clip of the task, then twenty dots, one per trial; the dots light up in turn each time the tab opens */
+.trials tbody + tbody .trials__robot th { padding-top: 26px; }
+.trials__robot th { padding-block: 16px 9px; border-bottom: 1px solid var(--ink); }
+.trials__robot span { display: flex; align-items: center; gap: 11px; font: 700 1.02rem/1.2 var(--tight); }
+.trials__robot svg { height: 22px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.trials tbody tr:not(.trials__robot) > * { padding-block: 8px; vertical-align: middle; }
+.trials .trials__clip { width: 120px; padding-right: 6px; }
+.trials video { display: block; width: 104px; max-width: none; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 8px; background: var(--tint); }
+.trials th[scope="row"] { font-weight: 600; white-space: normal; line-height: 1.35; text-wrap: balance; }
+.trials .num b { font: 700 1.5rem/1 var(--tight); letter-spacing: -.02em; }
+.trials .num span { margin-left: 2px; color: var(--mute); }
+.trials .is-full .num b { color: #0b8f80; }
+@property --lit { syntax: "<number>"; inherits: false; initial-value: 0; }
+.pips { --lit: var(--k); display: block; width: clamp(180px, 26vw, 340px); aspect-ratio: 20 / 1;
+  background: linear-gradient(#12b5a8 0 0) 0 0 / calc(var(--lit) * 5%) 100% no-repeat, #dde1ec;
+  -webkit-mask: radial-gradient(circle closest-side, #000 72%, transparent 78%) 0 0 / 5% 100%; mask: radial-gradient(circle closest-side, #000 72%, transparent 78%) 0 0 / 5% 100%; }
+.motion .pips { animation: pips calc(var(--k) * 45ms) linear calc(var(--r) * 70ms + 120ms) backwards; }
+@keyframes pips { from { --lit: 0; } }
 .refs li:target a { color: var(--drill); }
 @media (max-width: 700px) {
   .embed__tabs { padding: 8px; }
@@ -467,6 +485,12 @@ td b { font-weight: 700; }
   :is(#long-tasks, #benchmarks) tr > :first-child:not(.data__method) { padding-left: 0; }
   .embed__scroll .recov code { font-size: .68rem; }
   .data--big td { font-size: 1rem; }
+  .embed__scroll .trials { font-size: .86rem; }
+  .trials .trials__clip { width: 64px; }
+  .trials video { width: 60px; border-radius: 5px; }
+  .trials .pips { width: 80px; aspect-ratio: 5 / 1; -webkit-mask-size: 10% 50%; mask-size: 10% 50%;   /* two rows of ten */
+    background: linear-gradient(#12b5a8 0 0) 0 0 / clamp(0%, var(--lit) * 10%, 100%) 50% no-repeat, linear-gradient(#12b5a8 0 0) 0 100% / clamp(0%, (var(--lit) - 10) * 10%, 100%) 50% no-repeat, #dde1ec; }
+  .trials .num b { font-size: 1.25rem; }
 }
 
 /* References: one linked title per line, as on Fast-RUA */
