@@ -238,11 +238,6 @@
 .log__row.is-done { color: var(--ink); }
 .log__row.is-done span { opacity: 1; }
 
-.acts__paper { margin-top: 18px; font-size: .95rem; color: var(--mute); }
-.acts__paper .fig__zoom { display: inline; width: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--mute); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; cursor: zoom-in; }
-.acts__paper .fig__zoom img { display: none; }
-.acts__paper .fig__zoom:hover { color: var(--drill); }
-
 @keyframes acts-turn { to { --turn: 360deg; } }
 @keyframes acts-flow { to { stroke-dashoffset: -11; } }
 @keyframes acts-look { 0%, 20%, 100% { transform: none; } 35%, 55% { transform: translateX(-2px); } 70%, 88% { transform: translateX(2px); } }

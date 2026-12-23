@@ -20,8 +20,8 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=3654a73a">
-<link rel="stylesheet" href="static/css/method.css?v=34ff359f">
+<link rel="stylesheet" href="static/css/style.css?v=2944dabe">
+<link rel="stylesheet" href="static/css/method.css?v=acd7ecbd">
 </head>
 <body>
 
@@ -236,7 +236,7 @@
               <span class="clip__pic"><img src="static/images/poster-towel-fold-live-drill.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">3:38</span><i></i></span>
               <span class="clip__title">Towel folding</span>
             </button>
-            <button type="button" class="clip" data-src="static/videos/whiteboard-erase-live-drill.mp4" data-poster="static/images/poster-whiteboard-erase-live-drill.jpg" data-title="One-arm whiteboard wiping" data-text="The program just fixed, on a fresh layout.">
+            <button type="button" class="clip" data-src="static/videos/whiteboard-erase-live-drill.mp4" data-poster="static/images/poster-whiteboard-erase-live-drill.jpg" data-title="One-arm whiteboard wiping">
               <span class="clip__pic"><img src="static/images/poster-whiteboard-erase-live-drill.jpg" alt="" loading="lazy" width="320" height="180"><span class="clip__time">1:25</span><i></i></span>
               <span class="clip__title">Whiteboard wiping</span>
             </button>
@@ -301,10 +301,7 @@
     <!-- Real-robot experiments: the frozen programs, twenty trials each.
          Folded, only the first rows show and the rest fades out; the button opens the whole table ("Fold" in main.js) -->
     <div class="fold is-folded" id="real-trials">
-      <div class="fold__head">
-        <h3 class="robot__title" id="t-real">Real-robot experiments</h3>
-        <p>Frozen programs, scenes randomized.</p>
-      </div>
+      <h3 class="robot__title" id="t-real">Real-robot experiments</h3>
       <div class="embed" id="real-trials-table">
         <div class="embed__panel">
           <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-real">
@@ -438,34 +435,34 @@
           <button type="button" class="duo__thumb" data-src="static/videos/sim/result-cook.mp4" data-pos="50% 30%" data-rate="79.4" data-name="Cook and pack" data-full="Cook and pack"><img src="static/images/sim/result-cook.jpg" alt="" loading="lazy" width="640" height="360"></button>
         </div>
         <div class="duo__film" data-tab="robotwin" role="group" aria-label="Clips" hidden>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_dual_shoes.mp4" data-rate="92" data-name="Pack two shoes in the box" data-full="Pack two shoes in the box: 92% on 50 evaluation layouts"><img src="static/images/sim/place_dual_shoes.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/put_bottles_dustbin.mp4" data-rate="90" data-name="Throw the bottles away" data-full="Throw the bottles away: 90% on 50 evaluation layouts"><img src="static/images/sim/put_bottles_dustbin.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/hanging_mug.mp4" data-rate="92" data-name="Hang the mug" data-full="Hang the mug: 92% on 50 evaluation layouts"><img src="static/images/sim/hanging_mug.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/stack_bowls_three.mp4" data-rate="84" data-name="Stack three bowls" data-full="Stack three bowls: 84% on 50 evaluation layouts"><img src="static/images/sim/stack_bowls_three.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/blocks_ranking_rgb.mp4" data-rate="100" data-name="Order blocks red-green-blue" data-full="Order blocks red-green-blue: 100% on 50 evaluation layouts"><img src="static/images/sim/blocks_ranking_rgb.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/stack_blocks_three.mp4" data-rate="100" data-name="Stack three blocks" data-full="Stack three blocks: 100% on 50 evaluation layouts"><img src="static/images/sim/stack_blocks_three.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/blocks_ranking_size.mp4" data-rate="100" data-name="Order blocks by size" data-full="Order blocks by size: 100% on 50 evaluation layouts"><img src="static/images/sim/blocks_ranking_size.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_cans_plasticbox.mp4" data-rate="100" data-name="Put two cans in the box" data-full="Put two cans in the box: 100% on 50 evaluation layouts"><img src="static/images/sim/place_cans_plasticbox.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/handover_block.mp4" data-rate="62" data-name="Hand over the block" data-full="Hand over the block: 62% on 50 evaluation layouts"><img src="static/images/sim/handover_block.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_object_basket.mp4" data-rate="88" data-name="Put the object in the basket" data-full="Put the object in the basket: 88% on 50 evaluation layouts"><img src="static/images/sim/place_object_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/pick_dual_bottles.mp4" data-rate="100" data-name="Lift two bottles at once" data-full="Lift two bottles at once: 100% on 50 evaluation layouts"><img src="static/images/sim/pick_dual_bottles.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/beat_block_hammer.mp4" data-rate="94" data-name="Hit the block with a hammer" data-full="Hit the block with a hammer: 94% on 50 evaluation layouts"><img src="static/images/sim/beat_block_hammer.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/adjust_bottle.mp4" data-rate="96" data-name="Pick up the bottle upright" data-full="Pick up the bottle upright: 96% on 50 evaluation layouts"><img src="static/images/sim/adjust_bottle.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_container_plate.mp4" data-rate="90" data-name="Place the bowl on the plate" data-full="Place the bowl on the plate: 90% on 50 evaluation layouts"><img src="static/images/sim/place_container_plate.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_empty_cup.mp4" data-rate="100" data-name="Place the cup on the coaster" data-full="Place the cup on the coaster: 100% on 50 evaluation layouts"><img src="static/images/sim/place_empty_cup.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_a2b_left.mp4" data-rate="84" data-name="Place one object left of another" data-full="Place one object left of another: 84% on 50 evaluation layouts"><img src="static/images/sim/place_a2b_left.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_dual_shoes.mp4" data-rate="92" data-name="Pack two shoes in the box" data-full="Pack two shoes in the box: 92%"><img src="static/images/sim/place_dual_shoes.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/put_bottles_dustbin.mp4" data-rate="90" data-name="Throw the bottles away" data-full="Throw the bottles away: 90%"><img src="static/images/sim/put_bottles_dustbin.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/hanging_mug.mp4" data-rate="92" data-name="Hang the mug" data-full="Hang the mug: 92%"><img src="static/images/sim/hanging_mug.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/stack_bowls_three.mp4" data-rate="84" data-name="Stack three bowls" data-full="Stack three bowls: 84%"><img src="static/images/sim/stack_bowls_three.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/blocks_ranking_rgb.mp4" data-rate="100" data-name="Order blocks red-green-blue" data-full="Order blocks red-green-blue: 100%"><img src="static/images/sim/blocks_ranking_rgb.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/stack_blocks_three.mp4" data-rate="100" data-name="Stack three blocks" data-full="Stack three blocks: 100%"><img src="static/images/sim/stack_blocks_three.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/blocks_ranking_size.mp4" data-rate="100" data-name="Order blocks by size" data-full="Order blocks by size: 100%"><img src="static/images/sim/blocks_ranking_size.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_cans_plasticbox.mp4" data-rate="100" data-name="Put two cans in the box" data-full="Put two cans in the box: 100%"><img src="static/images/sim/place_cans_plasticbox.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/handover_block.mp4" data-rate="62" data-name="Hand over the block" data-full="Hand over the block: 62%"><img src="static/images/sim/handover_block.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_object_basket.mp4" data-rate="88" data-name="Put the object in the basket" data-full="Put the object in the basket: 88%"><img src="static/images/sim/place_object_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/pick_dual_bottles.mp4" data-rate="100" data-name="Lift two bottles at once" data-full="Lift two bottles at once: 100%"><img src="static/images/sim/pick_dual_bottles.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/beat_block_hammer.mp4" data-rate="94" data-name="Hit the block with a hammer" data-full="Hit the block with a hammer: 94%"><img src="static/images/sim/beat_block_hammer.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/adjust_bottle.mp4" data-rate="96" data-name="Pick up the bottle upright" data-full="Pick up the bottle upright: 96%"><img src="static/images/sim/adjust_bottle.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_container_plate.mp4" data-rate="90" data-name="Place the bowl on the plate" data-full="Place the bowl on the plate: 90%"><img src="static/images/sim/place_container_plate.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_empty_cup.mp4" data-rate="100" data-name="Place the cup on the coaster" data-full="Place the cup on the coaster: 100%"><img src="static/images/sim/place_empty_cup.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_a2b_left.mp4" data-rate="84" data-name="Place one object left of another" data-full="Place one object left of another: 84%"><img src="static/images/sim/place_a2b_left.jpg" alt="" loading="lazy" width="640" height="360"></button>
         </div>
         <div class="duo__film" data-tab="libero" role="group" aria-label="Clips" hidden>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen6_mug_microwave.mp4" data-rate="98" data-name="Mug into the microwave" data-full="Put the mug in the microwave and close it: 98% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen6_mug_microwave.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen4_bowl_drawer.mp4" data-rate="100" data-name="Bowl into the drawer" data-full="Put the bowl in the drawer and close it: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen4_bowl_drawer.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living6_mug_plate_pudding.mp4" data-rate="100" data-name="Mug on the plate, pudding beside" data-full="Put the mug on the plate and the pudding to its right: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living6_mug_plate_pudding.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen3_stove_moka.mp4" data-rate="100" data-name="Stove on, moka pot on it" data-full="Turn on the stove and put the moka pot on it: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen3_stove_moka.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen8_two_moka.mp4" data-rate="100" data-name="Both moka pots on the stove" data-full="Put both moka pots on the stove: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen8_two_moka.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living5_two_mugs_plates.mp4" data-rate="100" data-name="Two mugs on two plates" data-full="Put the white mug on the left plate and the yellow mug on the right plate: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living5_two_mugs_plates.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living1_soup_cheese_basket.mp4" data-rate="100" data-name="Soup and cheese in the basket" data-full="Put the soup and the cream cheese in the basket: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living1_soup_cheese_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living2_soup_sauce_basket.mp4" data-rate="100" data-name="Soup and sauce in the basket" data-full="Put the soup and the tomato sauce in the basket: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living2_soup_sauce_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living2_cheese_butter_basket.mp4" data-rate="100" data-name="Cheese and butter in the basket" data-full="Put the cream cheese and the butter in the basket: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living2_cheese_butter_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
-          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-study1_book_caddy.mp4" data-rate="100" data-name="Book into the caddy" data-full="Put the book in the back compartment of the caddy: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-study1_book_caddy.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen6_mug_microwave.mp4" data-rate="98" data-name="Mug into the microwave" data-full="Put the mug in the microwave and close it: 98%"><img src="static/images/sim/lb-kitchen6_mug_microwave.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen4_bowl_drawer.mp4" data-rate="100" data-name="Bowl into the drawer" data-full="Put the bowl in the drawer and close it: 100%"><img src="static/images/sim/lb-kitchen4_bowl_drawer.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living6_mug_plate_pudding.mp4" data-rate="100" data-name="Mug on the plate, pudding beside" data-full="Put the mug on the plate and the pudding to its right: 100%"><img src="static/images/sim/lb-living6_mug_plate_pudding.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen3_stove_moka.mp4" data-rate="100" data-name="Stove on, moka pot on it" data-full="Turn on the stove and put the moka pot on it: 100%"><img src="static/images/sim/lb-kitchen3_stove_moka.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen8_two_moka.mp4" data-rate="100" data-name="Both moka pots on the stove" data-full="Put both moka pots on the stove: 100%"><img src="static/images/sim/lb-kitchen8_two_moka.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living5_two_mugs_plates.mp4" data-rate="100" data-name="Two mugs on two plates" data-full="Put the white mug on the left plate and the yellow mug on the right plate: 100%"><img src="static/images/sim/lb-living5_two_mugs_plates.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living1_soup_cheese_basket.mp4" data-rate="100" data-name="Soup and cheese in the basket" data-full="Put the soup and the cream cheese in the basket: 100%"><img src="static/images/sim/lb-living1_soup_cheese_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living2_soup_sauce_basket.mp4" data-rate="100" data-name="Soup and sauce in the basket" data-full="Put the soup and the tomato sauce in the basket: 100%"><img src="static/images/sim/lb-living2_soup_sauce_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living2_cheese_butter_basket.mp4" data-rate="100" data-name="Cheese and butter in the basket" data-full="Put the cream cheese and the butter in the basket: 100%"><img src="static/images/sim/lb-living2_cheese_butter_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-study1_book_caddy.mp4" data-rate="100" data-name="Book into the caddy" data-full="Put the book in the back compartment of the caddy: 100%"><img src="static/images/sim/lb-study1_book_caddy.jpg" alt="" loading="lazy" width="640" height="360"></button>
         </div>
         </div>
         </div>
@@ -488,9 +485,9 @@
           </div>
           <div id="vs-overview" role="tabpanel" aria-label="Overview">
             <div class="vs__row vs__subs" role="tablist" aria-label="Benchmark">
-              <button type="button" class="vs__sub is-on" role="tab" aria-selected="true" aria-controls="by-robotwin">RoboTwin 2.0 <small>randomized</small></button>
+              <button type="button" class="vs__sub is-on" role="tab" aria-selected="true" aria-controls="by-robotwin">RoboTwin 2.0</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-libero">LIBERO-10</button>
-              <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-dexjoco">DexJoCo <small>11 tasks</small></button>
+              <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-dexjoco">DexJoCo</button>
             </div>
             <div class="vs__panel" id="by-robotwin" role="tabpanel" aria-label="RoboTwin 2.0, success rate by method" tabindex="0">
               <ol class="vs__plot vs__plot--one" style="--n:9">
@@ -617,7 +614,6 @@
       <div class="embed" id="learning-time">
         <div class="embed__panel" id="runs" aria-labelledby="t-runs">
           <h4 id="t-runs">Long tasks that Drill learns faster than RAX</h4>
-          <p class="ltime__lead">Hours from the first trial to the submitted program, on four DexJoCo tasks. Each bar is the mean of three learning runs.</p>
           <p class="ltime__legend" aria-hidden="true"><span><i class="is-drill"></i>Drill</span><span><i></i><a href="#ref-rax">RAX</a></span></p>
           <ol class="ltime" style="--max:17.2">
               <li>
@@ -745,11 +741,6 @@
       </div>
     </figure>
 
-    <p class="acts__paper">The paper's figures:
-      <button type="button" class="fig__zoom" data-zoom="static/images/fig1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1" height="1" hidden alt="Overview of Drill. From a few demos a coding agent writes spec.json, params.json and verify.py. When move 4 fails, a whole-run retry replays moves 1 to 3 and spends tokens; local drilling restarts from the last rest state; in-rollout recovery retries the missed grasp in place with no LLM call.">overview</button> ·
-      <button type="button" class="fig__zoom" data-zoom="static/images/fig2.webp?v=3"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1" height="1" hidden alt="Learning a task with Drill. Demos, task text and a template go to a coding agent, which tests its program through a practice service: one move costs a seventh of a unit, a whole rollout one unit. Photo strips show checked phases on a dexterous hand picking a can from between bottles, local drilling after the can tips and after a failed lift in DexJoCo, and in-rollout recovery on a bottle and in DexJoCo.">learning a task</button>
-    </p>
-
   </div>
 </section>
 
@@ -803,12 +794,7 @@
   </figure>
 </dialog>
 
-<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
-  <form method="dialog"><button class="zoom__close" aria-label="Close">Close</button></form>
-  <img id="zoom-img" alt="">
-</dialog>
-
-<script src="static/js/main.js?v=99c67fb7"></script>
+<script src="static/js/main.js?v=c7748414"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>
 </body>
 </html>

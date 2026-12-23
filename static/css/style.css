@@ -332,14 +332,6 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .strip span { height: 22px; border: 1.5px solid #cdd2e0; border-radius: 5px; }
 .strip .is-grasp { border-color: var(--retry); background: linear-gradient(90deg, transparent 0 34%, var(--retry) 34% 66%, transparent 66%); }
 
-/* ── Figures ── */
-.fig { margin-top: clamp(28px, 3.4vw, 40px); }
-.fig__zoom { display: block; width: 100%; padding: clamp(8px, 1.4vw, 18px); background: #fff; border: 1px solid var(--rule); border-radius: 16px; cursor: zoom-in; }
-.fig__zoom:hover { border-color: color-mix(in srgb, var(--drill) 45%, var(--rule)); }
-.fig__zoom img { width: 100%; height: auto; }
-.fig figcaption { margin-top: 14px; font-size: .95rem; line-height: 1.5; color: var(--mute); max-width: 52em; }
-.fig figcaption b { color: var(--ink); }
-
 /* ── Results: cards that hold the charts and the real-robot table ── */
 .embed { margin-top: clamp(28px, 3.4vw, 40px); background: var(--card); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
 .embed + .embed { margin-top: 20px; }
@@ -365,7 +357,6 @@ td b { font-weight: 700; }
 .vs__row { display: flex; flex-wrap: wrap; align-items: center; min-height: 34px; margin: 0 0 14px; }
 .vs__subs { gap: 4px; }
 .vs__sub { padding: .45em .85em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--mute); background: none; border: 0; border-radius: 999px; transition: background-color .2s, color .2s; }
-.vs__sub small { margin-left: .2em; font-size: .86em; font-weight: 400; }
 .vs__sub:hover { color: var(--ink); }
 .vs__sub.is-on { color: var(--drill); background: color-mix(in srgb, var(--drill) 10%, #fff); }
 .vs__legend + .vs__panel { --h: 240px; --head: 64px; }   /* room for the hover card */
@@ -437,8 +428,6 @@ td b { font-weight: 700; }
    --fade is how much of the card's lower end fades; opening takes it to 0 while the script grows the card */
 @property --fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .fold { --shut: 296px; margin-top: clamp(30px, 3.2vw, 42px); }
-.fold__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; }
-.fold__head p { font-size: 1.02rem; line-height: 1.45; color: var(--mute); }
 .fold .embed { margin-top: 14px; --fade: 0px; transition: --fade .6s var(--ease);
   -webkit-mask: linear-gradient(#000 calc(100% - var(--fade)), transparent calc(100% - var(--fade) * .08)); mask: linear-gradient(#000 calc(100% - var(--fade)), transparent calc(100% - var(--fade) * .08)); }
 .fold.is-folded .embed { height: var(--shut); --fade: 108px; }
@@ -467,7 +456,6 @@ td b { font-weight: 700; }
   .vs__legend + .vs__panel { --h: 172px; --head: 62px; }
   .vs__subs { gap: 0; }
   .vs__sub { padding: .42em .62em; font-size: .82rem; }
-  .vs__sub small { display: none; }
   .vs__panel.is-more { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 26px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 26px), transparent); }
   .vs__tabs { gap: 6px; }
   .vs__tab { padding: .5em .7em; font-size: .84rem; }
@@ -519,7 +507,6 @@ td b { font-weight: 700; }
 .zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 56px 20px 20px; border: 0; background: #fff; }
 .zoom[open] { display: grid; place-items: center; }
 .zoom::backdrop { background: #fff; }
-.zoom img { max-width: 100%; max-height: calc(100dvh - 76px); width: auto; height: auto; }
 .zoom__close { position: fixed; top: 12px; right: 16px; font-size: .95rem; font-weight: 700; padding: .55em 1.1em; background: var(--ink); color: #fff; border: 0; border-radius: 999px; }
 
 /* ── Large clip ── */
@@ -712,7 +699,6 @@ td b { font-weight: 700; }
 }
 
 /* ── Learning time: Drill and RAX side by side on the long DexJoCo tasks (one common scale, hours) ── */
-.ltime__lead { max-width: 46em; margin: -4px 0 14px; font-size: .98rem; line-height: 1.5; color: var(--mute); }
 .ltime__legend { display: flex; gap: 22px; margin: 0 0 6px; font-size: .95rem; font-weight: 600; line-height: 1.2; }
 .ltime__legend span { display: inline-flex; align-items: center; gap: 8px; }
 .ltime__legend i { width: 14px; height: 14px; border-radius: 4px; background: #dfe4f0; }

@@ -615,19 +615,6 @@
   })();
 
 
-  /* ── Figure zoom ── */
-  var zoom = $('#zoom'), zoomImg = $('#zoom-img');
-  $$('.fig__zoom').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (!zoom.showModal) { window.open(btn.dataset.zoom, '_blank'); return; }
-      var img = $('img', btn);
-      zoomImg.src = btn.dataset.zoom;
-      zoomImg.alt = img ? img.alt : '';
-      zoom.showModal();
-    });
-  });
-  if (zoom) zoom.addEventListener('click', function (e) { if (e.target === zoom || e.target === zoomImg) zoom.close(); });
-
   /* ── Large clip: "Enlarge" opens the clip on screen in a dialog, from the same moment ── */
   function openWatch(clip, time, done) {
     var watch = $('#watch'), vid = $('#watch-video');
