@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=2944dabe">
+<link rel="stylesheet" href="static/css/style.css?v=c174e67d">
 <link rel="stylesheet" href="static/css/method.css?v=acd7ecbd">
 </head>
 <body>
@@ -614,10 +614,10 @@
       <div class="embed" id="learning-time">
         <div class="embed__panel" id="runs" aria-labelledby="t-runs">
           <h4 id="t-runs">Long tasks that Drill learns faster than prior work</h4>
-          <p class="ltime__legend" aria-hidden="true"><span><i class="is-drill"></i>Drill</span><span><i></i>Prior work</span></p>
+          <div class="ltime__top"><p class="ltime__legend" aria-hidden="true"><span><i class="is-drill"></i>Drill</span><span><i></i>Prior work</span></p><button type="button" class="ltime__clock" aria-label="Play again" hidden><span></span><svg viewBox="0 0 32 32" aria-hidden="true"><g class="is-face"><circle cx="16" cy="16" r="11"/><path data-k="hr" d="M16 16V10.5"/><path data-k="min" d="M16 16V7.8"/></g><path class="is-again" d="M22.6 12.2A7.6 7.6 0 1 0 23.6 16M23 7.8V12.4H18.4"/></svg></button></div>
           <ol class="ltime" style="--max:17.2">
               <li>
-                <div class="ltime__task"><b>Tower of Hanoi</b><small>7 moves</small></div>
+                <div class="ltime__task"><svg class="ltime__scene" data-scene="hanoi" viewBox="0 0 84 56" aria-hidden="true"><rect x="1" y="50" width="82" height="4" rx="2" fill="#e2c79b"/><rect x="14.5" y="15" width="3" height="37" rx="1.5" fill="#cfa873"/><rect x="40.5" y="15" width="3" height="37" rx="1.5" fill="#cfa873"/><rect x="66.5" y="15" width="3" height="37" rx="1.5" fill="#cfa873"/><rect data-k="l" x="-12.5" y="-4.3" width="25.0" height="8.6" rx="2.4" fill="#2f7bf0" transform="translate(68 45.5)"/><rect data-k="m" x="-9.5" y="-4.3" width="19.0" height="8.6" rx="2.4" fill="#e5484d" transform="translate(68 36.5)"/><rect data-k="s" x="-6.5" y="-4.3" width="13.0" height="8.6" rx="2.4" fill="#f5b921" transform="translate(68 27.5)"/></svg><div><b>Tower of Hanoi</b><small>7 moves</small></div></div>
                 <div class="ltime__bars">
                   <span class="ltime__bar is-drill" style="--v:7.1" title="Drill: 7.1 hours, mean of three runs"><b>7.1 h</b></span>
                   <span class="ltime__bar" style="--v:17.2" title="Prior work (RAX): 17.2 hours, mean of three runs"><b>17.2 h</b></span>
@@ -626,7 +626,7 @@
                 <div class="ltime__score">success <br>53.9 vs 31.1%</div>
               </li>
               <li>
-                <div class="ltime__task"><b>Microwave Cook</b><small>4 stages</small></div>
+                <div class="ltime__task"><svg class="ltime__scene" data-scene="cook" viewBox="0 0 84 56" aria-hidden="true"><rect y="50" width="84" height="3" rx="1.5" fill="#dfe4f0"/><g transform="translate(4 12)"><rect width="56" height="38" rx="4" fill="#2b3046"/><rect data-k="led" x="43.5" y="6" width="9" height="5" rx="1.2" fill="#ffc14d"/><circle cx="48" cy="19" r="2.6" fill="#59617f"/><circle data-k="btn" cx="48" cy="28" r="2.6" fill="#59617f"/><rect data-k="cav" x="5" y="5" width="34" height="28" rx="2" fill="#ffe2a3"/><path d="M8.5 29.8H34" stroke="#b4bcd3" stroke-width="1.6" stroke-linecap="round"/></g><g data-k="food" transform="translate(24.5 36.6)"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="#f0a24a"/><rect x="-10.5" y="-2.2" width="21" height="4.4" rx="2.2" fill="#d9482f"/><path d="M-7 0q1.75-2.2 3.5 0t3.5 0 3.5 0 3.5 0" fill="none" stroke="#ffd75e" stroke-width="1.2" stroke-linecap="round"/></g><g transform="translate(4 12)"><g data-k="door" transform="matrix(1 0 0 1 5 5)"><path d="M2 0H32a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM4 4V24H27V4Z" fill="#171b2c" fill-rule="evenodd"/><rect data-k="glass" x="4" y="4" width="23" height="20" fill="#ffb02e" fill-opacity=".3"/><rect x="29.4" y="7" width="1.8" height="14" rx=".9" fill="#aab1c9"/></g></g></svg><div><b>Microwave Cook</b><small>4 stages</small></div></div>
                 <div class="ltime__bars">
                   <span class="ltime__bar is-drill" style="--v:1.7" title="Drill: 1.7 hours, mean of three runs"><b>1.7 h</b></span>
                   <span class="ltime__bar" style="--v:3.6" title="Prior work (RAX): 3.6 hours, mean of three runs"><b>3.6 h</b></span>
@@ -635,7 +635,7 @@
                 <div class="ltime__score">success <br>93.9 vs 96.7%</div>
               </li>
               <li>
-                <div class="ltime__task"><b>Cook Pack</b><small>6 stages</small></div>
+                <div class="ltime__task"><svg class="ltime__scene" data-scene="pack" viewBox="0 0 84 56" aria-hidden="true"><rect y="50" width="84" height="3" rx="1.5" fill="#dfe4f0"/><g transform="translate(1 25) scale(.66)"><rect width="56" height="38" rx="4" fill="#2b3046"/><rect data-k="led" x="43.5" y="6" width="9" height="5" rx="1.2" fill="#ffc14d"/><circle cx="48" cy="19" r="2.6" fill="#59617f"/><circle data-k="btn" cx="48" cy="28" r="2.6" fill="#59617f"/><rect data-k="cav" x="5" y="5" width="34" height="28" rx="2" fill="#ffe2a3"/><path d="M8.5 29.8H34" stroke="#b4bcd3" stroke-width="1.6" stroke-linecap="round"/></g><g data-k="food" transform="translate(14.5 41.2) scale(.62)"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="#f0a24a"/><rect x="-10.5" y="-2.2" width="21" height="4.4" rx="2.2" fill="#d9482f"/><path d="M-7 0q1.75-2.2 3.5 0t3.5 0 3.5 0 3.5 0" fill="none" stroke="#ffd75e" stroke-width="1.2" stroke-linecap="round"/></g><g transform="translate(1 25) scale(.66)"><g data-k="door" transform="matrix(1 0 0 1 5 5)"><path d="M2 0H32a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM4 4V24H27V4Z" fill="#171b2c" fill-rule="evenodd"/><rect data-k="glass" x="4" y="4" width="23" height="20" fill="#ffb02e" fill-opacity=".3"/><rect x="29.4" y="7" width="1.8" height="14" rx=".9" fill="#aab1c9"/></g></g><ellipse data-k="shade" cx="70" cy="51.5" rx="9" ry="1.6" fill="#b8c0d6"/><g data-k="lift" transform="translate(0 -5)"><path d="M61 37C61 25 79 25 79 37" fill="none" stroke="#b93237" stroke-width="2"/><g data-k="milk" transform="translate(70 36.5)"><path d="M-3.6 -3.5L-1.8 -7H1.8L3.6 -3.5V5.5H-3.6Z" fill="#fff" stroke="#8f98b3" stroke-width=".9" stroke-linejoin="round"/><path d="M-3.6 -3.5L-1.8 -7H1.8L3.6 -3.5Z" fill="#2f7bf0"/><path d="M-3.6 -.5H3.6V2.5H-3.6Z" fill="#2f7bf0"/></g><path d="M57.5 37H82.5L80 48.5a2 2 0 0 1-2 1.5H62a2 2 0 0 1-2-1.5Z" fill="#e5484d"/><path d="M64.5 40.5V46.5M68.2 40.5V46.5M71.8 40.5V46.5M75.5 40.5V46.5" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></g></svg><div><b>Cook Pack</b><small>6 stages</small></div></div>
                 <div class="ltime__bars">
                   <span class="ltime__bar is-drill" style="--v:2.9" title="Drill: 2.9 hours, mean of three runs"><b>2.9 h</b></span>
                   <span class="ltime__bar" style="--v:5.8" title="Prior work (RAX): 5.8 hours, mean of three runs"><b>5.8 h</b></span>
@@ -644,7 +644,7 @@
                 <div class="ltime__score">success <br>79.4 vs 89.4%</div>
               </li>
               <li>
-                <div class="ltime__task"><b>Block Stacking</b><small>6 layers</small></div>
+                <div class="ltime__task"><svg class="ltime__scene" data-scene="stack" viewBox="0 0 84 56" aria-hidden="true"><rect y="50" width="84" height="3" rx="1.5" fill="#dfe4f0"/><rect data-k="c0" x="-4" y="-4" width="8" height="8" rx="1.5" fill="#e5484d" transform="translate(43 46)"/><rect data-k="c1" x="-4" y="-4" width="8" height="8" rx="1.5" fill="#f28a2e" transform="translate(43 38)"/><rect data-k="c2" x="-4" y="-4" width="8" height="8" rx="1.5" fill="#f5c421" transform="translate(43 30)"/><rect data-k="c3" x="-4" y="-4" width="8" height="8" rx="1.5" fill="#2fae5f" transform="translate(43 22)"/><rect data-k="c4" x="-4" y="-4" width="8" height="8" rx="1.5" fill="#2f7bf0" transform="translate(43 14)"/><rect data-k="c5" x="-4" y="-4" width="8" height="8" rx="1.5" fill="#9a4be0" transform="translate(43 6)"/></svg><div><b>Block Stacking</b><small>6 layers</small></div></div>
                 <div class="ltime__bars">
                   <span class="ltime__bar is-drill" style="--v:2.1" title="Drill: 2.1 hours, mean of three runs"><b>2.1 h</b></span>
                   <span class="ltime__bar" style="--v:3.6" title="Prior work (RAX): 3.6 hours, mean of three runs"><b>3.6 h</b></span>
@@ -795,6 +795,7 @@
 </dialog>
 
 <script src="static/js/main.js?v=c7748414"></script>
+<script src="static/js/race.js?v=87c170ad"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>
 </body>
 </html>
