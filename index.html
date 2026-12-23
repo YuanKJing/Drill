@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=37e8a9c3">
+<link rel="stylesheet" href="static/css/style.css?v=d4d71371">
 <link rel="stylesheet" href="static/css/method.css?v=64e1a5a8">
 </head>
 <body>
@@ -909,6 +909,108 @@
             </tbody>
           </table>
         </div>
+        <!-- vs: per-task scores, RAX and Drill -->
+        <div class="vs" id="vs">
+          <h3 id="t-vs">Success rate by task (%)</h3>
+          <div class="vs__tabs" role="tablist" aria-label="Benchmark">
+            <button type="button" class="vs__tab is-on" role="tab" aria-selected="true" aria-controls="vs-all">Overview</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-robotwin">RoboTwin 2.0</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-libero">LIBERO-10</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo</button>
+          </div>
+          <p class="vs__legend"><span><i></i>RAX</span><span><i class="is-drill"></i>Drill</span></p>
+          <div class="vs__panel" id="vs-all" role="tabpanel" aria-label="Overview: RAX, then Drill" tabindex="0">
+            <ol class="vs__plot" style="--n:3">
+              <li class="is-win" style="--i:0"><div><i style="--v:94.1"><b>94.1</b></i><i class="is-drill" style="--v:95.8"><b>95.8</b></i></div><span>RoboTwin 2.0</span></li>
+              <li class="is-win" style="--i:1"><div><i style="--v:97.3"><b>97.3</b></i><i class="is-drill" style="--v:97.5"><b>97.5</b></i></div><span>LIBERO-10</span></li>
+              <li style="--i:2"><div><i style="--v:96.7"><b>96.7</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>DexJoCo</span></li>
+            </ol>
+          </div>
+          <div class="vs__panel" id="vs-robotwin" role="tabpanel" aria-label="RoboTwin 2.0: RAX, then Drill" tabindex="0" hidden>
+            <ol class="vs__plot vs__plot--dense vs__plot--long" style="--n:50">
+              <li class="is-win" style="--i:0"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Adjust Bottle</span></li>
+              <li style="--i:1"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Beat Block Hammer</span></li>
+              <li class="is-win" style="--i:2"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking RGB</span></li>
+              <li class="is-win" style="--i:3"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Blocks Ranking Size</span></li>
+              <li style="--i:4"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Alarm Clock</span></li>
+              <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Bell</span></li>
+              <li class="is-win" style="--i:6"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Dump Bin Bigbin</span></li>
+              <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Grab Roller</span></li>
+              <li class="is-win" style="--i:8"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:89"><b>89.0</b></i></div><span>Handover Block</span></li>
+              <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Handover Mic</span></li>
+              <li style="--i:10"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:87"><b>87.0</b></i></div><span>Hanging Mug</span></li>
+              <li style="--i:11"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Lift Pot</span></li>
+              <li style="--i:12"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Can Pot</span></li>
+              <li style="--i:13"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Move Pill Bottle Pad</span></li>
+              <li class="is-win" style="--i:14"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Move Playing Card Away</span></li>
+              <li style="--i:15"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Move Stapler Pad</span></li>
+              <li style="--i:16"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Open Laptop</span></li>
+              <li style="--i:17"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Open Microwave</span></li>
+              <li class="is-win" style="--i:18"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Diverse Bottles</span></li>
+              <li class="is-win" style="--i:19"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Pick Dual Bottles</span></li>
+              <li style="--i:20"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:86"><b>86.0</b></i></div><span>Place A2B Left</span></li>
+              <li style="--i:21"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Place A2B Right</span></li>
+              <li style="--i:22"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Bread Basket</span></li>
+              <li class="is-win" style="--i:23"><div><i style="--v:82"><b>82.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Bread Skillet</span></li>
+              <li style="--i:24"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Burger Fries</span></li>
+              <li class="is-win" style="--i:25"><div><i style="--v:88"><b>88.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Can Basket</span></li>
+              <li class="is-win" style="--i:26"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Cans Plastic Box</span></li>
+              <li class="is-win" style="--i:27"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Container Plate</span></li>
+              <li class="is-win" style="--i:28"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:88"><b>88.0</b></i></div><span>Place Dual Shoes</span></li>
+              <li style="--i:29"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Empty Cup</span></li>
+              <li style="--i:30"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Fan</span></li>
+              <li class="is-win" style="--i:31"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Mouse Pad</span></li>
+              <li class="is-win" style="--i:32"><div><i style="--v:81"><b>81.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Place Object Basket</span></li>
+              <li class="is-win" style="--i:33"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Object Scale</span></li>
+              <li style="--i:34"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Place Object Stand</span></li>
+              <li style="--i:35"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Place Phone Stand</span></li>
+              <li style="--i:36"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Place Shoe</span></li>
+              <li class="is-win" style="--i:37"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Press Stapler</span></li>
+              <li class="is-win" style="--i:38"><div><i style="--v:78.7"><b>78.7</b></i><i class="is-drill" style="--v:90"><b>90.0</b></i></div><span>Put Bottles Dustbin</span></li>
+              <li class="is-win" style="--i:39"><div><i style="--v:91"><b>91.0</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Put Object Cabinet</span></li>
+              <li style="--i:40"><div><i style="--v:64"><b>64.0</b></i><i class="is-drill" style="--v:58"><b>58.0</b></i></div><span>Rotate QR Code</span></li>
+              <li style="--i:41"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Scan Object</span></li>
+              <li style="--i:42"><div><i style="--v:98"><b>98.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Shake Bottle</span></li>
+              <li style="--i:43"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:96"><b>96.0</b></i></div><span>Shake Bottle Horizontally</span></li>
+              <li style="--i:44"><div><i style="--v:92"><b>92.0</b></i><i class="is-drill" style="--v:92"><b>92.0</b></i></div><span>Stack Blocks Three</span></li>
+              <li style="--i:45"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Blocks Two</span></li>
+              <li class="is-win" style="--i:46"><div><i style="--v:87"><b>87.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Stack Bowls Three</span></li>
+              <li style="--i:47"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stack Bowls Two</span></li>
+              <li style="--i:48"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Stamp Seal</span></li>
+              <li class="is-win" style="--i:49"><div><i style="--v:94"><b>94.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Turn Switch</span></li>
+            </ol>
+          </div>
+          <div class="vs__panel" id="vs-libero" role="tabpanel" aria-label="LIBERO-10: RAX, then Drill" tabindex="0" hidden>
+            <ol class="vs__plot vs__plot--dense" style="--n:10">
+              <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Moka pot on stove</span></li>
+              <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:86"><b>86.0</b></i></div><span>Bowl in drawer</span></li>
+              <li class="is-win" style="--i:2"><div><i style="--v:90"><b>90.0</b></i><i class="is-drill" style="--v:97"><b>97.0</b></i></div><span>Mug in microwave</span></li>
+              <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Two moka pots</span></li>
+              <li class="is-win" style="--i:4"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Soup and cheese</span></li>
+              <li class="is-win" style="--i:5"><div><i style="--v:93"><b>93.0</b></i><i class="is-drill" style="--v:95"><b>95.0</b></i></div><span>Cheese and butter</span></li>
+              <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Soup and sauce</span></li>
+              <li class="is-win" style="--i:7"><div><i style="--v:95"><b>95.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Mugs on two plates</span></li>
+              <li style="--i:8"><div><i style="--v:99"><b>99.0</b></i><i class="is-drill" style="--v:99"><b>99.0</b></i></div><span>Mug and pudding</span></li>
+              <li class="is-win" style="--i:9"><div><i style="--v:97"><b>97.0</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Book in caddy</span></li>
+            </ol>
+          </div>
+          <div class="vs__panel" id="vs-dexjoco" role="tabpanel" aria-label="DexJoCo: RAX, then Drill" tabindex="0" hidden>
+            <ol class="vs__plot vs__plot--dense" style="--n:11">
+              <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Mouse</span></li>
+              <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Unlock iPad</span></li>
+              <li style="--i:2"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:99.3"><b>99.3</b></i></div><span>Hanoi</span></li>
+              <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Pick Bucket</span></li>
+              <li style="--i:4"><div><i style="--v:93.3"><b>93.3</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>Fold Glasses</span></li>
+              <li style="--i:5"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:89.3"><b>89.3</b></i></div><span>Microwave Cook</span></li>
+              <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Hammer Nail</span></li>
+              <li style="--i:7"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span></li>
+              <li style="--i:8"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span></li>
+              <li style="--i:9"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Photo</span></li>
+              <li style="--i:10"><div><i style="--v:72"><b>72.0</b></i><i class="is-drill" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span></li>
+            </ol>
+          </div>
+        </div>
+        <!-- /vs -->
         <h3 id="t-runs">Our learning runs on four benchmarks</h3>
         <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-runs">
           <table class="data data--runs" aria-labelledby="t-runs">
@@ -1060,7 +1162,7 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=dab8e679"></script>
+<script src="static/js/main.js?v=525b1ee7"></script>
 <script src="static/js/method.js?v=a3774ef1"></script>
 </body>
 </html>

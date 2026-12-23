@@ -653,6 +653,33 @@
     addEventListener('hashchange', fromHash); fromHash();
   })();
 
+  /* ── Experiments, success by task: one benchmark at a time; the bars grow when the chart is first seen
+        and again for each tab, and a wide chart fades at the right while there is more to scroll to ── */
+  (function () {
+    var box = $('#vs');
+    if (!box) return;
+    var tabs = $$('.vs__tab', box), panels = $$('.vs__panel', box);
+    var more = function (p) { p.classList.toggle('is-more', p.scrollWidth - p.clientWidth - p.scrollLeft > 4); };
+    var grow = function () {
+      box.classList.add('is-still'); box.classList.remove('is-in');
+      void box.offsetWidth;
+      box.classList.remove('is-still'); void box.offsetWidth; box.classList.add('is-in');
+    };
+    tabs.forEach(function (b, k) {
+      b.addEventListener('click', function () {
+        tabs.forEach(function (x, j) { x.classList.toggle('is-on', j === k); x.setAttribute('aria-selected', String(j === k)); panels[j].hidden = j !== k; });
+        panels[k].scrollLeft = 0; more(panels[k]); grow();
+      });
+    });
+    panels.forEach(function (p) { p.addEventListener('scroll', function () { more(p); }, { passive: true }); });
+    addEventListener('resize', function () { panels.forEach(more); });
+    if (calm || !('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+    var seen = new IntersectionObserver(function (en) {
+      if (en.some(function (e) { return e.isIntersecting; })) { box.classList.add('is-in'); seen.disconnect(); }
+    }, { threshold: 0.35 });
+    seen.observe(box);
+  })();
+
   /* ── Experiments, recovery off and on: each line runs from its "off" value to its "on" value, row after row,
         the first time the table is on screen ── */
   var recov = $('.recov');
