@@ -417,22 +417,24 @@ td b { font-weight: 700; }
 .data tr > :first-child { text-align: left; }
 .data tbody th:first-child { font-weight: 600; }
 .data--big td { font-size: 1.12rem; }
-/* one ranked list per benchmark, side by side; every bar runs from 0 to 100 */
-.boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; align-items: start; margin-bottom: 34px; }
+/* one ranked list per benchmark, side by side; each bar sits under its method and runs from 0 to 100 */
+.boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; align-items: start; margin-bottom: 34px; }
+@media (max-width: 760px) { .boards { grid-template-columns: minmax(0, 1fr); } }
 .board caption { padding-bottom: 7px; font-weight: 600; text-align: left; border-bottom: 1px solid var(--ink); }
 .board thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .board tbody tr { border-bottom: 0; }
 .board tbody tr:first-child > * { padding-top: 11px; }
-.board tbody th, .board tbody td { padding: 5px 0; line-height: 1.4; }
+.board tbody th, .board tbody td { padding: 5px 0; line-height: 1.4; vertical-align: middle; }
 .board a { color: inherit; text-decoration-line: none; }
 .board a:hover { text-decoration-line: underline; }
 .board sub { font-size: .72em; line-height: 0; }
 .board th span { margin-left: .3em; color: var(--mute); }
-.board td { width: 48%; text-align: right; }
-.board td i { float: left; width: calc((100% - 3.4em) * var(--v) / 100); height: 8px; margin-top: .42em; border-radius: 2px; background: #c3cadb; transform-origin: left; }
+.board tbody th { white-space: nowrap; }
+.board td { width: 3.5em; text-align: right; }
+.board th i { display: block; width: calc(100% * var(--v) / 100); height: 5px; margin-top: 3px; border-radius: 2px; background: #c3cadb; transform-origin: left; }
 .board .is-drill th { font-weight: 700; color: var(--drill); }
-.board .is-drill td i { background: var(--drill); }
-.motion .board td i { animation: board .7s var(--ease) backwards; }
+.board .is-drill th i { background: var(--drill); }
+.motion .board th i { animation: board .7s var(--ease) backwards; }
 @keyframes board { from { transform: scaleX(0); } }
 .data--runs .grp { padding-left: 22px; }
 .data--runs thead tr:first-child .grp { text-align: right; border-bottom: 0; padding-bottom: 2px; }
@@ -485,7 +487,6 @@ td b { font-weight: 700; }
   .embed__scroll th, .embed__scroll td { padding-inline: 4px; }
   .embed__scroll tr > :first-child { padding-left: 0; }
   .recov tr > :nth-child(2), .data--runs .is-wide { display: none; }
-  .boards { grid-template-columns: minmax(0, 1fr); }
   .board { font-size: .88rem; }
   #benchmarks .data { font-size: .76rem; }
   #benchmarks .data thead th { font-size: .72rem; }
