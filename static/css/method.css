@@ -9,7 +9,7 @@
 .manim__replay { flex: none; font: 600 .82rem/1 var(--sans); color: var(--mute); background: var(--tint); border: 0; border-radius: 999px; padding: .55em 1em; }
 .manim__replay:hover { color: var(--drill); }
 .manim__note { min-height: 3.1em; margin-top: clamp(14px, 2vw, 20px); font-size: .98rem; line-height: 1.5; color: var(--ink); }
-.manim__note span { display: inline; transition: opacity .35s var(--ease); }
+.manim__note span { display: inline; transition: opacity .2s var(--ease); }
 .manim__note.is-swap span { opacity: 0; }
 .manim figcaption { margin-top: 14px; font-size: .95rem; line-height: 1.5; color: var(--mute); max-width: 52em; }
 .manim figcaption b { color: var(--ink); }
@@ -107,7 +107,7 @@
 .mf__track li.is-again.is-ok { color: #3c4257; }
 .mf__track li.is-fail { color: #fff; box-shadow: none; animation: mf-shake .4s; }
 .mf__track li.is-fail > i { transform: scaleX(1); background: #e5484d; }
-.mf__track li.is-wipe > i { transform: scaleX(0); transform-origin: right; transition: transform .28s var(--ease); }
+.mf__track li.is-wipe > i { transform: scaleX(0); transform-origin: right; transition: transform .22s var(--ease); }
 .mf__track li.is-wipe { color: var(--mute); }
 .mf__track li.is-kept > i { opacity: .55; }
 @keyframes mf-shake { 25% { translate: -3px 0; } 60% { translate: 3px 0; } }
@@ -116,7 +116,7 @@
 .mf__track li.has-flag > i { border-radius: 6px; }
 .mf__track li.has-flag::before { content: ""; position: absolute; left: -4px; top: -8px; width: 2px; height: 16px; background: var(--drill); z-index: 1; }
 .mf__track li.has-flag::after { content: ""; position: absolute; left: -2px; top: -8px; width: 9px; height: 8px; background: var(--drill); clip-path: polygon(0 0, 100% 50%, 0 100%); z-index: 1; transform-origin: left center; }
-.mf__track li.has-flag.is-restore::after { animation: mp-flag .5s var(--ease); }
+.mf__track li.has-flag.is-restore::after { animation: mp-flag .3s var(--ease); }
 /* three tries inside one move (retry in place) */
 .mf__track li > .mf__tries { position: absolute; left: 50%; top: -13px; z-index: 1; display: flex; gap: 3px; translate: -50% 0; }
 .mf__tries u { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--rule); transition: background .2s, box-shadow .2s, scale .2s; }
