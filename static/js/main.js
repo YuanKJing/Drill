@@ -633,6 +633,26 @@
     });
   }
 
+  /* ── Experiments, results panel: one table at a time; a link to a table's id opens its tab ── */
+  (function () {
+    var tabs = $$('.embed__tab');
+    var show = function (b) {
+      var was = tabs.indexOf($('.embed__tab.is-on')), now = tabs.indexOf(b);
+      if (was === now) return;
+      tabs.forEach(function (x) {
+        var on = x === b, panel = $('#' + x.getAttribute('aria-controls'));
+        x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); panel.hidden = !on;
+        if (on) enter(panel, now > was ? 14 : -14, 0);
+      });
+    };
+    tabs.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
+    var fromHash = function () {
+      var b = tabs.filter(function (x) { return '#' + x.getAttribute('aria-controls') === location.hash; })[0];
+      if (b) { show(b); $('#results').scrollIntoView(); }
+    };
+    addEventListener('hashchange', fromHash); fromHash();
+  })();
+
   /* ── Experiments, recovery off and on: each line runs from its "off" value to its "on" value, row after row,
         the first time the table is on screen ── */
   var recov = $('.recov');

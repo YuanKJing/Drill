@@ -389,23 +389,46 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .fig__zoom { display: block; width: 100%; padding: clamp(8px, 1.4vw, 18px); background: #fff; border: 1px solid var(--rule); border-radius: 16px; cursor: zoom-in; }
 .fig__zoom:hover { border-color: color-mix(in srgb, var(--drill) 45%, var(--rule)); }
 .fig__zoom img { width: 100%; height: auto; }
-.fig figcaption, .tbl figcaption { margin-top: 14px; font-size: .95rem; line-height: 1.5; color: var(--mute); max-width: 52em; }
-.fig figcaption b, .tbl figcaption b { color: var(--ink); }
+.fig figcaption { margin-top: 14px; font-size: .95rem; line-height: 1.5; color: var(--mute); max-width: 52em; }
+.fig figcaption b { color: var(--ink); }
 
-/* ── Tables ── */
-.tables { margin-top: clamp(28px, 3.4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.tbl { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 8px 24px 20px; }
-.tbl figcaption { margin: 12px 0 14px; }
-.tbl__scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
-th, td { padding: 9px 10px; text-align: left; font-weight: 400; white-space: nowrap; }
+/* ── Results: one table at a time in an embedded panel, picked by the tabs along its top ── */
+.embed { margin-top: clamp(28px, 3.4vw, 40px); background: var(--card); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
+.embed__tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 14px; background: var(--tint); border-bottom: 1px solid var(--rule); }
+.embed__tab { padding: .5em .95em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--mute); background: none; border: 0; border-radius: 999px; transition: background-color .2s, color .2s, box-shadow .2s; }
+.embed__tab:hover { color: var(--ink); }
+.embed__tab.is-on { color: var(--ink); background: var(--card); box-shadow: 0 1px 3px rgba(22, 26, 46, .14); }
+.embed__panel { padding: 22px 26px 16px; }
+.embed__panel[hidden] { display: none; }
+.embed__panel h3 { margin-bottom: 14px; font: 700 1.16rem/1.3 var(--tight); }
+.embed__scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 11px 10px; text-align: left; font-weight: 400; white-space: nowrap; }
 th:first-child, td:first-child { padding-left: 0; }
-thead th { font-size: .84rem; color: var(--mute); border-bottom: 1px solid var(--ink); vertical-align: bottom; white-space: normal; }
+th:last-child, td:last-child { padding-right: 4px; }
+thead th { font-size: .88rem; color: var(--mute); border-bottom: 1px solid var(--rule); vertical-align: bottom; white-space: normal; }
 tbody tr { border-bottom: 1px solid var(--rule); }
 tbody tr:last-child { border-bottom: 0; }
-tbody th { font-weight: 400; }
 .num { text-align: right; }
 td b { font-weight: 700; }
+.data th, .data td { text-align: right; }
+.data tr > :first-child, .data .data__method, .data .data__score { text-align: left; }
+.data .data__method { padding-left: 10px; }
+.data tbody th:first-child:not(.data__method) { font-weight: 600; }
+.data--big td { font-size: 1.12rem; }
+.data--pairs tbody + tbody { border-top: 1px solid var(--rule); }
+.data--pairs tbody tr { border-bottom: 0; }
+.data--pairs tbody tr:first-child > :not([rowspan]) { padding-bottom: 5px; }
+.data--pairs tbody tr:last-child:not(:first-child) > * { padding-top: 5px; }
+.data--pairs tbody tr:only-child > * { padding-block: 11px; }
+.data--pairs tbody > tr > * { vertical-align: top; }
+.is-rax a { text-decoration-color: color-mix(in srgb, var(--mute) 40%, transparent); }
+.rng { --c: var(--drill); position: relative; display: inline-block; width: clamp(90px, 15vw, 170px); height: 12px; margin-right: 14px; vertical-align: middle; background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat; }
+.rng::before { content: ""; position: absolute; top: 50%; left: calc(var(--lo) * 1%); width: calc((var(--hi) - var(--lo)) * 1%); height: 4px; border-radius: 2px; transform: translateY(-50%); background: color-mix(in srgb, var(--c) 38%, #fff); }
+.rng i { position: absolute; top: 50%; left: calc(var(--m) * 1%); width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c); }
+.is-rax .rng { --c: var(--mute); }
+.rng--whole .rng { --c: var(--check); }
+.rng__n > span { color: var(--mute); }
 .recov code { font-size: .82rem; }
 .recov tbody tr.recov__pool { border-bottom: 1px solid var(--ink); }
 .recov__pool th, .recov__pool td { font-weight: 700; }
@@ -419,29 +442,28 @@ td b { font-weight: 700; }
 @property --grow { syntax: "<number>"; inherits: true; initial-value: 1; }
 .motion .recov:not(.is-in) .bell i { --grow: 0; }
 .motion .recov:not(.is-in) .bell__n b { opacity: 0; }
-.bench th, .bench td { text-align: center; }
-.bench tbody th, .bench thead td { text-align: left; }
-.bench thead tr:first-child th { color: var(--ink); font-weight: 700; font-size: .92rem; border-bottom: 0; padding-bottom: 2px; }
-.bench__arms th { padding-top: 0; }
-.bench__rule { border-top: 1px solid var(--ink); }
-.runs thead th:first-child { text-align: left; }
-.runs tbody + tbody { border-top: 1px solid var(--rule); }
-.runs th[scope="rowgroup"] + th { padding-left: 0; }
-.runs th.runs__method { text-align: left; padding-left: 0; }
-.runs span { color: var(--mute); }
-@media (max-width: 600px) {
-  .runs, .runs thead tr:first-child th { font-size: .82rem; }
-  .runs th, .runs td { padding-inline: 3px; }
-  .runs th { white-space: normal; }
-  .runs span { display: block; font-size: .76rem; }
-  .runs__count { display: none; }
-  .runs th[scope="rowgroup"] + th, .runs th.runs__method { padding-left: 3px; }
-  #long-tasks .runs, #long-tasks .runs thead tr:first-child th { font-size: .75rem; }
-}
-@media (max-width: 365px) {
-  .tbl:has(.runs) { padding-inline: 10px; }
-  .runs, .runs thead tr:first-child th { font-size: .75rem; }
-  .runs th, .runs td { padding-inline: 2px; }
+.refs li:target a { color: var(--drill); }
+@media (max-width: 700px) {
+  .embed__tabs { padding: 8px; }
+  .embed__tab { padding: .5em .8em; font-size: .88rem; }
+  .embed__panel { padding: 18px 16px 12px; }
+  .rng { display: none; }
+  .rng__n > span { display: block; font-size: .82rem; }
+  table { font-size: .88rem; }
+  thead th { font-size: .82rem; }
+  .data tbody th { white-space: normal; }
+  .embed__scroll table { font-size: .82rem; }
+  .embed__scroll thead th { font-size: .78rem; }
+  .embed__scroll th, .embed__scroll td { padding-inline: 4px; }
+  .embed__scroll tr > :first-child:not(.data__method) { padding-left: 0; }
+  .embed__scroll .data__method { padding-left: 4px; }
+  .recov tr > :nth-child(2), #benchmarks thead th:nth-child(2), #benchmarks [rowspan]:nth-child(2) { display: none; }
+  :is(#long-tasks, #benchmarks) table { font-size: .76rem; }
+  :is(#long-tasks, #benchmarks) thead th { font-size: .72rem; }
+  :is(#long-tasks, #benchmarks) :is(th, td) { padding-inline: 3px; }
+  :is(#long-tasks, #benchmarks) tr > :first-child:not(.data__method) { padding-left: 0; }
+  .embed__scroll .recov code { font-size: .68rem; }
+  .data--big td { font-size: 1rem; }
 }
 
 /* References: one linked title per line, as on Fast-RUA */
@@ -531,7 +553,6 @@ td b { font-weight: 700; }
   .affils__row { gap: 10px 20px; }
   .affils li { font-size: .92rem; white-space: normal; }
   .affils img { height: 28px; }
-  .tbl { padding-inline: 16px; }
   .bell { display: none; }
   .bib pre { padding: 58px 16px 18px; }
   th, td { padding: 9px 6px; }
