@@ -700,26 +700,6 @@
     });
   }
 
-  /* ── Experiments, results panel: one table at a time; a link to a table's id opens its tab ── */
-  (function () {
-    var tabs = $$('.embed__tab');
-    var show = function (b) {
-      var was = tabs.indexOf($('.embed__tab.is-on')), now = tabs.indexOf(b);
-      if (was === now) return;
-      tabs.forEach(function (x) {
-        var on = x === b, panel = $('#' + x.getAttribute('aria-controls'));
-        x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); panel.hidden = !on;
-        if (on) enter(panel, now > was ? 14 : -14, 0);
-      });
-    };
-    tabs.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
-    var fromHash = function () {
-      var b = tabs.filter(function (x) { return '#' + x.getAttribute('aria-controls') === location.hash; })[0];
-      if (b) { show(b); $('#results').scrollIntoView(); }
-    };
-    addEventListener('hashchange', fromHash); fromHash();
-  })();
-
   /* ── Experiments, success rates: Overview has one chart per benchmark (small tabs), the other tabs go task by task;
         the bars grow when the chart is first seen and again for each tab, and a wide chart fades at the right
         while there is more to scroll to ── */
@@ -785,17 +765,6 @@
     seen.observe(box);
   })();
 
-  /* ── Experiments, recovery off and on: each line runs from its "off" value to its "on" value, row after row,
-        the first time the table is on screen ── */
-  var recov = $('.recov');
-  if (recov && !calm && 'IntersectionObserver' in window) {
-    $$('tbody tr', recov).forEach(function (tr, i) { tr.style.setProperty('--rd', (i * 0.05).toFixed(2) + 's'); });
-    var recovSeen = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { recov.classList.add('is-in'); recovSeen.disconnect(); }
-    }, { threshold: 0.2 });
-    recovSeen.observe(recov);
-  } else if (recov) recov.classList.add('is-in');
-
   /* ── Experiments, learning cost: the bars grow row after row the first time the chart is on screen ── */
   var cost = $('.cost');
   if (cost && !calm && 'IntersectionObserver' in window) {
@@ -816,6 +785,24 @@
     }, { threshold: 0.2 });
     $$('.trials video').forEach(function (v) { clipSeen.observe(v); });
   } else $$('.trials tr').forEach(function (tr) { tr.classList.add('is-in'); });
+
+  /* ── Fold: a tall table shows its first rows and fades out; the button opens and closes it.
+        On closing, the button stays where it is on the screen (or is brought back onto it) and the page folds up above it ── */
+  $$('.fold').forEach(function (fold) {
+    var box = $('.embed', fold), btn = $('.fold__btn', fold), run = null;
+    btn.addEventListener('click', function () {
+      var from = box.offsetHeight, at = Math.max(90, Math.min(btn.getBoundingClientRect().top, window.innerHeight - 90));
+      if (run) { run.onfinish = null; run.cancel(); run = null; }
+      var shut = fold.classList.toggle('is-folded');
+      fold.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', String(!shut));
+      var hold = function () { if (shut) window.scrollBy({ top: btn.getBoundingClientRect().top - at, behavior: 'instant' }); };
+      if (calm || !box.animate) { fold.classList.toggle('is-open', !shut); hold(); return; }
+      var me = run = box.animate([{ height: from + 'px' }, { height: box.offsetHeight + 'px' }], { duration: shut ? 480 : 620, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+      me.onfinish = function () { run = null; fold.classList.toggle('is-open', !shut); hold(); };
+      (function follow() { hold(); if (run === me) requestAnimationFrame(follow); })();
+    });
+  });
 
   /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
         both lists mark the section being read (the last one at the very bottom), and on wide

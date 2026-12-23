@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=df28f042">
+<link rel="stylesheet" href="static/css/style.css?v=2f22a337">
 <link rel="stylesheet" href="static/css/method.css?v=bf6903f9">
 </head>
 <body>
@@ -331,13 +331,14 @@
       </div>
     </div>
 
-    <!-- Real-robot experiments: the frozen programs, twenty trials each -->
-    <div class="robot" id="real-trials">
-      <div class="sec-head">
+    <!-- Real-robot experiments: the frozen programs, twenty trials each.
+         Folded, only the first rows show and the rest fades out; the button opens the whole table ("Fold" in main.js) -->
+    <div class="fold is-folded" id="real-trials">
+      <div class="fold__head">
         <h3 class="robot__title" id="t-real">Real-robot experiments</h3>
         <p>Frozen programs, scenes randomized.</p>
       </div>
-      <div class="embed">
+      <div class="embed" id="real-trials-table">
         <div class="embed__panel">
           <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-real">
             <table class="trials" aria-labelledby="t-real">
@@ -365,6 +366,13 @@
             </table>
           </div>
         </div>
+      </div>
+      <div class="fold__bar">
+        <button type="button" class="fold__btn" aria-expanded="false" aria-controls="real-trials-table">
+          <span class="fold__more"><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M8 24v-4L3.5 14.2a1.9 1.9 0 0 1 3-2.3L9 14.5V5a1.7 1.7 0 0 1 3.4 0v6V3.4a1.7 1.7 0 0 1 3.4 0V11V5a1.7 1.7 0 0 1 3.4 0v7V8.4a1.6 1.6 0 0 1 3.2 0V17c0 2.500-1.400 4-2.900 5v2"/></svg><svg aria-hidden="true" viewBox="0 0 26 26"><rect x="9.500" y="2" width="7" height="6" rx="2.200"/><path d="M13 8v2M8 10h10v7H8zM8 11l-4 4 2 5M18 11l4 4-2 5M13 17v4M7.500 24.200h11M9 24l1.500-3h5l1.500 3"/></svg>More real-robot results</span>
+          <span class="fold__less">Show less</span>
+          <svg class="fold__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5l5-5"/></svg>
+        </button>
       </div>
     </div>
 
@@ -500,7 +508,7 @@
     </div>
 <!-- sim-demos:end -->
 
-    <!-- Experiments, a part of Learned in simulation: the charts, then the tables -->
+    <!-- Experiments, a part of Learned in simulation: success rates -->
     <div class="simhl">
       <h3 class="robot__title" id="experiments">Experiments</h3>
       <div class="embed" id="benchmarks">
@@ -641,12 +649,7 @@
       </div>
 
       <div class="embed" id="results">
-        <div class="embed__tabs" role="tablist" aria-label="Tables">
-          <button type="button" class="embed__tab is-on" role="tab" aria-selected="true" aria-controls="runs">Learning cost</button>
-          <button type="button" class="embed__tab" role="tab" aria-selected="false" aria-controls="recovery">Practice &amp; recovery</button>
-        </div>
-
-        <div class="embed__panel" id="runs" role="tabpanel" aria-labelledby="t-runs">
+        <div class="embed__panel" id="runs">
           <h4 id="t-runs">Learning time and tokens</h4>
           <p class="cost__lede">Mean cost of one learning run. Where tasks have one to three stages Drill costs what RAX does; with more stages it needs about half the time.</p>
           <p class="vs__row vs__legend cost__legend"><span><i></i><a href="#ref-rax">RAX</a></span><span><i class="is-drill"></i>Drill</span></p>
@@ -663,45 +666,6 @@
             </table>
           </div>
           <p class="cost__note">Bars are scaled within each row.</p>
-        </div>
-
-        <div class="embed__panel" id="recovery" role="tabpanel" aria-labelledby="t-recovery" hidden>
-          <h4 id="t-practice">What practicing from a saved state saves</h4>
-          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-practice">
-            <table class="data data--big" aria-labelledby="t-practice">
-              <thead>
-                <tr><th scope="col">Benchmark</th><th scope="col">Faster retry, last stage</th><th scope="col">Faster retry, all stages</th><th scope="col">Fewer robot steps per fix</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">DexJoCo Hanoi7</th><td><b>10.3&times;</b></td><td><b>3.24&times;</b></td><td><b>3.6&times;</b></td></tr>
-                <tr><th scope="row">DexJoCo Stack6</th><td><b>5.8&times;</b></td><td><b>2.57&times;</b></td><td><b>3.1&times;</b></td></tr>
-                <tr><th scope="row">RoboTwin 2.0</th><td><b>3.6&times;</b></td><td>–</td><td>–</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h4 id="t-recovery">Recovering from a miss in the same run</h4>
-          <div class="embed__scroll" tabindex="0" role="region" aria-labelledby="t-recovery">
-            <table class="recov" aria-labelledby="t-recovery">
-              <thead>
-                <tr><th scope="col">Task</th><th scope="col" class="num">Layouts</th><th scope="col">Success, recovery off <span class="arrow">to</span> on (%)</th><th scope="col" class="num">Wins / losses</th></tr>
-              </thead>
-              <tbody>
-                <tr class="recov__pool"><th scope="row">RoboTwin, all 16 tasks</th><td class="num">1,646</td><td><span class="bell" style="--a:83.9;--b:90.6"><i></i></span><span class="bell__n">83.9 <b>90.6</b></span></td><td class="num">127 / 17</td></tr>
-                <tr><th scope="row"><code>place_dual_shoes</code></th><td class="num">100</td><td><span class="bell" style="--a:51;--b:86"><i></i></span><span class="bell__n">51.0 <b>86.0</b></span></td><td class="num">38 / 3</td></tr>
-                <tr><th scope="row"><code>put_bottles_dustbin</code></th><td class="num">96</td><td><span class="bell" style="--a:63.5;--b:88.5"><i></i></span><span class="bell__n">63.5 <b>88.5</b></span></td><td class="num">25 / 1</td></tr>
-                <tr><th scope="row"><code>stack_bowls_three</code></th><td class="num">100</td><td><span class="bell" style="--a:70;--b:87"><i></i></span><span class="bell__n">70.0 <b>87.0</b></span></td><td class="num">20 / 3</td></tr>
-                <tr><th scope="row"><code>handover_block</code></th><td class="num">100</td><td><span class="bell" style="--a:67;--b:75"><i></i></span><span class="bell__n">67.0 <b>75.0</b></span></td><td class="num">13 / 5</td></tr>
-                <tr><th scope="row"><code>place_object_basket</code></th><td class="num">100</td><td><span class="bell" style="--a:76;--b:84"><i></i></span><span class="bell__n">76.0 <b>84.0</b></span></td><td class="num">9 / 1</td></tr>
-                <tr><th scope="row"><code>stack_blocks_three</code></th><td class="num">100</td><td><span class="bell" style="--a:94;--b:99"><i></i></span><span class="bell__n">94.0 <b>99.0</b></span></td><td class="num">5 / 0</td></tr>
-                <tr><th scope="row"><code>hanging_mug</code></th><td class="num">100</td><td><span class="bell" style="--a:73;--b:77"><i></i></span><span class="bell__n">73.0 <b>77.0</b></span></td><td class="num">5 / 1</td></tr>
-                <tr><th scope="row"><code>place_empty_cup</code></th><td class="num">100</td><td><span class="bell" style="--a:96;--b:99"><i></i></span><span class="bell__n">96.0 <b>99.0</b></span></td><td class="num">3 / 0</td></tr>
-                <tr><th scope="row"><code>place_a2b_left</code></th><td class="num">100</td><td><span class="bell" style="--a:83;--b:84"><i></i></span><span class="bell__n">83.0 <b>84.0</b></span></td><td class="num">3 / 2</td></tr>
-                <tr><th scope="row"><code>place_cans_plasticbox</code></th><td class="num">150</td><td><span class="bell" style="--a:88;--b:88.7"><i></i></span><span class="bell__n">88.0 <b>88.7</b></span></td><td class="num">2 / 1</td></tr>
-                <tr><th scope="row">Other six tasks</th><td class="num">600</td><td><span class="bell" style="--a:96.3;--b:97"><i></i></span><span class="bell__n">96.3 <b>97.0</b></span></td><td class="num">4 / 0</td></tr>
-                <tr><th scope="row">DexJoCo Hanoi7</th><td class="num">60</td><td><span class="bell" style="--a:36.7;--b:43.3"><i></i></span><span class="bell__n">36.7 <b>43.3</b></span></td><td class="num">4 / 0</td></tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
     </div>
@@ -877,7 +841,7 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=dbeb49ed"></script>
+<script src="static/js/main.js?v=4fae585c"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>
 </body>
 </html>
