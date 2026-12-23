@@ -21,6 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/css/style.css?v=4d507294">
+<link rel="stylesheet" href="static/css/method.css?v=a51a65f8">
 </head>
 <body>
 
@@ -754,21 +755,94 @@
       <div class="prose">
         <p>From one or a few demos, a coding agent writes a program whose stages can each be checked, paused and resumed.</p>
       </div>
-    <figure class="fig">
-      <button type="button" class="fig__zoom" data-zoom="static/images/fig1.webp" aria-label="Enlarge Figure 1">
-        <img src="static/images/fig1.webp" width="2800" height="1563" loading="lazy"
-             alt="Overview of Drill. From a few demos a coding agent writes spec.json, params.json and verify.py. When move 4 fails, a whole-run retry replays moves 1 to 3 and spends tokens; local drilling restarts from the last rest state; in-rollout recovery retries the missed grasp in place with no LLM call.">
-      </button>
-      <figcaption><b>Figure 1.</b> Overview of Drill. Hanoi7 learning costs: one Codex run per method.</figcaption>
+    <figure class="manim" id="manim-program" data-manim="program" aria-labelledby="manim-program-t">
+      <div class="manim__card">
+        <div class="manim__head">
+          <h3 class="manim__title" id="manim-program-t">1 · The agent writes a program it can stop and check</h3>
+          <button type="button" class="manim__replay" aria-label="Replay this animation">Replay</button>
+        </div>
+        <div class="mp" role="img" aria-label="A few demonstrations go to a coding agent. The agent writes the task as a program of seven moves. Between two moves is a rest state, where the scene can be put back. One move is a chain of stages: approach, grasp, lift, carry, place. The grasp ends in the check held, the place in the check seated.">
+          <div class="mp__src">
+            <div class="mp__demos">
+              <img src="static/images/method/demo-1.webp" alt="" width="198" height="97" loading="lazy">
+              <img src="static/images/method/demo-2.webp" alt="" width="198" height="97" loading="lazy">
+              <img src="static/images/method/demo-3.webp" alt="" width="198" height="97" loading="lazy">
+            </div>
+            <span class="mp__cap">a few demos</span>
+          </div>
+          <div class="mp__agent">
+            <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="26" height="18" rx="5"/><path d="M17 11V6"/><circle cx="17" cy="4.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="12.5" cy="20" r="1.9" fill="currentColor" stroke="none"/><circle cx="21.5" cy="20" r="1.9" fill="currentColor" stroke="none"/></svg>
+            <b>Coding<br>agent</b>
+            <i class="mcoin" title="a model call"></i>
+          </div>
+          <div class="mp__prog">
+            <div class="mp__label"><span>the program: 7 moves</span><span class="mp__legend"><span class="is-flag"><i></i>rest state</span><span class="is-check"><i></i>check</span></span></div>
+            <ol class="mp__moves"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+            <div class="mp__zoom">
+              <p class="mp__zoomhead">inside one move</p>
+              <ol class="mp__stages">
+                <li><i></i><b>approach</b><span></span></li>
+                <li><i></i><b>grasp</b><span><em>held</em></span></li>
+                <li><i></i><b>lift</b><span></span></li>
+                <li><i></i><b>carry</b><span></span></li>
+                <li><i></i><b>place</b><span><em>seated</em></span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <p class="manim__note" aria-hidden="true"><span>&nbsp;</span></p>
+      </div>
     </figure>
 
-    <figure class="fig">
-      <button type="button" class="fig__zoom" data-zoom="static/images/fig2.webp?v=3" aria-label="Enlarge Figure 2">
-        <img src="static/images/fig2.webp?v=3" width="2800" height="1430" loading="lazy"
-             alt="Learning a task with Drill. Demos, task text and a template go to a coding agent, which tests its program through a practice service: one move costs a seventh of a unit, a whole rollout one unit. Photo strips show checked phases on a dexterous hand picking a can from between bottles, local drilling after the can tips and after a failed lift in DexJoCo, and in-rollout recovery on a bottle and in DexJoCo.">
-      </button>
-      <figcaption><b>Figure 2.</b> Learning a task with Drill. Practicing one Hanoi7 move costs 1/7 of a full run.</figcaption>
+    <figure class="manim" id="manim-fail" data-manim="fail" aria-labelledby="manim-fail-t">
+      <div class="manim__card">
+        <div class="manim__head">
+          <h3 class="manim__title" id="manim-fail-t">2 · When move 4 fails, fix it at the smallest scope</h3>
+          <button type="button" class="manim__replay" aria-label="Replay this animation">Replay</button>
+        </div>
+        <div class="mf" role="img" aria-label="Three ways to handle a failure at move 4 of a seven-move task, side by side. Whole-run retry resets the scene and replays moves 1 to 3 before each new attempt: 15 robot moves and two model calls. Local drilling restores the rest state before move 4 and runs only that move again: 9 robot moves and two model calls. Retry in place tries the next grasp value in the same run: 7 robot moves and no model call.">
+          <div class="mf__lane mf__lane--whole" data-lane="whole">
+            <div class="mf__name"><b>Whole-run retry</b><small>reset and start over</small></div>
+            <div class="mf__mid">
+              <ol class="mf__track" aria-hidden="true"><li><i></i><span>1</span></li><li><i></i><span>2</span></li><li><i></i><span>3</span></li><li><i></i><span>4</span></li><li><i></i><span>5</span></li><li><i></i><span>6</span></li><li><i></i><span>7</span></li></ol>
+              <p class="mf__state" aria-hidden="true">&nbsp;</p>
+            </div>
+            <div class="mf__meter" aria-hidden="true">
+              <span class="mf__moves"><b>0</b>robot moves</span>
+              <span class="mf__calls"><i class="mcoin"></i><b>0</b><em>model calls</em></span>
+            </div>
+          </div>
+          <div class="mf__lane mf__lane--drill" data-lane="drill">
+            <div class="mf__name"><b>Local drilling</b><small>redo one move only</small></div>
+            <div class="mf__mid">
+              <ol class="mf__track" aria-hidden="true"><li><i></i><span>1</span></li><li><i></i><span>2</span></li><li><i></i><span>3</span></li><li class="has-flag"><i></i><span>4</span></li><li><i></i><span>5</span></li><li><i></i><span>6</span></li><li><i></i><span>7</span></li></ol>
+              <p class="mf__state" aria-hidden="true">&nbsp;</p>
+            </div>
+            <div class="mf__meter" aria-hidden="true">
+              <span class="mf__moves"><b>0</b>robot moves</span>
+              <span class="mf__calls"><i class="mcoin"></i><b>0</b><em>model calls</em></span>
+            </div>
+          </div>
+          <div class="mf__lane mf__lane--retry" data-lane="retry">
+            <div class="mf__name"><b>Retry in place</b><small>no reset, no model call</small></div>
+            <div class="mf__mid">
+              <ol class="mf__track" aria-hidden="true"><li><i></i><span>1</span></li><li><i></i><span>2</span></li><li><i></i><span>3</span></li><li class="has-tries"><i></i><span>4</span><span class="mf__tries" aria-hidden="true"><u></u><u></u><u></u></span></li><li><i></i><span>5</span></li><li><i></i><span>6</span></li><li><i></i><span>7</span></li></ol>
+              <p class="mf__state" aria-hidden="true">&nbsp;</p>
+            </div>
+            <div class="mf__meter" aria-hidden="true">
+              <span class="mf__moves"><b>0</b>robot moves</span>
+              <span class="mf__calls"><i class="mcoin"></i><b>0</b><em>model calls</em></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>An illustration, not a measurement: a seven-move task in which move 4 fails twice before it passes. See both mechanisms on robots under <a href="#demos">Real-robot demos</a> and <a href="#sim-demos">Learned in simulation</a>.</figcaption>
     </figure>
+
+    <p class="manim__paper">The paper's figures:
+      <button type="button" class="fig__zoom" data-zoom="static/images/fig1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1" height="1" hidden alt="Overview of Drill. From a few demos a coding agent writes spec.json, params.json and verify.py. When move 4 fails, a whole-run retry replays moves 1 to 3 and spends tokens; local drilling restarts from the last rest state; in-rollout recovery retries the missed grasp in place with no LLM call.">overview</button> ·
+      <button type="button" class="fig__zoom" data-zoom="static/images/fig2.webp?v=3"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1" height="1" hidden alt="Learning a task with Drill. Demos, task text and a template go to a coding agent, which tests its program through a practice service: one move costs a seventh of a unit, a whole rollout one unit. Photo strips show checked phases on a dexterous hand picking a can from between bottles, local drilling after the can tips and after a failed lift in DexJoCo, and in-rollout recovery on a bottle and in DexJoCo.">learning a task</button>
+    </p>
 
     </section>
 
@@ -1036,5 +1110,6 @@
 </dialog>
 
 <script src="static/js/main.js?v=dab8e679"></script>
+<script src="static/js/method.js?v=ecfa298b"></script>
 </body>
 </html>
