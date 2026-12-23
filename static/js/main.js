@@ -796,6 +796,15 @@
     recovSeen.observe(recov);
   } else if (recov) recov.classList.add('is-in');
 
+  /* ── Experiments, learning cost: the bars grow row after row the first time the chart is on screen ── */
+  var cost = $('.cost');
+  if (cost && !calm && 'IntersectionObserver' in window) {
+    var costSeen = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { cost.classList.add('is-in'); costSeen.disconnect(); }
+    }, { threshold: 0.3 });
+    costSeen.observe(cost);
+  } else if (cost) cost.classList.add('is-in');
+
   /* ── Experiments, real-robot trials: each row's clip loads and plays only while the row is on screen ── */
   if (!calm && 'IntersectionObserver' in window) {
     var clipSeen = new IntersectionObserver(function (entries) {

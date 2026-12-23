@@ -468,13 +468,41 @@ td b { font-weight: 700; }
 .motion .vs:not(.is-in) .vs__plot i { height: 0; }
 .motion .vs:not(.is-in) .vs__plot b { opacity: 0; }
 .vs.is-still .vs__plot :is(i, b) { transition: none; }
-.data--runs .grp { padding-left: 22px; }
-.data--runs thead tr:first-child .grp { text-align: right; border-bottom: 0; padding-bottom: 2px; }
-.data--runs thead tr:last-child th { padding-top: 2px; }
-.data--runs thead tr:last-child th:first-child { text-align: right; }
-.data--runs thead a { color: inherit; text-decoration-color: color-mix(in srgb, var(--mute) 40%, transparent); }
-.data--runs .runs__more { border-bottom-color: var(--ink); }
-.data--runs .runs__more th { padding: 26px 0 9px; font: 700 1.02rem/1.2 var(--tight); }
+.cost__lede { max-width: 46em; margin: -4px 0 14px; color: var(--mute); }
+.cost__legend a { color: inherit; text-decoration: none; }
+.cost { width: 100%; min-width: 560px; border-collapse: collapse; }
+.cost th, .cost td { padding: 13px 0; text-align: left; vertical-align: middle; border-top: 1px solid var(--rule); }
+.cost thead th { padding: 0 0 8px; border-top: 0; font-size: .84rem; font-weight: 600; color: var(--mute); }
+.cost tbody th { width: 28%; padding-right: 16px; font-weight: 600; line-height: 1.3; }
+.cost tbody th small { display: block; margin-top: 3px; font-size: .8rem; font-weight: 500; color: var(--mute); }
+.cost td, .cost thead th + th { padding-left: 22px; }
+.cost td > * { vertical-align: middle; }
+.cost__pair { display: inline-flex; flex-direction: column; gap: 5px; width: calc(100% - 7.4em); }
+.cost__bar { display: flex; align-items: center; gap: 8px; }
+.cost__bar i { flex: none; width: calc(var(--w) * .8%); height: 9px; border-radius: 2px 5px 5px 2px; background: #dfe4f0; transition: width .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 70ms); }
+.cost__bar.is-drill i { background: var(--grad); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--drill) 80%, transparent); transition-delay: calc(var(--i) * 70ms + 90ms); }
+.cost__bar b { font: 600 .82rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--mute); transition: opacity .3s ease calc(var(--i) * 70ms + .6s); }
+.cost__bar.is-drill b { color: var(--ink); }
+.cost em, .cost .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cost__x { display: inline-block; width: 6.6em; margin-left: .8em; padding: .32em 0; font: 700 .78rem/1.1 var(--sans); text-align: center; white-space: nowrap; color: var(--mute); background: var(--tint); border-radius: 999px; transition: opacity .3s ease calc(var(--i) * 70ms + .7s); }
+.cost__x.is-save { color: #fff; background: var(--grad); }
+.cost__note { margin-top: 10px; font-size: .84rem; color: var(--mute); }
+.motion .cost:not(.is-in) .cost__bar i { width: 0; }
+.motion .cost:not(.is-in) :is(.cost__bar b, .cost__x) { opacity: 0; }
+@media (max-width: 700px) {   /* each benchmark on its own: name above, time and tokens side by side */
+  .cost { min-width: 0; }
+  .cost thead { display: none; }
+  .cost tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .cost tbody :is(th, td) { width: auto; padding: 0; border: 0; }
+  .cost tbody th { grid-column: 1 / -1; }
+  .cost td::before { display: block; margin-bottom: 5px; font-size: .74rem; font-weight: 600; color: var(--mute); }
+  .cost td:nth-of-type(1)::before { content: "Time (h)"; }
+  .cost td:nth-of-type(2)::before { content: "Tokens (M)"; }
+  .cost td { display: flex; flex-direction: column; align-items: flex-start; }
+  .cost__pair { width: 100%; }
+  .cost__bar i { width: calc(var(--w) * .66%); }
+  .cost__x { width: auto; margin: 7px 0 0; padding-inline: .75em; }
+}
 .recov code { font-size: .82rem; }
 .recov tbody tr.recov__pool { border-bottom: 1px solid var(--ink); }
 .recov__pool th, .recov__pool td { font-weight: 700; }
@@ -519,7 +547,7 @@ td b { font-weight: 700; }
   .embed__scroll thead th { font-size: .78rem; }
   .embed__scroll th, .embed__scroll td { padding-inline: 4px; }
   .embed__scroll tr > :first-child { padding-left: 0; }
-  .recov tr > :nth-child(2), .data--runs .is-wide { display: none; }
+  .recov tr > :nth-child(2) { display: none; }
   #runs .data { font-size: .76rem; }
   #runs .data thead th { font-size: .72rem; }
   #runs .data :is(th, td) { padding-inline: 3px; }
