@@ -364,7 +364,7 @@ td b { font-weight: 700; }
 .data tbody th:first-child { font-weight: 600; }
 .data--big td { font-size: 1.12rem; }
 /* success rates as bars growing from the baseline: under Overview one bar per method and a small tab per benchmark, by task a pair of bars (RAX, then Drill) */
-.vs { --h: 270px; --head: 34px; }
+.vs { --h: 270px; --head: 34px; position: relative; }
 .vs__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .vs__tab { padding: .56em .95em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; transition: background-color .2s, border-color .2s, color .2s; }
 .vs__tab:hover { border-color: var(--ink); }
@@ -375,6 +375,7 @@ td b { font-weight: 700; }
 .vs__sub small { margin-left: .2em; font-size: .86em; font-weight: 400; }
 .vs__sub:hover { color: var(--ink); }
 .vs__sub.is-on { color: var(--drill); background: color-mix(in srgb, var(--drill) 10%, #fff); }
+.vs__legend + .vs__panel { --h: 240px; --head: 64px; }   /* room for the hover card */
 .vs__legend { gap: 22px; font-size: .95rem; font-weight: 600; line-height: 1.2; }
 .vs__legend span { display: inline-flex; align-items: center; gap: 8px; }
 .vs__legend i { width: 14px; height: 14px; border-radius: 4px; background: #dfe4f0; }
@@ -411,6 +412,10 @@ td b { font-weight: 700; }
 .vs__plot a:hover { text-decoration-line: underline; }
 .vs__plot--dense li:first-child span { margin-left: 0; }
 .vs__plot--dense li:last-child span { margin-right: 0; }
+.vs__plot em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vs__tip { --arrow: 50%; position: absolute; z-index: 3; left: 0; top: 0; padding: .6em .95em; font-size: 1.02rem; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 30px -10px rgba(24, 32, 64, .28); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.vs__tip.is-on { opacity: 1; }
+.vs__tip::after { content: ""; position: absolute; left: var(--arrow); bottom: -6px; width: 10px; height: 10px; margin-left: -5px; background: inherit; border: solid var(--rule); border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .motion .vs:not(.is-in) .vs__plot i { height: 0; }
 .motion .vs:not(.is-in) .vs__plot b { opacity: 0; }
 .vs.is-still .vs__plot :is(i, b) { transition: none; }
@@ -473,6 +478,7 @@ td b { font-weight: 700; }
   .embed__scroll .recov code { font-size: .68rem; }
   .data--big td { font-size: 1rem; }
   .vs { --h: 200px; }
+  .vs__legend + .vs__panel { --h: 172px; --head: 62px; }
   .vs__subs { gap: 0; }
   .vs__sub { padding: .42em .62em; font-size: .82rem; }
   .vs__sub small { display: none; }

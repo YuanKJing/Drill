@@ -640,7 +640,28 @@
         });
       });
     });
-    panels.forEach(function (p) { more(p); p.addEventListener('scroll', function () { more(p); }, { passive: true }); });
+    // by-task charts: pointing at a task (or tapping it) names the prior work behind its grey bar
+    var tip = document.createElement('div');
+    tip.className = 'vs__tip'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip);
+    var hideTip = function () { tip.classList.remove('is-on'); };
+    var showTip = function (li) {
+      tip.textContent = $('em', li).textContent;
+      var o = box.getBoundingClientRect(), r = li.getBoundingClientRect(), w = tip.offsetWidth;
+      var top = Math.min.apply(null, $$('b', li).map(function (b) { return b.getBoundingClientRect().top; }));
+      var mid = r.left + r.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
+      tip.style.left = left + 'px';
+      tip.style.top = (top - o.top - tip.offsetHeight - 11) + 'px';
+      tip.style.setProperty('--arrow', Math.max(14, Math.min(w - 14, mid - left)) + 'px');
+      tip.classList.add('is-on');
+    };
+    $$('.vs__plot li', box).forEach(function (li) {
+      if (!$('em', li)) return;
+      li.addEventListener('mouseenter', function () { showTip(li); });
+      li.addEventListener('mouseleave', hideTip);
+      li.addEventListener('click', function () { showTip(li); });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.vs__plot li')) hideTip(); });
+    panels.forEach(function (p) { more(p); p.addEventListener('scroll', function () { more(p); hideTip(); }, { passive: true }); });
     addEventListener('resize', function () { panels.forEach(more); });
     if (calm || !('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
     var seen = new IntersectionObserver(function (en) {
