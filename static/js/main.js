@@ -182,60 +182,310 @@
     if (location.hash === '#local-retry') openRetry();
   }
 
-  /* ── Learned in simulation: one player, three mechanisms. The clip stops at the moment the mechanism
-        happens and a card says what is on screen; the bars under it follow the program's own log. ── */
-  var stage = $('#mech-stage');
-  if (stage) (function () {
-    var G = function (id) { return document.getElementById(id); };
+  /* ── Two halves: Learned in simulation (left) and Simulation highlights (right). One player each, built the same way:
+        three tabs, a clip, a status strip, the controls and a filmstrip. On the left the clip stops at the moment a
+        mechanism acts and a bar in that state's colour says what happened; the strip follows the program's own log.
+        On the right the clips play one after another until the viewer picks one. ── */
+  function half(root, DATA) {
+    var q = function (s) { return $(s, root); };
+    var tabs = $$('.duo__tab', root), films = $$('.duo__film', root), strips = $$('.duo__steps', root);
+    var card = q('.duo__card'), stage = q('.duo__stage'), screen = q('.duo__screen'), A = q('.duo__a'), B = q('.duo__b');
+    var capTitle = q('.duo__cap b'), capTask = q('.duo__cap span'), speed = q('.duo__speed'), sides = q('.duo__sides'), clock = q('.duo__clock b');
+    var cueBox = q('.duo__cue'), go = q('.duo__go'), auto = q('.duo__auto'), big = q('.duo__big'), rate = q('.duo__rate');
+    var playBtn = q('.duo__play'), scrub = q('.duo__scrub'), fill = q('.duo__fill'), dots = q('.duo__dots');
+    var S = { tab: '', idx: 0, cur: null, auto: !!auto && !calm, held: false, userPaused: calm, reel: !!big, timer: 0, consumed: [], inView: false, raf: 0, last: -1 };
+
+    var each = function (fn) { fn(A); if (S.cur && S.cur.split) fn(B); };
+    var safePlay = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var dur = function () { return S.cur.dur || A.duration || 1; };
+    var order = function (tab) { return tabs.map(function (b) { return b.dataset.tab; }).indexOf(tab); };
+    var run = function () { S.userPaused = false; each(safePlay); loop(); setPlay(); };
+    var setPlay = function () {
+      var on = !A.paused && !S.held;
+      playBtn.classList.toggle('is-on', on); playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    };
+
+    /* status strip */
+    function buildStrip(ol, steps) {
+      ol.innerHTML = '';
+      steps.forEach(function (label) { var li = document.createElement('li'); li.textContent = label; ol.appendChild(li); });
+    }
+    function paint(ol, init, msg, track, t) {
+      var state = init.slice();
+      track.forEach(function (e) { if (t >= e.t) { state[e.step] = e.cls; msg = e.msg || msg; } });
+      state.forEach(function (cls, i) { if (ol.children[i].className !== cls) ol.children[i].className = cls; });
+      if (ol.title !== msg) ol.title = msg;   // the program's log line, on hover
+    }
+    function draw() {
+      var c = S.cur, t = A.currentTime || 0, pc = Math.min(100, t / dur() * 100);
+      fill.style.width = pc + '%';
+      scrub.setAttribute('aria-valuenow', String(Math.round(pc)));
+      scrub.setAttribute('aria-valuetext', Math.round(t) + ' of ' + Math.round(dur()) + ' seconds');
+      if (c.split) {
+        clock.textContent = Math.round(t * c.mult) + ' s';
+        paint(strips[0], c.initA, c.initMsgA, c.trackA, t);
+        paint(strips[1], c.initB, c.initMsgB, c.trackB, t);
+      } else if (c.steps) paint(strips[0], c.init, c.initMsg, c.track, t);
+    }
+
+    /* key moments */
+    function markDot(i) { $$('.duo__dot', dots).forEach(function (d, k) { d.classList.toggle('is-on', k === i); }); }
+    function hideCue() {
+      clearTimeout(S.timer); S.held = false;
+      if (cueBox) { cueBox.hidden = true; cueBox.classList.remove('is-counting'); }
+      markDot(-1);
+    }
+    function showCue(i, countdown) {
+      var cue = S.cur.cues[i];
+      each(function (v) { v.pause(); });
+      clearTimeout(S.timer);
+      S.held = true; S.last = i;
+      cueBox.className = 'duo__cue is-' + cue.kind;
+      $('small', cueBox).textContent = cue.pill; $('b', cueBox).textContent = cue.title;
+      cueBox.hidden = false;
+      markDot(i);
+      if (countdown) {
+        void cueBox.offsetWidth;
+        cueBox.classList.add('is-counting');
+        S.timer = setTimeout(resume, 3000);
+      }
+      setPlay();
+    }
+    function resume() { hideCue(); run(); }
+
+    function sync(time) { each(function (v) { try { v.currentTime = time; } catch (e) {} }); }
+    function seek(time) {
+      time = Math.max(0, Math.min(dur() - 0.01, time));
+      hideCue(); sync(time);
+      S.cur.cues.forEach(function (c, i) { S.consumed[i] = c.t <= time + 0.05; });
+      draw(); setPlay();
+    }
+    function jump(i) {
+      var cue = S.cur.cues[i];
+      if (!cue) return;
+      seek(cue.t + 0.02);
+      S.userPaused = true;
+      showCue(i, false);
+    }
+    function cueAt(t) {
+      var idx = -1;
+      S.cur.cues.forEach(function (c, i) { if (c.t <= t + 0.03) idx = i; });
+      return idx;
+    }
+
+    function tick() {
+      S.raf = 0;
+      var c = S.cur, t = A.currentTime;
+      if (!A.paused && !S.held) {
+        if (c.split && !B.paused && B.readyState >= 2 && Math.abs(B.currentTime - t) > 0.14) B.currentTime = t;
+        if (S.auto) c.cues.some(function (cue, i) {
+          if (S.consumed[i] || t < cue.t || t >= cue.t + 0.6) return false;
+          for (var k = 0; k <= i; k++) S.consumed[k] = true;
+          showCue(i, true);
+          return true;
+        });
+      }
+      draw();
+      if (!A.paused && !S.held) loop();
+    }
+    function loop() { if (!S.raf) S.raf = requestAnimationFrame(tick); }
+
+    A.addEventListener('ended', function () {
+      hideCue();
+      if (S.reel && S.inView && !S.userPaused) { step(1); return; }
+      S.consumed = [];
+      sync(0); draw();
+      if (S.inView && !S.userPaused) { each(safePlay); loop(); }
+      setPlay();
+    });
+    A.addEventListener('play', function () { loop(); setPlay(); });
+    A.addEventListener('pause', setPlay);
+    ['seeked', 'loadedmetadata'].forEach(function (ev) { A.addEventListener(ev, draw); });
+    A.addEventListener('timeupdate', function () { if (A.paused) draw(); });
+    screen.addEventListener('click', toggle);
+    function toggle() {
+      if (S.held) { resume(); return; }
+      if (A.paused) run(); else { S.userPaused = true; each(function (v) { v.pause(); }); }
+      setPlay();
+    }
+
+    /* one clip on the stage: the new one wipes in over the one before it, from the side it was picked on */
+    function setSrc(v, src, poster, pos) {
+      if (v.getAttribute('src') !== src) { v.preload = S.inView ? 'auto' : 'none'; v.src = src; }
+      v.poster = poster; v.style.objectPosition = pos || '';
+    }
+    function load(tab, idx) {
+      var c = DATA[tab].cases[idx], old = S.cur, dir = 1;
+      if (old) {
+        dir = tab === S.tab ? (idx < S.idx ? -1 : 1) : (order(tab) < order(S.tab) ? -1 : 1);
+        hideCue(); each(function (v) { v.pause(); });
+        screen.style.background = 'url("' + (old.poster || old.posterA) + '") ' + (old.pos || '50% 50%') + ' / cover';
+      }
+      S.tab = tab; S.idx = idx; S.cur = c; S.consumed = []; S.last = -1;
+      tabs.forEach(function (b, i) {
+        var on = b.dataset.tab === tab;
+        b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+        if (on) { card.style.setProperty('--at', i); card.dataset.tab = tab; $('[role="tabpanel"]', root).setAttribute('aria-labelledby', b.id); }
+      });
+      films.forEach(function (f) {
+        var on = f.dataset.tab === tab;
+        f.hidden = !on;
+        if (!on) return;
+        $$('.duo__thumb', f).forEach(function (t, i) {
+          t.setAttribute('aria-pressed', String(i === idx));
+          if (i === idx) f.scrollTo({ left: t.offsetLeft - (f.clientWidth - t.offsetWidth) / 2, behavior: calm || !old ? 'auto' : 'smooth' });
+        });
+        more(f);
+      });
+      capTitle.textContent = c.title; capTask.textContent = c.steps || c.split ? c.task : '';   // on the right the tab already names the benchmark
+      if (speed) speed.textContent = c.speed;
+      if (B) { B.hidden = sides.hidden = strips[1].hidden = !c.split; screen.classList.toggle('is-split', !!c.split); strips[0].parentNode.classList.toggle('is-split', !!c.split); }
+      if (c.split) {
+        setSrc(A, c.srcA, c.posterA, c.pos); setSrc(B, c.srcB, c.posterB, c.pos);
+        buildStrip(strips[0], c.stepsA); buildStrip(strips[1], c.stepsB);
+      } else {
+        setSrc(A, c.src, c.poster, c.pos);
+        if (c.steps) buildStrip(strips[0], c.steps);
+      }
+      if (rate) { rate.style.setProperty('--v', c.rate); $('b', rate).textContent = c.rate + '%'; }
+      dots.innerHTML = '';
+      c.cues.forEach(function (cue, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'duo__dot is-' + cue.kind;
+        b.style.left = (cue.t / c.dur * 100) + '%';
+        b.setAttribute('aria-label', cue.title); b.title = cue.title;
+        b.addEventListener('click', function (e) { e.stopPropagation(); jump(i); });
+        dots.appendChild(b);
+      });
+      sync(0); draw(); setPlay();
+      if (old && !calm) {
+        screen.style.setProperty('--from', dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)');
+        [A, B].forEach(function (v) { if (v) { v.classList.remove('is-wiping'); void v.offsetWidth; v.classList.add('is-wiping'); } });
+        enter(q('.duo__cap'), dir * 14, 0);
+      }
+    }
+    function pick(tab, idx) { load(tab, idx); if (!calm) run(); }
+    function step(by) { var n = DATA[S.tab].cases.length; pick(S.tab, (S.idx + by + n) % n); }
+
+    /* filmstrip: it fades at the side that has more to scroll to */
+    function more(f) {
+      f.classList.toggle('is-more', f.scrollWidth - f.clientWidth - f.scrollLeft > 4);
+      f.classList.toggle('is-past', f.scrollLeft > 4);
+    }
+    films.forEach(function (f) {
+      f.addEventListener('scroll', function () { more(f); }, { passive: true });
+      $$('.duo__thumb', f).forEach(function (t, i) {
+        var c = DATA[f.dataset.tab].cases[i], img = $('img', t);
+        t.title = c.title; t.setAttribute('aria-label', c.title + ', ' + c.task);
+        if (c.pos) img.style.objectPosition = c.pos;
+        t.addEventListener('click', function () { S.reel = false; pick(f.dataset.tab, i); });
+      });
+    });
+    addEventListener('resize', function () { films.forEach(function (f) { if (!f.hidden) more(f); }); });
+
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { if (b.dataset.tab !== S.tab) { S.reel = !!big; pick(b.dataset.tab, 0); } });
+      b.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        to = tabs[(to + tabs.length) % tabs.length]; to.focus(); to.click();
+      });
+    });
+
+    playBtn.addEventListener('click', toggle);
+    q('.duo__next').addEventListener('click', function () {
+      if (big) { S.reel = false; step(1); return; }
+      jump(Math.min((S.held ? S.last : cueAt(A.currentTime)) + 1, S.cur.cues.length - 1));
+    });
+    q('.duo__prev').addEventListener('click', function () {
+      if (big) { S.reel = false; step(-1); return; }
+      jump(Math.max(0, S.held ? S.last - 1 : cueAt(A.currentTime - 0.8)));
+    });
+    scrub.addEventListener('click', function (e) {
+      var r = scrub.getBoundingClientRect();
+      seek((e.clientX - r.left) / r.width * dur());
+      if (!A.paused) loop();
+    });
+    scrub.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') seek(A.currentTime + 1);
+      else if (e.key === 'ArrowLeft') seek(A.currentTime - 1);
+      else if (e.key === ' ') toggle();
+      else return;
+      e.preventDefault();
+    });
+    if (go) go.addEventListener('click', resume);
+    if (auto) {
+      auto.setAttribute('aria-pressed', String(S.auto));
+      auto.addEventListener('click', function () {
+        S.auto = !S.auto;
+        auto.setAttribute('aria-pressed', String(S.auto));
+        if (!S.auto && S.held && !S.userPaused) resume();
+      });
+    }
+    if (big) big.addEventListener('click', function () {
+      var was = !A.paused;
+      A.pause();
+      openWatch(S.cur, A.currentTime, function () { if (was) run(); });
+    });
+
+    load(tabs[0].dataset.tab, 0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        S.inView = en[en.length - 1].isIntersecting;
+        if (S.inView) { if (!S.userPaused && !S.held) { each(safePlay); loop(); } }
+        else { if (S.held) hideCue(); each(function (v) { v.pause(); }); }
+        setPlay();
+      }, { threshold: 0.3 }).observe(stage);
+    } else S.inView = true;
+  }
+
+  if ($('#duo-learn')) (function () {
     var V = 'static/videos/sim/', I = 'static/images/sim/';
     var T = function (rows) { return rows.map(function (r) { return { t: r[0], step: r[1], cls: r[2], msg: r[3] }; }); };
     var seq7 = ['1', '2', '3', '4', '5', '6', '7'];
-    var MECH = {
+    var LEARN = {
       retry: {
-        desc: 'A failed check tries the next value, in place.',
         cases: [
-          { label: 'DexJoCo · Hanoi7', sub: 'passes on try 2', video: 'mech-retry', dur: 12.0, speed: '4×', tag: 'DexJoCo · Tower of Hanoi',
+          { title: 'Passes on try 2', task: 'Tower of Hanoi, DexJoCo', pos: '50% 70%', video: 'mech-retry', dur: 12.0, speed: '4×',
             steps: seq7, init: ['is-ok', 'is-ok', 'is-run', '', '', '', ''], initMsg: 'm3_pick · running',
             track: T([[1.92, 2, 'is-retry', 'm3_pick · check failed → try 2'], [7.28, 2, 'is-ok', 'm3_pick · check passed on try 2'], [9.44, 2, 'is-ok', 'move 3 · checks passed'], [10.61, 3, 'is-run', 'm4_pick · running']]),
             cues: [
-              { t: 1.92, kind: 'retry', pill: 'Check failed · no model call', title: 'The grasp missed, so Drill tries again in place' },
+              { t: 1.92, kind: 'retry', pill: 'Check failed, no model call', title: 'The grasp missed, so Drill tries again in place' },
               { t: 7.28, kind: 'ok', pill: 'Recovered in place', title: 'Try 2 passes and the run carries on' }] },
-          { label: 'RoboTwin · Hand over the block', sub: 'a deeper grasp', video: 'case-rt-handover', dur: 9.4, speed: '2×', tag: 'RoboTwin · Hand over the block',
+          { title: 'A deeper grasp', task: 'Hand over the block, RoboTwin', video: 'case-rt-handover', dur: 9.4, speed: '2×',
             steps: ['pick', 'present', 'transfer', 'place'], init: ['is-run', '', '', ''], initMsg: 'pick · running',
             track: T([[2.93, 0, 'is-retry', 'pick · check failed → try 2 (pick_depth 0.036)'], [5.0, 0, 'is-ok', 'pick · check passed on try 2'], [5.05, 1, 'is-run', 'present · running'], [5.88, 1, 'is-ok', 'present · check passed'], [5.9, 2, 'is-run', 'transfer · running'], [7.6, 2, 'is-ok', 'transfer · check passed'], [7.62, 3, 'is-run', 'place · running'], [8.63, 3, 'is-ok', 'task check passed: success']]),
             cues: [
-              { t: 2.93, kind: 'retry', pill: 'Check failed · no model call', title: 'Too shallow, so try 2 grasps 6 mm deeper' },
+              { t: 2.93, kind: 'retry', pill: 'Check failed, no model call', title: 'Too shallow, so try 2 grasps 6 mm deeper' },
               { t: 5.0, kind: 'ok', pill: 'Recovered in place', title: 'The block is lifted and handed over' }] },
-          { label: 'LIBERO · Mug in the microwave', sub: 'released 7 mm higher', video: 'case-lb-microwave', dur: 13.83, speed: '2×', tag: 'LIBERO · Mug into the microwave',
+          { title: 'Released 7 mm higher', task: 'Mug into the microwave, LIBERO', video: 'case-lb-microwave', dur: 13.83, speed: '2×',
             steps: ['pickup', 'place', 'close'], init: ['is-run', '', ''], initMsg: 'pickup · running',
             track: T([[2.72, 0, 'is-ok', 'pickup · check passed'], [2.75, 1, 'is-run', 'place · running'], [5.72, 1, 'is-retry', 'place · check failed → try 2 (release_z 1.03)'], [10.12, 1, 'is-ok', 'place · check passed on try 2'], [10.15, 2, 'is-run', 'close · running'], [13.07, 2, 'is-ok', 'task check passed: success']]),
             cues: [
-              { t: 5.72, kind: 'retry', pill: 'Check failed · no model call', title: 'It stopped short, so try 2 releases 7 mm higher' },
+              { t: 5.72, kind: 'retry', pill: 'Check failed, no model call', title: 'It stopped short, so try 2 releases 7 mm higher' },
               { t: 10.12, kind: 'ok', pill: 'Recovered in place', title: 'The mug clears the rim and the door closes' }] },
-          { label: 'DexJoCo · Hanoi7', sub: 'when the tries run out', video: 'mech-stop', dur: 10.7, speed: '8×', tag: 'DexJoCo · Tower of Hanoi',
+          { title: 'When the tries run out', task: 'Tower of Hanoi, DexJoCo', pos: '50% 75%', video: 'mech-stop', dur: 10.7, speed: '8×',
             steps: seq7, init: ['is-ok', 'is-ok', 'is-ok', 'is-run', '', '', ''], initMsg: 'm4_pick · running',
             track: T([[1.64, 3, 'is-retry', 'm4_pick · check failed → try 2'], [4.19, 3, 'is-retry', 'm4_pick · check failed → try 3 (squeeze_gain 1.8)'], [6.75, 3, 'is-retry', 'm4_pick · check failed → try 4 (grasp_dz 0.014)'], [9.3, 3, 'is-no', 'm4_pick · tries ran out → the run stops at move 4']]),
             cues: [
-              { t: 4.19, kind: 'retry', pill: 'A bounded sweep · no model call', title: 'Drill tries other grasp values before it spends a token' },
-              { t: 9.3, kind: 'no', pill: 'Tries ran out · hand back to the agent', title: 'A real bug: the run stops at move 4' }] }
+              { t: 4.19, kind: 'retry', pill: 'A bounded sweep, no model call', title: 'Drill tries other grasp values before it spends a token' },
+              { t: 9.3, kind: 'no', pill: 'Tries ran out, hand back to the agent', title: 'A real bug: the run stops at move 4' }] }
         ]
       },
       drill: {
         split: true,
-        desc: 'Same layout, same robot time: from the start, or from the step that failed.',
         cases: [
-          { label: 'DexJoCo · Hanoi7', sub: 'move 4', videoA: 'mech-start', videoB: 'mech-saved', dur: 10.87, speed: '6×', mult: 6,
-            tagA: 'From the start', tagB: 'From the saved state',
+          { title: 'Start at move 4', task: 'Tower of Hanoi, DexJoCo', pos: '30% 50%', videoA: 'mech-start', videoB: 'mech-saved', dur: 10.87, speed: '6×', mult: 6,
             stepsA: seq7, initA: ['', '', '', '', '', '', ''], initMsgA: 'survey · running',
             stepsB: seq7, initB: ['is-saved', 'is-saved', 'is-saved', 'is-run', '', '', ''], initMsgB: 'state after move 3 restored · m4_pick · running',
             trackA: T([[0.89, 0, 'is-run', 'm1_pick · running'], [4.91, 0, 'is-ok', 'move 1 · checks passed'], [5.68, 1, 'is-run', 'm2_pick · running'], [9.09, 1, 'is-ok', 'move 2 · checks passed']]),
             trackB: T([[4.91, 3, 'is-ok', 'move 4 · checks passed'], [5.68, 4, 'is-run', 'm5_pick · running'], [9.14, 4, 'is-ok', 'move 5 · checks passed']]),
             cues: [
-              { t: 0.45, kind: 'drill', pill: 'Same layout · same robot time', title: 'Skip what already works and start at move 4' },
+              { t: 0.45, kind: 'drill', pill: 'Same layout, same robot time', title: 'Skip what already works and start at move 4' },
               { t: 4.91, kind: 'ok', pill: '29 s of robot time', title: 'Left has finished move 1, right has passed move 4' },
-              { t: 9.14, kind: 'drill', pill: '55 s of robot time', title: 'Left replayed moves 1 and 2, right worked on 4 and 5' }] },
-          { label: 'LIBERO · Mug and pudding', sub: 'three tries in the time of one', videoA: 'practice-lb-living6-from-start', videoB: 'practice-lb-living6-from-saved', dur: 12.43, speed: '3×', mult: 3,
-            tagA: 'From the start', tagB: 'From the saved state',
+              { t: 9.14, kind: 'drill', pill: '55 s of robot time', title: 'Left replayed moves 1\u00a0and\u00a02, right worked on 4\u00a0and\u00a05' }] },
+          { title: 'Three tries in the time of one', task: 'Mug and pudding, LIBERO', pos: '56% 50%', videoA: 'practice-lb-living6-from-start', videoB: 'practice-lb-living6-from-saved', dur: 12.43, speed: '3×', mult: 3,
             stepsA: ['mug', 'pudding'], initA: ['is-run', ''], initMsgA: 'place_mug · running',
             stepsB: ['mug', 'pudding'], initB: ['is-saved', 'is-run'], initMsgB: 'stage 1 state restored · try 1',
             trackA: T([[3.8, 0, 'is-ok', 'place_mug · check passed'], [3.8, 1, 'is-run', 'place_pudding · running'], [8.71, 1, 'is-retry', 'place_pudding · check failed → try 2'], [11.94, 1, 'is-no', 'mug knocked off the plate · run stopped']]),
@@ -244,8 +494,7 @@
               { t: 0.45, kind: 'drill', pill: 'State after stage 1 restored', title: 'On the right the mug is already on the plate' },
               { t: 5.13, kind: 'retry', pill: 'Try 1 missed', title: 'The right run restores the state and starts try 2' },
               { t: 11.94, kind: 'drill', pill: 'Same robot time', title: 'One ruined run against three tries of the failed step' }] },
-          { label: 'RoboTwin · Hang the mug', sub: 'after a detector fix', videoA: 'practice-rt-hanging_mug-from-start', videoB: 'practice-rt-hanging_mug-from-saved', dur: 8.6, speed: '2×', mult: 2,
-            tagA: 'From the start', tagB: 'From the saved state',
+          { title: 'After a detector fix', task: 'Hang the mug, RoboTwin', pos: '30% 50%', videoA: 'practice-rt-hanging_mug-from-start', videoB: 'practice-rt-hanging_mug-from-saved', dur: 8.6, speed: '2×', mult: 2,
             stepsA: ['stage mug', 'hang mug'], initA: ['is-run', ''], initMsgA: 'stage_mug · running',
             stepsB: ['stage mug', 'hang mug'], initB: ['is-saved', 'is-run'], initMsgB: 'stage 1 state restored · try 1',
             trackA: T([[4.82, 0, 'is-ok', 'stage_mug · check passed'], [4.82, 1, 'is-run', 'thread_handle · running'], [6.78, 1, 'is-no', 'thread_handle · failed: the rack was misdetected'], [7.85, 1, 'is-no', 'the mug ends on its side · run stopped']]),
@@ -256,22 +505,21 @@
         ]
       },
       whole: {
-        desc: 'A fix counts once the whole program passes on a new layout.',
         cases: [
-          { label: 'DexJoCo · Hanoi7', sub: 'seven moves on a new layout', video: 'mech-whole', dur: 13.67, speed: '16×', tag: 'DexJoCo · Tower of Hanoi',
+          { title: 'Seven moves on a new layout', task: 'Tower of Hanoi, DexJoCo', pos: '50% 65%', video: 'mech-whole', dur: 13.67, speed: '16×',
             steps: seq7, init: ['', '', '', '', '', '', ''], initMsg: 'survey · running',
             track: T([[0.33, 0, 'is-run', 'm1_pick · running'], [1.67, 0, 'is-ok', 'move 1 · checks passed'], [1.96, 1, 'is-run', 'm2_pick · running'], [3.24, 1, 'is-ok', 'move 2 · checks passed'], [3.53, 2, 'is-run', 'm3_pick · running'], [4.89, 2, 'is-ok', 'move 3 · checks passed'], [5.19, 3, 'is-run', 'm4_pick · running'], [6.65, 3, 'is-ok', 'move 4 · checks passed'], [6.94, 4, 'is-run', 'm5_pick · running'], [8.22, 4, 'is-ok', 'move 5 · checks passed'], [8.51, 5, 'is-run', 'm6_pick · running'], [9.81, 5, 'is-ok', 'move 6 · checks passed'], [10.1, 6, 'is-run', 'm7_pick · running'], [11.65, 6, 'is-ok', 'all 7 moves · every check passed']]),
             cues: [
               { t: 5.19, kind: 'drill', pill: 'A live composition test', title: 'Move 4 now runs after live moves 1 to 3' },
               { t: 6.65, kind: 'ok', pill: 'The fix holds in the flow', title: 'Move 4 passes in the full run' },
-              { t: 11.65, kind: 'ok', pill: 'All 7 moves · no model call', title: 'It passes on a board pose it has not seen' }] },
-          { label: 'DexJoCo · Cook and pack', sub: 'one part of fourteen steps', video: 'mech-part', dur: 9.0, speed: '3×', tag: 'DexJoCo · Cook and pack',
+              { t: 11.65, kind: 'ok', pill: 'All 7 moves, no model call', title: 'It passes on a board pose it has not seen' }] },
+          { title: 'One part of fourteen steps', task: 'Cook and pack, DexJoCo', pos: '50% 25%', video: 'mech-part', dur: 9.0, speed: '3×',
             steps: ['door', 'hot dog', 'close', 'start', 'box', 'basket'], init: ['is-run', 'is-skip', 'is-skip', 'is-skip', 'is-skip', 'is-skip'], initMsg: 'steps 1 to 3 of 14 · open_door · running',
             track: T([[7.58, 0, 'is-ok', 'open_door · check passed · state saved']]),
             cues: [
               { t: 0.45, kind: 'drill', pill: 'One part, practised alone', title: 'Only the door steps of the 14-step program run' },
               { t: 7.58, kind: 'ok', pill: 'State saved', title: 'The door passes and its end state is saved' }] },
-          { label: 'LIBERO · Mug and pudding', sub: 'tries until it passes', video: 'practice-lb-living6-from-saved-all6', dur: 17.1, speed: '4×', tag: 'LIBERO · Mug and pudding',
+          { title: 'Tries until it passes', task: 'Mug and pudding, LIBERO', video: 'practice-lb-living6-from-saved-all6', dur: 17.1, speed: '4×',
             steps: ['mug', 'pudding'], init: ['is-saved', 'is-run'], initMsg: 'stage 1 state restored · try 1',
             track: T([[3.85, 1, 'is-retry', 'try 1 failed (1 of 2) → try 2'], [7.16, 1, 'is-retry', 'try 2 failed (0 of 2) → try 3'], [9.73, 1, 'is-retry', 'try 3: the check passed, but the mug fell (1 of 2) → try 4, new release height'], [12.12, 1, 'is-ok', 'try 4 passed (2 of 2)'], [14.35, 1, 'is-ok', 'try 5 passed (2 of 2)'], [16.73, 1, 'is-ok', 'try 6 passed (2 of 2): the new values go into the program']]),
             cues: [
@@ -280,264 +528,26 @@
         ]
       }
     };
-
-    var calm2 = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var els = {
-      view: G('ms-view'), single: G('ms-pane-single'), split: G('ms-pane-split'),
-      vid: G('ms-video'), vidA: G('ms-video-a'), vidB: G('ms-video-b'),
-      tag: G('ms-tag'), tagA: G('ms-tag-a'), tagB: G('ms-tag-b'), clock: G('ms-clock'),
-      desc: G('ms-desc'), cases: G('ms-cases'), speed: G('ms-speed'), auto: G('ms-autopause'),
-      co: G('ms-callout'), coPill: G('ms-co-pill'), coTitle: G('ms-co-title'), coBar: G('ms-co-bar'), coGo: G('ms-co-go'),
-      play: G('ms-play'), prev: G('ms-prev'), next: G('ms-next'), scrub: G('ms-scrub'), fill: G('ms-fill'), dots: G('ms-dots'), time: G('ms-time'),
-      wrap: G('ms-steps-wrap'), stepsA: G('ms-steps-a'), stepsB: G('ms-steps-b'),
-      barA: G('ms-bar-a'), msgA: G('ms-msg-a'), barB: G('ms-bar-b'), msgB: G('ms-msg-b')
-    };
-    var S = { tab: 'retry', idx: 0, cur: null, auto: !calm2, pausedByCue: false, userPaused: calm2, timer: 0, consumed: [], inView: false, raf: 0, lastShown: -1 };
-
-    var master = function () { return S.cur.split ? els.vidA : els.vid; };
-    var each = function (fn) { if (S.cur.split) { fn(els.vidA); fn(els.vidB); } else fn(els.vid); };
-    var fmt = function (t) { t = Math.max(0, t); var m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ':' + (s < 10 ? '0' : '') + s; };
-    var safePlay = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-
-    function buildBar(bar, steps) {
-      bar.innerHTML = '';
-      steps.forEach(function (label) { var li = document.createElement('li'); li.textContent = label; bar.appendChild(li); });
-    }
-    function paint(bar, msg, init, initMsg, track, t) {
-      var chips = bar.children, state = init.slice(), text = initMsg;
-      track.forEach(function (e) { if (t >= e.t) { state[e.step] = e.cls; if (e.msg) text = e.msg; } });
-      for (var i = 0; i < chips.length; i++) { if (chips[i].className !== state[i]) chips[i].className = state[i]; }
-      if (msg.textContent !== text) msg.textContent = text;
-    }
-    function draw() {
-      var c = S.cur, v = master(), t = v.currentTime || 0, dur = c.dur;
-      els.fill.style.width = Math.min(100, t / dur * 100) + '%';
-      els.scrub.setAttribute('aria-valuenow', String(Math.round(t / dur * 100)));
-      els.time.textContent = fmt(t) + ' / ' + fmt(dur);
-      if (c.split) {
-        els.clock.textContent = 'Robot time \u00b7 ' + Math.round(t * c.mult) + ' s';
-        paint(els.barA, els.msgA, c.initA, c.initMsgA, c.trackA, t);
-        paint(els.barB, els.msgB, c.initB, c.initMsgB, c.trackB, t);
-      } else {
-        paint(els.barA, els.msgA, c.init, c.initMsg, c.track, t);
-      }
-    }
-    function setPlayIcon() { els.play.textContent = (!master().paused && !S.pausedByCue) ? '\u275a\u275a' : '\u25b6'; }
-
-    function hideCue() {
-      clearTimeout(S.timer); S.timer = 0;
-      els.co.hidden = true;
-      els.coBar.style.transition = 'none'; els.coBar.style.width = '0';
-      Array.prototype.forEach.call(els.dots.children, function (d) { d.classList.remove('is-on'); });
-    }
-    function showCue(i, countdown) {
-      var cue = S.cur.cues[i];
-      each(function (v) { v.pause(); });
-      S.pausedByCue = true; S.lastShown = i;
-      els.co.className = 'ms-callout ms-callout--' + cue.kind;
-      els.coPill.textContent = cue.pill; els.coTitle.textContent = cue.title;
-      els.co.hidden = false;
-      Array.prototype.forEach.call(els.dots.children, function (d, k) { d.classList.toggle('is-on', k === i); });
-      clearTimeout(S.timer); S.timer = 0;
-      els.coBar.style.transition = 'none'; els.coBar.style.width = '0';
-      if (countdown) {
-        void els.coBar.offsetWidth;
-        els.coBar.style.transition = 'width 3s linear'; els.coBar.style.width = '100%';
-        S.timer = setTimeout(resume, 3000);
-      }
-      setPlayIcon();
-    }
-    function resume() {
-      hideCue();
-      S.pausedByCue = false; S.userPaused = false;
-      each(safePlay); loop(); setPlayIcon();
-    }
-    function sync(time) {
-      each(function (v) { try { v.currentTime = time; } catch (e) {} });
-    }
-    function seek(time, quiet) {
-      var cues = S.cur.cues;
-      time = Math.max(0, Math.min(S.cur.dur - 0.01, time));
-      sync(time);
-      for (var i = 0; i < cues.length; i++) S.consumed[i] = cues[i].t <= time + 0.05;
-      if (!quiet) { hideCue(); S.pausedByCue = false; }
-      draw();
-    }
-    function jump(i) {
-      var cue = S.cur.cues[i];
-      if (!cue) return;
-      seek(cue.t + 0.02, true);
-      for (var k = 0; k < S.cur.cues.length; k++) S.consumed[k] = S.cur.cues[k].t <= cue.t + 0.05;
-      S.userPaused = true;
-      showCue(i, false);
-    }
-    function currentCueIndex(t) {
-      var cues = S.cur.cues, idx = -1;
-      for (var i = 0; i < cues.length; i++) if (cues[i].t <= t + 0.03) idx = i;
-      return idx;
-    }
-
-    function tick() {
-      S.raf = 0;
-      var c = S.cur, v = master();
-      if (!v.paused && !S.pausedByCue) {
-        var t = v.currentTime;
-        if (c.split && !els.vidB.paused && els.vidB.readyState >= 2 && Math.abs(els.vidB.currentTime - t) > 0.14) els.vidB.currentTime = t;
-        if (S.auto) {
-          for (var i = 0; i < c.cues.length; i++) {
-            if (!S.consumed[i] && t >= c.cues[i].t && t < c.cues[i].t + 0.6) {
-              S.consumed[i] = true;
-              for (var k = 0; k < i; k++) S.consumed[k] = true;
-              showCue(i, true);
-              break;
-            }
-          }
-        }
-      }
-      draw();
-      if (!v.paused && !S.pausedByCue) loop();
-    }
-    function loop() { if (!S.raf) S.raf = requestAnimationFrame(tick); }
-
-    function onEnded() {
-      for (var i = 0; i < S.cur.cues.length; i++) S.consumed[i] = false;
-      hideCue(); S.pausedByCue = false;
-      sync(0); draw();
-      if (S.inView && !S.userPaused) { each(safePlay); loop(); }
-      setPlayIcon();
-    }
-    [els.vid, els.vidA].forEach(function (v) {
-      v.addEventListener('ended', onEnded);
-      v.addEventListener('play', function () { loop(); setPlayIcon(); });
-      v.addEventListener('pause', setPlayIcon);
-      v.addEventListener('seeked', draw);
-      v.addEventListener('timeupdate', function () { if (v.paused) draw(); });
-      v.addEventListener('click', function () { togglePlay(); });
-    });
-    els.vidB.addEventListener('click', function () { togglePlay(); });
-
-    function togglePlay() {
-      if (S.pausedByCue) { resume(); return; }
-      var v = master();
-      if (v.paused) { S.userPaused = false; each(safePlay); loop(); }
-      else { S.userPaused = true; each(function (x) { x.pause(); }); }
-      setPlayIcon();
-    }
-
-    function buildDots() {
-      els.dots.innerHTML = '';
-      S.cur.cues.forEach(function (cue, i) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'ms-dot ms-dot--' + cue.kind;
-        b.style.left = (cue.t / S.cur.dur * 100) + '%';
-        b.setAttribute('aria-label', cue.title);
-        b.title = cue.pill + ': ' + cue.title;
-        b.addEventListener('click', function (e) { e.stopPropagation(); jump(i); });
-        els.dots.appendChild(b);
-      });
-    }
-
-    function setSrc(v, name, poster) {
-      var src = V + name + '.mp4';
-      if (v.getAttribute('src') !== src) { v.src = src; v.preload = 'auto'; }
-      v.poster = I + poster + '.jpg';
-    }
-    function load(tab, idx) {
-      hideCue();
-      if (S.cur) each(function (v) { v.pause(); });
-      S.tab = tab; S.idx = idx; S.pausedByCue = false; S.consumed = []; S.lastShown = -1;
-      var m = MECH[tab], c = m.cases[idx];
-      c.split = !!m.split; c.cues = c.cues || [];
-      S.cur = c;
-      Array.prototype.forEach.call(document.querySelectorAll('.simtab'), function (b) {
-        var on = b.dataset.mech === tab;
-        b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on));
-      });
-      els.desc.textContent = m.desc;
-      els.cases.innerHTML = '';
-      m.cases.forEach(function (cc, i) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'ms-case' + (i === idx ? ' is-on' : '');
-        b.textContent = cc.label + ' \u2014 ' + cc.sub;
-        b.addEventListener('click', function () { load(tab, i); if (S.inView && !calm2) { S.userPaused = false; each(safePlay); loop(); } });
-        els.cases.appendChild(b);
-      });
-      els.speed.textContent = c.speed;
-      els.single.hidden = c.split; els.split.hidden = !c.split;
-      els.view.className = 'mechstage__view ' + (c.split ? 'is-split' : 'is-single');
-      els.wrap.className = 'ms-steps-wrap' + (c.split ? ' is-split' : '');
-      els.stepsB.hidden = !c.split;
-      if (c.split) {
-        setSrc(els.vidA, c.videoA, c.videoA); setSrc(els.vidB, c.videoB, c.videoB);
-        els.tagA.textContent = c.tagA; els.tagB.textContent = c.tagB;
-        buildBar(els.barA, c.stepsA); buildBar(els.barB, c.stepsB);
-        els.clock.hidden = false;
-      } else {
-        setSrc(els.vid, c.video, c.video);
-        els.tag.textContent = c.tag;
-        buildBar(els.barA, c.steps);
-      }
-      buildDots();
-      sync(0); draw(); setPlayIcon();
-    }
-
-    Array.prototype.forEach.call(document.querySelectorAll('.simtab'), function (b) {
-      b.addEventListener('click', function () {
-        if (b.dataset.mech === S.tab) return;
-        var order = $$('.simtab').map(function (x) { return x.dataset.mech; });
-        var dx = order.indexOf(b.dataset.mech) > order.indexOf(S.tab) ? 14 : -14;
-        load(b.dataset.mech, 0);
-        [els.desc, $('.mechstage__top')].forEach(function (n) { enter(n, dx, 0); });
-        if (S.inView && !calm2) { S.userPaused = false; each(safePlay); loop(); }
+    Object.keys(LEARN).forEach(function (k) {
+      LEARN[k].cases.forEach(function (c) {
+        c.split = !!LEARN[k].split;
+        if (c.split) { c.srcA = V + c.videoA + '.mp4'; c.srcB = V + c.videoB + '.mp4'; c.posterA = I + c.videoA + '.jpg'; c.posterB = I + c.videoB + '.jpg'; }
+        else { c.src = V + c.video + '.mp4'; c.poster = I + c.video + '.jpg'; }
       });
     });
-    els.auto.setAttribute('aria-pressed', String(S.auto));
-    els.auto.textContent = 'Auto-pause: ' + (S.auto ? 'On' : 'Off');
-    els.auto.addEventListener('click', function () {
-      S.auto = !S.auto;
-      els.auto.setAttribute('aria-pressed', String(S.auto));
-      els.auto.textContent = 'Auto-pause: ' + (S.auto ? 'On' : 'Off');
-    });
-    els.coGo.addEventListener('click', resume);
-    els.play.addEventListener('click', togglePlay);
-    els.next.addEventListener('click', function () {
-      var t = master().currentTime, cues = S.cur.cues, i;
-      var from = S.pausedByCue ? S.lastShown + 1 : currentCueIndex(t) + 1;
-      i = Math.min(from, cues.length - 1);
-      jump(i);
-    });
-    els.prev.addEventListener('click', function () {
-      var t = master().currentTime, i = S.pausedByCue ? S.lastShown - 1 : currentCueIndex(t - 0.8);
-      jump(Math.max(0, i));
-    });
-    function scrubTo(e) {
-      var r = els.scrub.getBoundingClientRect();
-      seek((e.clientX - r.left) / r.width * S.cur.dur);
-      if (!master().paused) loop();
-    }
-    els.scrub.addEventListener('click', scrubTo);
-    els.scrub.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { seek(master().currentTime + 1); e.preventDefault(); }
-      else if (e.key === 'ArrowLeft') { seek(master().currentTime - 1); e.preventDefault(); }
-      else if (e.key === ' ') { togglePlay(); e.preventDefault(); }
-    });
+    half($('#duo-learn'), LEARN);
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        S.inView = en[0].isIntersecting;
-        if (S.inView) {
-          if (!calm2 && !S.userPaused && !S.pausedByCue) { each(safePlay); loop(); }
-        } else {
-          if (S.pausedByCue) { hideCue(); S.pausedByCue = false; }
-          each(function (v) { v.pause(); });
-        }
-        setPlayIcon();
-      }, { threshold: 0.3 }).observe(stage);
-    } else {
-      S.inView = true;
-    }
-    load('retry', 0);
+    // the highlights are listed in the page itself: one button per clip
+    var SHOW = {}, show = $('#duo-show');
+    $$('.duo__film', show).forEach(function (f) {
+      var bench = $('.duo__tab[data-tab="' + f.dataset.tab + '"]', show).textContent.trim();
+      SHOW[f.dataset.tab] = { cases: $$('.duo__thumb', f).map(function (t) {
+        return { title: t.dataset.name, task: bench, src: t.dataset.src, poster: $('img', t).getAttribute('src'), rate: +t.dataset.rate, full: t.dataset.full, pos: t.dataset.pos, cues: [] };
+      }) };
+    });
+    half(show, SHOW);
   })();
+
 
   /* ── Figure zoom ── */
   var zoom = $('#zoom'), zoomImg = $('#zoom-img');
@@ -552,66 +562,20 @@
   });
   if (zoom) zoom.addEventListener('click', function (e) { if (e.target === zoom || e.target === zoomImg) zoom.close(); });
 
-  /* ── Simulation gallery: tiles loop while on screen (on hover under reduced motion);
-        a click opens the full clip. ── */
-  var tiles = $$('.tile video');
-  var loopOn = function (v) {
-    if (!v.offsetParent) { v.pause(); return; }   // tiles in a hidden tab or a closed fold never load
-    if (!v.getAttribute('src')) v.src = v.dataset.loop;
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-  };
-  if (!calm && 'IntersectionObserver' in window) {
-    var tileSeen = new IntersectionObserver(function (en) {
-      en.forEach(function (e) { if (e.isIntersecting) loopOn(e.target); else e.target.pause(); });
-    }, { rootMargin: '120px 0px' });
-    tiles.forEach(function (v) { tileSeen.observe(v); });
-  } else {
-    tiles.forEach(function (v) {
-      v.parentNode.addEventListener('mouseenter', function () { loopOn(v); });
-      v.parentNode.addEventListener('mouseleave', function () { v.pause(); });
-    });
+  /* ── Large clip: "Enlarge" opens the clip on screen in a dialog, from the same moment ── */
+  function openWatch(clip, time, done) {
+    var watch = $('#watch'), vid = $('#watch-video');
+    if (!watch.showModal) { window.open(clip.src, '_blank'); done(); return; }
+    vid.poster = clip.poster;
+    vid.src = clip.src;
+    vid.currentTime = time;
+    $('#watch-cap').textContent = clip.full;
+    watch.showModal();
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    watch.addEventListener('close', function () { vid.pause(); vid.removeAttribute('src'); vid.load(); done(); }, { once: true });
   }
-  /* ── Simulation highlights: one benchmark at a time; folded tiles load only when opened ── */
-  (function () {
-    var tabs = $$('.benchtab'), panels = $$('.benchpanel');
-    tabs.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var was = tabs.indexOf($('.benchtab.is-on'));
-        tabs.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); });
-        panels.forEach(function (p) {
-          var on = p.id === b.dataset.bench;
-          p.hidden = !on;
-          if (!on) $$('video', p).forEach(function (v) { v.pause(); });
-        });
-        var open = $('#' + b.dataset.bench);
-        if (was !== tabs.indexOf(b)) enter(open, tabs.indexOf(b) > was ? 14 : -14, 0);
-        if (open && !calm) $$('.tile video', open).forEach(function (v) { if (v.offsetParent) loopOn(v); });
-      });
-    });
-    $$('.simmore').forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        $$('.tile video', d).forEach(function (v) {
-          if (d.open && !calm) loopOn(v); else v.pause();
-        });
-      });
-    });
-  })();
-
-  var watch = $('#watch'), watchVid = $('#watch-video'), watchCap = $('#watch-cap');
-  $$('.tile__btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!watch.showModal) { window.open(b.dataset.src, '_blank'); return; }
-      watchVid.poster = $('video', b).poster;
-      watchVid.src = b.dataset.src;
-      watchCap.textContent = b.dataset.title;
-      watch.showModal();
-      var p = watchVid.play(); if (p && p.catch) p.catch(function () {});
-    });
-  });
-  if (watch) {
-    watch.addEventListener('close', function () { watchVid.pause(); watchVid.removeAttribute('src'); watchVid.load(); });
-    watch.addEventListener('click', function (e) { if (e.target === watch) watch.close(); });
-  }
+  var watchBox = $('#watch');
+  if (watchBox) watchBox.addEventListener('click', function (e) { if (e.target === watchBox) watchBox.close(); });
 
   /* ── Copy BibTeX: clipboard first; where the browser refuses, select the text and try the older copy command ── */
   var copyBtn = $('#bib-copy');
@@ -730,7 +694,14 @@
     var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     spies.forEach(function (sp) {
       var here = 0;
-      sp.targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) here = i; });
+      var before = -1;
+      sp.targets.forEach(function (el, i) {
+        if (!el) return;
+        var top = el.getBoundingClientRect().top;
+        // a subtitle right under its section's title waits until that title has scrolled away
+        if (top <= line && !(before > 40 && top - before < 120)) here = i;
+        before = top;
+      });
       if (atEnd) here = sp.targets.length - 1;
       sp.links.forEach(function (l, i) {
         l.classList.toggle(sp.cls, i === here);

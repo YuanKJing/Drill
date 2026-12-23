@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=bfd44458">
+<link rel="stylesheet" href="static/css/style.css?v=92abce7f">
 <link rel="stylesheet" href="static/css/method.css?v=bf6903f9">
 </head>
 <body>
@@ -428,334 +428,134 @@
   </div>
 </section>
 
-<!-- sim-demos:begin (rewritten 2026-12-17: one tabbed pause-and-explain player replaces the mechanism grid, the typical-runs block and the practice block) -->
+<!-- sim-demos:begin (2026-12-23: two matching halves, how a program is learned on the left and what the frozen programs do on the right;
+     same grid, same controls, one script: "Two halves" in main.js) -->
 <section class="simsec" aria-labelledby="sim-demos">
   <div class="wrap">
-    <header class="simsec__head">
-      <h2 id="sim-demos">Learned in simulation</h2>
-    </header>
+    <h2 id="sim-demos">Learned in simulation</h2>
+    <div class="duo">
 
-    <div class="simtabs" role="tablist" aria-label="Drill mechanisms">
-      <button type="button" class="simtab is-on" role="tab" aria-selected="true" data-mech="retry"><span class="simtab__num">1</span><span class="simtab__body"><b>Retry in place</b><small>no model call</small></span></button>
-      <button type="button" class="simtab" role="tab" aria-selected="false" data-mech="drill"><span class="simtab__num">2</span><span class="simtab__body"><b>Local drilling</b><small>from a saved state</small></span></button>
-      <button type="button" class="simtab" role="tab" aria-selected="false" data-mech="whole"><span class="simtab__num">3</span><span class="simtab__body"><b>Isolate &amp; verify</b><small>on a new layout</small></span></button>
+    <div class="duo__half" id="duo-learn">
+      <h3 class="robot__title">How Drill learns</h3>
+      <div class="duo__card">
+        <div class="duo__tabs" role="tablist" aria-label="How Drill learns">
+          <button type="button" class="duo__tab" role="tab" id="duo-learn-panel-retry" aria-controls="duo-learn-panel" aria-selected="true" data-tab="retry"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M21.500 13a8.500 8.500 0 1 1-2.700-6.200M19.500 2.500v4.800h-4.800"/></svg><span>Retry in place</span></button>
+          <button type="button" class="duo__tab" role="tab" id="duo-learn-panel-drill" aria-controls="duo-learn-panel" aria-selected="false" data-tab="drill"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 8.500h7v9H2zM25 8.500h7v9h-7z"/><path class="is-fill" d="M13.500 8.500h7v9h-7z"/></svg><span>Local drilling</span></button>
+          <button type="button" class="duo__tab" role="tab" id="duo-learn-panel-whole" aria-controls="duo-learn-panel" aria-selected="false" data-tab="whole"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M23 12v1a10 10 0 1 1-5.900-9.100M23 5 12.500 15.500l-3.500-3.500"/></svg><span>Isolate &amp; verify</span></button>
+          <i class="duo__ink" aria-hidden="true"></i>
+        </div>
+        <div id="duo-learn-panel" role="tabpanel" aria-labelledby="duo-learn-panel-retry">
+        <div class="duo__stage">
+          <div class="duo__screen">
+            <video class="duo__a" muted playsinline preload="none" poster="static/images/sim/mech-retry.jpg" aria-label="Simulation clip"></video>
+            <video class="duo__b" muted playsinline preload="none" aria-label="The same task from the saved state" hidden></video>
+          </div>
+          <p class="duo__cap"><b></b> <span></span></p>
+          <span class="duo__speed"></span>
+          <div class="duo__sides" hidden><span class="is-a">From the start</span><span class="duo__clock" title="Robot time"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.500V11l2.800 1.800M8 1.800h4M17 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><b>0 s</b></span><span class="is-b">From the saved state</span></div>
+          <div class="duo__cue" role="status" aria-live="polite" hidden>
+            <p><small></small><b></b></p>
+            <button type="button" class="duo__go">Continue</button>
+            <i aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="duo__deck">
+        <div class="duo__row" aria-hidden="true"><ol class="duo__steps"></ol><ol class="duo__steps" hidden></ol></div>
+        <div class="duo__ctrl">
+          <button type="button" class="duo__btn duo__play" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="is-play" d="M6 3.800v12.400L16.200 10z"/><path class="is-pause" d="M5 4h3.600v12H5zM11.400 4H15v12h-3.600z"/></svg></button>
+          <button type="button" class="duo__btn duo__prev" aria-label="Previous key moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 4.500 7 10l5.500 5.500"/></svg></button>
+          <button type="button" class="duo__btn duo__next" aria-label="Next key moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 4.500 13 10l-5.500 5.500"/></svg></button>
+          <div class="duo__scrub" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i class="duo__fill"></i><div class="duo__dots"></div></div>
+          <button type="button" class="duo__end duo__auto" aria-pressed="true">Auto-pause<i class="duo__switch" aria-hidden="true"></i></button>
+        </div>
+        <div class="duo__film" data-tab="retry" role="group" aria-label="Clips">
+          <button type="button" class="duo__thumb"><img src="static/images/sim/mech-retry.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/case-rt-handover.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/case-lb-microwave.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/mech-stop.jpg" alt="" loading="lazy" width="640" height="360"></button>
+        </div>
+        <div class="duo__film" data-tab="drill" role="group" aria-label="Clips" hidden>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/mech-saved.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/practice-lb-living6-from-saved.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/practice-rt-hanging_mug-from-saved.jpg" alt="" loading="lazy" width="640" height="360"></button>
+        </div>
+        <div class="duo__film" data-tab="whole" role="group" aria-label="Clips" hidden>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/mech-whole.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/mech-part.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb"><img src="static/images/sim/practice-lb-living6-from-saved-all6.jpg" alt="" loading="lazy" width="640" height="360"></button>
+        </div>
+        </div>
+        </div>
+      </div>
     </div>
 
-    <div class="mechstage" id="mech-stage">
-      <p class="mechstage__lead" id="ms-desc">A failed check tries the next value, in place.</p>
-      <div class="mechstage__top">
-        <div class="mechstage__cases" id="ms-cases" role="group" aria-label="Examples"></div>
-        <div class="mechstage__opts">
-          <button type="button" class="ms-toggle" id="ms-autopause" aria-pressed="true">Auto-pause: On</button>
-          <span class="ms-speed" id="ms-speed">4×</span>
+    <div class="duo__half" id="duo-show">
+      <h3 class="robot__title" id="sim">Simulation highlights</h3>
+      <div class="duo__card">
+        <div class="duo__tabs" role="tablist" aria-label="Simulation benchmarks">
+          <button type="button" class="duo__tab" role="tab" id="duo-show-panel-dexjoco" aria-controls="duo-show-panel" aria-selected="true" data-tab="dexjoco"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M8 24v-4L3.5 14.2a1.9 1.9 0 0 1 3-2.3L9 14.5V5a1.7 1.7 0 0 1 3.4 0v6V3.4a1.7 1.7 0 0 1 3.4 0V11V5a1.7 1.7 0 0 1 3.4 0v7V8.4a1.6 1.6 0 0 1 3.2 0V17c0 2.500-1.400 4-2.900 5v2"/></svg><span>DexJoCo</span></button>
+          <button type="button" class="duo__tab" role="tab" id="duo-show-panel-robotwin" aria-controls="duo-show-panel" aria-selected="false" data-tab="robotwin"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 24h12M9 24v-6l-4-7 8-6M13 5l3-2M13 5l4 2M25 24h12M31 24v-6l4-7-8-6M27 5l-3-2M27 5l-4 2"/></svg><span>RoboTwin 2.0</span></button>
+          <button type="button" class="duo__tab" role="tab" id="duo-show-panel-libero" aria-controls="duo-show-panel" aria-selected="false" data-tab="libero"><svg viewBox="0 0 22 26" aria-hidden="true"><path d="M3 24h12M9 24v-6l-4-7 8-6M13 5l3-2M13 5l4 2"/></svg><span>LIBERO-10</span></button>
+          <i class="duo__ink" aria-hidden="true"></i>
         </div>
-      </div>
-
-      <div class="mechstage__view is-single" id="ms-view">
-        <div class="ms-pane ms-pane--single" id="ms-pane-single">
-          <video id="ms-video" muted playsinline preload="metadata" poster="static/images/sim/mech-retry.jpg" src="static/videos/sim/mech-retry.mp4" aria-label="Mechanism clip"></video>
-          <span class="rcard__tag" id="ms-tag">DexJoCo · Tower of Hanoi</span>
-        </div>
-        <div class="ms-pane ms-pane--split" id="ms-pane-split" hidden>
-          <div class="ms-split__cell">
-            <video id="ms-video-a" muted playsinline preload="none" aria-label="From the start"></video>
-            <span class="rcard__tag simtag--a" id="ms-tag-a">From the start</span>
+        <div id="duo-show-panel" role="tabpanel" aria-labelledby="duo-show-panel-dexjoco">
+        <div class="duo__stage">
+          <div class="duo__screen">
+            <video class="duo__a" muted playsinline preload="none" poster="static/images/sim/result-hanoi.jpg" aria-label="Simulation clip"></video>
           </div>
-          <div class="ms-split__cell">
-            <video id="ms-video-b" muted playsinline preload="none" aria-label="From the saved state"></video>
-            <span class="rcard__tag simtag--b" id="ms-tag-b">From the saved state</span>
-          </div>
-          <span class="ms-clock" id="ms-clock">Robot time · 0 s</span>
+          <p class="duo__cap"><b></b> <span></span></p>
         </div>
-        <div class="ms-callout" id="ms-callout" role="status" aria-live="polite" hidden>
-          <div class="ms-callout__head">
-            <span class="ms-callout__pill" id="ms-co-pill"></span>
-            <button type="button" class="ms-callout__go" id="ms-co-go">Continue ▶</button>
-          </div>
-          <p class="ms-callout__title" id="ms-co-title"></p>
-          <div class="ms-callout__prog" aria-hidden="true"><i id="ms-co-bar"></i></div>
+        <div class="duo__deck">
+        <div class="duo__row"><p class="duo__rate"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><b></b></p></div>
+        <div class="duo__ctrl">
+          <button type="button" class="duo__btn duo__play" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="is-play" d="M6 3.800v12.400L16.200 10z"/><path class="is-pause" d="M5 4h3.600v12H5zM11.400 4H15v12h-3.600z"/></svg></button>
+          <button type="button" class="duo__btn duo__prev" aria-label="Previous clip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 4.500 7 10l5.500 5.500"/></svg></button>
+          <button type="button" class="duo__btn duo__next" aria-label="Next clip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 4.500 13 10l-5.500 5.500"/></svg></button>
+          <div class="duo__scrub" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i class="duo__fill"></i><div class="duo__dots"></div></div>
+          <button type="button" class="duo__end duo__big">Enlarge<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 3.500h5v5M16.500 3.500l-6 6M8.500 16.500h-5v-5M3.500 16.500l6-6"/></svg></button>
+        </div>
+        <div class="duo__film" data-tab="dexjoco" role="group" aria-label="Clips">
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/result-hanoi.mp4" data-pos="50% 85%" data-rate="83.3" data-name="Tower of Hanoi" data-full="Tower of Hanoi, two hands"><img src="static/images/sim/result-hanoi.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/result-stack.mp4" data-pos="50% 35%" data-rate="98.3" data-name="Block stacking" data-full="Block stacking, no demonstration given"><img src="static/images/sim/result-stack.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/result-cook.mp4" data-pos="50% 30%" data-rate="79.4" data-name="Cook and pack" data-full="Cook and pack"><img src="static/images/sim/result-cook.jpg" alt="" loading="lazy" width="640" height="360"></button>
+        </div>
+        <div class="duo__film" data-tab="robotwin" role="group" aria-label="Clips" hidden>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_dual_shoes.mp4" data-rate="92" data-name="Pack two shoes in the box" data-full="Pack two shoes in the box: 92% on 50 evaluation layouts"><img src="static/images/sim/place_dual_shoes.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/put_bottles_dustbin.mp4" data-rate="90" data-name="Throw the bottles away" data-full="Throw the bottles away: 90% on 50 evaluation layouts"><img src="static/images/sim/put_bottles_dustbin.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/hanging_mug.mp4" data-rate="92" data-name="Hang the mug" data-full="Hang the mug: 92% on 50 evaluation layouts"><img src="static/images/sim/hanging_mug.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/stack_bowls_three.mp4" data-rate="84" data-name="Stack three bowls" data-full="Stack three bowls: 84% on 50 evaluation layouts"><img src="static/images/sim/stack_bowls_three.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/blocks_ranking_rgb.mp4" data-rate="100" data-name="Order blocks red-green-blue" data-full="Order blocks red-green-blue: 100% on 50 evaluation layouts"><img src="static/images/sim/blocks_ranking_rgb.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/stack_blocks_three.mp4" data-rate="100" data-name="Stack three blocks" data-full="Stack three blocks: 100% on 50 evaluation layouts"><img src="static/images/sim/stack_blocks_three.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/blocks_ranking_size.mp4" data-rate="100" data-name="Order blocks by size" data-full="Order blocks by size: 100% on 50 evaluation layouts"><img src="static/images/sim/blocks_ranking_size.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_cans_plasticbox.mp4" data-rate="100" data-name="Put two cans in the box" data-full="Put two cans in the box: 100% on 50 evaluation layouts"><img src="static/images/sim/place_cans_plasticbox.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/handover_block.mp4" data-rate="62" data-name="Hand over the block" data-full="Hand over the block: 62% on 50 evaluation layouts"><img src="static/images/sim/handover_block.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_object_basket.mp4" data-rate="88" data-name="Put the object in the basket" data-full="Put the object in the basket: 88% on 50 evaluation layouts"><img src="static/images/sim/place_object_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/pick_dual_bottles.mp4" data-rate="100" data-name="Lift two bottles at once" data-full="Lift two bottles at once: 100% on 50 evaluation layouts"><img src="static/images/sim/pick_dual_bottles.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/beat_block_hammer.mp4" data-rate="94" data-name="Hit the block with a hammer" data-full="Hit the block with a hammer: 94% on 50 evaluation layouts"><img src="static/images/sim/beat_block_hammer.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/adjust_bottle.mp4" data-rate="96" data-name="Pick up the bottle upright" data-full="Pick up the bottle upright: 96% on 50 evaluation layouts"><img src="static/images/sim/adjust_bottle.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_container_plate.mp4" data-rate="90" data-name="Place the bowl on the plate" data-full="Place the bowl on the plate: 90% on 50 evaluation layouts"><img src="static/images/sim/place_container_plate.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_empty_cup.mp4" data-rate="100" data-name="Place the cup on the coaster" data-full="Place the cup on the coaster: 100% on 50 evaluation layouts"><img src="static/images/sim/place_empty_cup.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/place_a2b_left.mp4" data-rate="84" data-name="Place one object left of another" data-full="Place one object left of another: 84% on 50 evaluation layouts"><img src="static/images/sim/place_a2b_left.jpg" alt="" loading="lazy" width="640" height="360"></button>
+        </div>
+        <div class="duo__film" data-tab="libero" role="group" aria-label="Clips" hidden>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen6_mug_microwave.mp4" data-rate="98" data-name="Mug into the microwave" data-full="Put the mug in the microwave and close it: 98% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen6_mug_microwave.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen4_bowl_drawer.mp4" data-rate="100" data-name="Bowl into the drawer" data-full="Put the bowl in the drawer and close it: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen4_bowl_drawer.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living6_mug_plate_pudding.mp4" data-rate="100" data-name="Mug on the plate, pudding beside" data-full="Put the mug on the plate and the pudding to its right: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living6_mug_plate_pudding.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen3_stove_moka.mp4" data-rate="100" data-name="Stove on, moka pot on it" data-full="Turn on the stove and put the moka pot on it: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen3_stove_moka.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-kitchen8_two_moka.mp4" data-rate="100" data-name="Both moka pots on the stove" data-full="Put both moka pots on the stove: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-kitchen8_two_moka.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living5_two_mugs_plates.mp4" data-rate="100" data-name="Two mugs on two plates" data-full="Put the white mug on the left plate and the yellow mug on the right plate: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living5_two_mugs_plates.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living1_soup_cheese_basket.mp4" data-rate="100" data-name="Soup and cheese in the basket" data-full="Put the soup and the cream cheese in the basket: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living1_soup_cheese_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living2_soup_sauce_basket.mp4" data-rate="100" data-name="Soup and sauce in the basket" data-full="Put the soup and the tomato sauce in the basket: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living2_soup_sauce_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-living2_cheese_butter_basket.mp4" data-rate="100" data-name="Cheese and butter in the basket" data-full="Put the cream cheese and the butter in the basket: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-living2_cheese_butter_basket.jpg" alt="" loading="lazy" width="640" height="360"></button>
+          <button type="button" class="duo__thumb" data-src="static/videos/sim/lb-study1_book_caddy.mp4" data-rate="100" data-name="Book into the caddy" data-full="Put the book in the back compartment of the caddy: 100% on LIBERO’s 50 initial states"><img src="static/images/sim/lb-study1_book_caddy.jpg" alt="" loading="lazy" width="640" height="360"></button>
+        </div>
+        </div>
         </div>
       </div>
+    </div>
 
-      <div class="ms-ctrl">
-        <button type="button" class="ms-btn" id="ms-play" aria-label="Play or pause">❚❚</button>
-        <button type="button" class="ms-btn ms-btn--step" id="ms-prev" aria-label="Previous key moment">‹ Prev</button>
-        <button type="button" class="ms-btn ms-btn--step" id="ms-next" aria-label="Next key moment">Next ›</button>
-        <div class="ms-scrub" id="ms-scrub" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-          <div class="ms-scrub__fill" id="ms-fill"></div>
-          <div class="ms-scrub__dots" id="ms-dots"></div>
-        </div>
-        <span class="ms-time" id="ms-time">0:00 / 0:12</span>
-      </div>
-
-      <div class="ms-steps-wrap" id="ms-steps-wrap">
-        <div class="steps" id="ms-steps-a" aria-hidden="true">
-          <ol class="steps__bar" id="ms-bar-a"></ol>
-          <p class="steps__msg" id="ms-msg-a"></p>
-        </div>
-        <div class="steps" id="ms-steps-b" aria-hidden="true" hidden>
-          <ol class="steps__bar" id="ms-bar-b"></ol>
-          <p class="steps__msg" id="ms-msg-b"></p>
-        </div>
-      </div>
-      <p class="steps__legend mechstage__foot" aria-hidden="true"><span><i class="is-run"></i>running</span><span><i class="is-ok"></i>passed</span><span><i class="is-retry"></i>trying again</span><span><i class="is-no"></i>stopped</span><span><i class="is-saved"></i>restored</span></p>
     </div>
 <!-- sim-demos:end -->
-
-    <!-- Simulation highlights, a part of Learned in simulation -->
-    <div class="simhl">
-    <div class="sec-head">
-      <h3 class="robot__title" id="sim">Simulation highlights</h3>
-      <p>Frozen programs on evaluation layouts, with no model call.</p>
-    </div>
-
-    <div class="benchtabs" role="tablist" aria-label="Simulation benchmarks">
-      <button type="button" class="benchtab is-on" role="tab" aria-selected="true" aria-controls="bench-dexjoco" data-bench="bench-dexjoco"><b>DexJoCo</b><small>3 long tasks</small></button>
-      <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-robotwin" data-bench="bench-robotwin"><b>RoboTwin 2.0</b><small>90.4% mean · 16 tasks</small></button>
-      <button type="button" class="benchtab" role="tab" aria-selected="false" aria-controls="bench-libero" data-bench="bench-libero"><b>LIBERO-10</b><small>97.5% mean · 10 tasks</small></button>
-    </div>
-
-    <div class="benchpanel" id="bench-dexjoco" role="tabpanel">
-      <div class="tiles tiles--3">
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Tower of Hanoi"
-                  data-src="static/videos/sim/result-hanoi.mp4" data-title="Tower of Hanoi, two hands">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-hanoi.jpg" data-loop="static/videos/sim/result-hanoi.mp4"></video>
-            <span class="tile__metric">83.3% · 7 moves</span>
-          </button>
-          <figcaption><span class="tile__name">Tower of Hanoi</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Block stacking"
-                  data-src="static/videos/sim/result-stack.mp4" data-title="Block stacking, no demonstration given">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-stack.jpg" data-loop="static/videos/sim/result-stack.mp4"></video>
-            <span class="tile__metric">98.3% · 0 demos</span>
-          </button>
-          <figcaption><span class="tile__name">Block stacking</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Cook and pack"
-                  data-src="static/videos/sim/result-cook.mp4" data-title="Cook and pack">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/result-cook.jpg" data-loop="static/videos/sim/result-cook.mp4"></video>
-            <span class="tile__metric">79.4% · 6 subgoals</span>
-          </button>
-          <figcaption><span class="tile__name">Cook and pack</span></figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="benchpanel" id="bench-robotwin" role="tabpanel" hidden>
-<div class="tiles tiles--4">
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Pack two shoes in the box"
-                  data-src="static/videos/sim/place_dual_shoes.mp4" data-title="Pack two shoes in the box: 92% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_dual_shoes.jpg" data-loop="static/videos/sim/place_dual_shoes-loop.mp4"></video>
-          <span class="tile__metric">92%</span>
-          </button>
-          <figcaption><span class="tile__name">Pack two shoes in the box</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Throw the bottles away"
-                  data-src="static/videos/sim/put_bottles_dustbin.mp4" data-title="Throw the bottles away: 90% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/put_bottles_dustbin.jpg" data-loop="static/videos/sim/put_bottles_dustbin-loop.mp4"></video>
-          <span class="tile__metric">90%</span>
-          </button>
-          <figcaption><span class="tile__name">Throw the bottles away</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Hang the mug"
-                  data-src="static/videos/sim/hanging_mug.mp4" data-title="Hang the mug: 92% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/hanging_mug.jpg" data-loop="static/videos/sim/hanging_mug-loop.mp4"></video>
-          <span class="tile__metric">92% · 50 layouts</span>
-          </button>
-          <figcaption><span class="tile__name">Hang the mug</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Stack three bowls"
-                  data-src="static/videos/sim/stack_bowls_three.mp4" data-title="Stack three bowls: 84% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/stack_bowls_three.jpg" data-loop="static/videos/sim/stack_bowls_three-loop.mp4"></video>
-          <span class="tile__metric">84%</span>
-          </button>
-          <figcaption><span class="tile__name">Stack three bowls</span></figcaption>
-        </figure>
-</div>
-<details class="simmore">
-<summary>Show the other 12 RoboTwin 2.0 tasks</summary>
-<div class="tiles">
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Order blocks red-green-blue"
-                  data-src="static/videos/sim/blocks_ranking_rgb.mp4" data-title="Order blocks red-green-blue: 100% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/blocks_ranking_rgb.jpg" data-loop="static/videos/sim/blocks_ranking_rgb-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Order blocks red-green-blue</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Stack three blocks"
-                  data-src="static/videos/sim/stack_blocks_three.mp4" data-title="Stack three blocks: 100% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/stack_blocks_three.jpg" data-loop="static/videos/sim/stack_blocks_three-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Stack three blocks</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Order blocks by size"
-                  data-src="static/videos/sim/blocks_ranking_size.mp4" data-title="Order blocks by size: 100% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/blocks_ranking_size.jpg" data-loop="static/videos/sim/blocks_ranking_size-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Order blocks by size</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Put two cans in the box"
-                  data-src="static/videos/sim/place_cans_plasticbox.mp4" data-title="Put two cans in the box: 100% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_cans_plasticbox.jpg" data-loop="static/videos/sim/place_cans_plasticbox-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Put two cans in the box</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Hand over the block"
-                  data-src="static/videos/sim/handover_block.mp4" data-title="Hand over the block: 62% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/handover_block.jpg" data-loop="static/videos/sim/handover_block-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Hand over the block</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Put the object in the basket"
-                  data-src="static/videos/sim/place_object_basket.mp4" data-title="Put the object in the basket: 88% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_object_basket.jpg" data-loop="static/videos/sim/place_object_basket-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Put the object in the basket</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Lift two bottles at once"
-                  data-src="static/videos/sim/pick_dual_bottles.mp4" data-title="Lift two bottles at once: 100% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/pick_dual_bottles.jpg" data-loop="static/videos/sim/pick_dual_bottles-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Lift two bottles at once</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Hit the block with a hammer"
-                  data-src="static/videos/sim/beat_block_hammer.mp4" data-title="Hit the block with a hammer: 94% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/beat_block_hammer.jpg" data-loop="static/videos/sim/beat_block_hammer-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Hit the block with a hammer</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Pick up the bottle upright"
-                  data-src="static/videos/sim/adjust_bottle.mp4" data-title="Pick up the bottle upright: 96% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/adjust_bottle.jpg" data-loop="static/videos/sim/adjust_bottle-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Pick up the bottle upright</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Place the bowl on the plate"
-                  data-src="static/videos/sim/place_container_plate.mp4" data-title="Place the bowl on the plate: 90% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_container_plate.jpg" data-loop="static/videos/sim/place_container_plate-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Place the bowl on the plate</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Place the cup on the coaster"
-                  data-src="static/videos/sim/place_empty_cup.mp4" data-title="Place the cup on the coaster: 100% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_empty_cup.jpg" data-loop="static/videos/sim/place_empty_cup-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Place the cup on the coaster</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Place one object left of another"
-                  data-src="static/videos/sim/place_a2b_left.mp4" data-title="Place one object left of another: 84% on 50 evaluation layouts">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/place_a2b_left.jpg" data-loop="static/videos/sim/place_a2b_left-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Place one object left of another</span></figcaption>
-        </figure>
-</div>
-</details>
-
-    </div>
-
-    <div class="benchpanel" id="bench-libero" role="tabpanel" hidden>
-<div class="tiles tiles--4">
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Mug into the microwave"
-                  data-src="static/videos/sim/lb-kitchen6_mug_microwave.mp4" data-title="Put the mug in the microwave and close it: 98% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen6_mug_microwave.jpg" data-loop="static/videos/sim/lb-kitchen6_mug_microwave-loop.mp4"></video>
-          <span class="tile__metric">98% · 50 layouts</span>
-          </button>
-          <figcaption><span class="tile__name">Mug into the microwave</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Bowl into the drawer"
-                  data-src="static/videos/sim/lb-kitchen4_bowl_drawer.mp4" data-title="Put the bowl in the drawer and close it: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen4_bowl_drawer.jpg" data-loop="static/videos/sim/lb-kitchen4_bowl_drawer-loop.mp4"></video>
-          <span class="tile__metric">100% · 50 layouts</span>
-          </button>
-          <figcaption><span class="tile__name">Bowl into the drawer</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Mug on the plate, pudding beside"
-                  data-src="static/videos/sim/lb-living6_mug_plate_pudding.mp4" data-title="Put the mug on the plate and the pudding to its right: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living6_mug_plate_pudding.jpg" data-loop="static/videos/sim/lb-living6_mug_plate_pudding-loop.mp4"></video>
-          <span class="tile__metric">100% · 50 layouts</span>
-          </button>
-          <figcaption><span class="tile__name">Mug on the plate, pudding beside</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Stove on, moka pot on it"
-                  data-src="static/videos/sim/lb-kitchen3_stove_moka.mp4" data-title="Turn on the stove and put the moka pot on it: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen3_stove_moka.jpg" data-loop="static/videos/sim/lb-kitchen3_stove_moka-loop.mp4"></video>
-          <span class="tile__metric">100% · 50 layouts</span>
-          </button>
-          <figcaption><span class="tile__name">Stove on, moka pot on it</span></figcaption>
-        </figure>
-</div>
-<details class="simmore">
-<summary>Show the other 6 LIBERO-10 tasks</summary>
-<div class="tiles">
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Both moka pots on the stove"
-                  data-src="static/videos/sim/lb-kitchen8_two_moka.mp4" data-title="Put both moka pots on the stove: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-kitchen8_two_moka.jpg" data-loop="static/videos/sim/lb-kitchen8_two_moka-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Both moka pots on the stove</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Two mugs on two plates"
-                  data-src="static/videos/sim/lb-living5_two_mugs_plates.mp4" data-title="Put the white mug on the left plate and the yellow mug on the right plate: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living5_two_mugs_plates.jpg" data-loop="static/videos/sim/lb-living5_two_mugs_plates-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Two mugs on two plates</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Soup and cheese in the basket"
-                  data-src="static/videos/sim/lb-living1_soup_cheese_basket.mp4" data-title="Put the soup and the cream cheese in the basket: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living1_soup_cheese_basket.jpg" data-loop="static/videos/sim/lb-living1_soup_cheese_basket-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Soup and cheese in the basket</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Soup and sauce in the basket"
-                  data-src="static/videos/sim/lb-living2_soup_sauce_basket.mp4" data-title="Put the soup and the tomato sauce in the basket: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living2_soup_sauce_basket.jpg" data-loop="static/videos/sim/lb-living2_soup_sauce_basket-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Soup and sauce in the basket</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Cheese and butter in the basket"
-                  data-src="static/videos/sim/lb-living2_cheese_butter_basket.mp4" data-title="Put the cream cheese and the butter in the basket: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-living2_cheese_butter_basket.jpg" data-loop="static/videos/sim/lb-living2_cheese_butter_basket-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Cheese and butter in the basket</span></figcaption>
-        </figure>
-<figure class="tile">
-          <button type="button" class="tile__btn" aria-label="Play: Book into the caddy"
-                  data-src="static/videos/sim/lb-study1_book_caddy.mp4" data-title="Put the book in the back compartment of the caddy: 100% on LIBERO’s 50 initial states">
-            <video muted loop playsinline preload="none" aria-hidden="true" poster="static/images/sim/lb-study1_book_caddy.jpg" data-loop="static/videos/sim/lb-study1_book_caddy-loop.mp4"></video>
-          </button>
-          <figcaption><span class="tile__name">Book into the caddy</span></figcaption>
-        </figure>
-</div>
-</details>
-
-    </div>
-    </div>
 
     <!-- Experiments, a part of Learned in simulation: the charts, then the tables -->
     <div class="simhl">
@@ -1144,7 +944,7 @@
   <img id="zoom-img" alt="">
 </dialog>
 
-<script src="static/js/main.js?v=057a929d"></script>
+<script src="static/js/main.js?v=5f3b2313"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>
 </body>
 </html>
