@@ -1,6 +1,6 @@
 /* Drill project page
-   Layout: serif section titles, a floating top bar and "On this page"
-   in the left margin; the opening screen and the film keep their own type.
+   Layout: serif section titles, a floating top bar and one column,
+   as wide in the last band as in the first; the opening screen and the film keep their own type.
    Colours follow the paper's figures, lightened for the screen:
    teal = checked phases, blue = local drilling, violet = in-rollout recovery,
    amber = a model token. The wordmark runs teal to violet across its seven strokes. */
@@ -147,30 +147,6 @@ sup { font-size: .68em; line-height: 0; }
 /* ── Sections: wide bands split by full-width rules; each opens with the serif title ── */
 .theater { padding-block: clamp(40px, 4.4vw, 64px); background: var(--card); border-block: 1px solid var(--rule); }
 
-/* ── Article, with "On this page" beside it. On wide screens the list leaves the grid,
-      sits in the left margin and follows the whole page once the film has scrolled away ── */
-.page { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); align-items: start; padding-block: clamp(40px, 4.4vw, 64px); }
-.toc { position: sticky; top: 104px; font-size: .84rem; line-height: 1.35; }
-.toc summary { display: block; margin: 0 0 10px 12px; font: 600 .69rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #9aa1b5; list-style: none; pointer-events: none; }
-.toc summary::-webkit-details-marker { display: none; }
-.toc a { display: block; padding: 5px 8px 5px 12px; border-left: 2px solid #d3d9e8; color: var(--mute); text-decoration: none; transition: color .2s, border-color .2s; }
-.toc a:hover { color: var(--ink); border-left-color: #9aa1b5; }
-.toc a.is-here { color: var(--drill); border-left-color: var(--drill); font-weight: 600; }
-/* the parts of a section (robots, simulation highlights): indented, each on a short tick off the line */
-.toc__sub a { position: relative; padding-left: 26px; font-size: .8rem; }
-.toc__sub a::before { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1px; background: #d3d9e8; transition: background-color .2s; }
-.toc__sub a:hover::before { background: #9aa1b5; }
-.toc__sub a.is-here::before { background: var(--drill); }
-.toc li:has(a.is-here) > a:not(.is-here) { color: var(--ink); }   /* the title of the part being read */
-@media (min-width: 1500px) {
-  .page { grid-template-columns: minmax(0, 1fr); }
-  .toc { position: fixed; top: 104px; left: max(20px, calc((100vw - var(--wrap)) / 2 + var(--pad) - 204px)); width: 164px; max-height: calc(100vh - 128px); overflow-y: auto; z-index: 20; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity .25s, transform .25s, visibility .25s; }
-  .toc.is-shown { opacity: 1; visibility: visible; transform: none; }
-}
-
-.article { min-width: 0; max-width: 900px; }
-.psec + .psec { margin-top: clamp(44px, 5vw, 64px); }
-.article h2 { font-size: clamp(1.75rem, 2.8vw, 2.375rem); margin-bottom: 16px; }
 .sec-head { display: block; }
 .sec-head p { margin-top: 12px; max-width: 48em; font-size: 1.0625rem; line-height: 1.65; color: var(--mute); }
 h2 { font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 2.875rem); font-weight: 500; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
@@ -178,8 +154,9 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 @media (min-width: 700px) {
   .sec-head p { text-align: justify; hyphens: auto; }
 }
-.prose p { max-width: 42em; }
-.prose p + p { margin-top: .9em; }
+/* one sentence under a title runs the full width, on a single line where it fits */
+.sec-head--line p { max-width: none; text-align: left; hyphens: none; text-wrap: pretty; }
+.sec-head--line + .acts { margin-top: 24px; }
 
 /* ── Real robot ── */
 .theater { --gap: clamp(16px, 2vw, 26px); --pp: clamp(10px, 1.3vw, 16px); }
@@ -514,14 +491,21 @@ td b { font-weight: 700; }
 }
 
 /* References: one linked title per line, as on Fast-RUA */
-.refs { margin-top: 18px; padding-left: 1.25em; list-style: disc; max-width: 52em; }
-.refs li { padding: 4px 0; font-size: 1rem; line-height: 1.6; }
+.refs { margin-top: 14px; padding-left: 1.25em; list-style: disc; max-width: 52em; }
+.refs li { padding: 4px 0; font-size: .97rem; line-height: 1.5; text-wrap: pretty; }
 .refs li::marker { color: var(--mute); }
 .refs a { color: #34405e; text-decoration-line: underline; }
 .refs a:hover { color: var(--drill); }
 
+/* ── The end of the page: References and BibTeX, on the same two halves as Learned in simulation and Method ── */
+.tail { padding-block: clamp(40px, 4.4vw, 64px); }
+.tail__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; align-items: start; }
+.tail section { min-width: 0; }
+@media (min-width: 861px) { .tail .refs { padding-right: 20px; } }
+@media (max-width: 860px) { .tail__in { grid-template-columns: minmax(0, 1fr); } }
+
 /* ── Cite: one box, Copy inside it at the top right ── */
-.bib { position: relative; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
+.bib { position: relative; margin-top: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
 .bib pre { padding: 22px 104px 22px 22px; font: .84rem/1.65 var(--mono); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bib__copy { position: absolute; top: 10px; right: 10px; min-height: 38px; padding: 0 14px; font: 600 .875rem/1 var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
 .bib__copy:hover { border-color: var(--ink); }
@@ -554,12 +538,6 @@ td b { font-weight: 700; }
   .affils__row { flex-wrap: wrap; gap: 10px 26px; }
   .affils li { font-size: .95rem; }
   .affils img { height: 30px; margin-right: 9px; }
-  .page { grid-template-columns: minmax(0, 1fr); }
-  .toc { position: static; padding: 14px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
-  .toc summary { display: flex; align-items: center; justify-content: space-between; margin: 0; pointer-events: auto; cursor: pointer; }
-  .toc summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
-  .toc details[open] summary { margin-bottom: 12px; }
-  .toc details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
 }
 @media (max-width: 860px) {
   body { font-size: 1rem; }

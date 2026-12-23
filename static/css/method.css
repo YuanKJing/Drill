@@ -251,6 +251,11 @@
 .acts:not(.is-playing) *, .acts:not(.is-playing) *::before { animation-play-state: paused !important; }
 
 /* ── narrower: the words above the diagram, the panel below it ── */
+/* the full width of the page: two equal halves, so the picture keeps its size and the whole step fits a laptop screen */
+@container acts (min-width: 960px) {
+  .acts__body { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .jaw svg { max-height: 330px; }
+}
 @container acts (max-width: 720px) {
   .acts__body { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px; }
   .acts__stage, .acts__words, .acts__panel { grid-column: 1; grid-row: auto; }

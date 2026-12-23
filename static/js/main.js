@@ -758,46 +758,27 @@
     });
   });
 
-  /* ── Top bar and "On this page": the bar becomes a floating pill once the page scrolls,
-        both lists mark the section being read (the last one at the very bottom), and on wide
-        screens "On this page" shows up once the film has scrolled away ── */
+  /* ── Top bar: it becomes a floating pill once the page scrolls, and marks the section being read
+        (the last one at the very bottom) ── */
   var bar = $('#bar');
-  var toc = $('.toc');
-  // on phones and narrow windows the list starts folded, so the article is not pushed down by it
-  var tocBox = toc && $('details', toc);
-  if (tocBox && window.matchMedia && window.matchMedia('(max-width: 1000px)').matches) tocBox.open = false;
-  var firstBand = $('.theater');
-  var spies = [[$$('.bar__nav a, .bar__end'), 'is-on'], [$$('.toc a'), 'is-here']]
-    .filter(function (x) { return x[0].length; })
-    .map(function (x) {
-      return {
-        links: x[0], cls: x[1],
-        targets: x[0].map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); })
-      };
-    });
+  var links = $$('.bar__nav a, .bar__end');
+  var targets = links.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
   var mark = function () {
     var line = window.innerHeight * 0.35;
-    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    spies.forEach(function (sp) {
-      var here = 0;
-      var before = -1;
-      sp.targets.forEach(function (el, i) {
-        if (!el) return;
-        var robot = el.classList.contains('bot');
-        if (robot && !el.classList.contains('is-on')) return;   // a closed robot is not being read
-        var top = el.getBoundingClientRect().top;
-        // a subtitle right under its section's title waits until that title has scrolled away; the open robot does not
-        if (top <= line && (robot || !(before > 40 && top - before < 120))) here = i;
-        before = top;
-      });
-      if (atEnd) here = sp.targets.length - 1;
-      sp.links.forEach(function (l, i) {
-        l.classList.toggle(sp.cls, i === here);
-        if (i === here) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
-      });
+    var here = 0, before = -1;
+    targets.forEach(function (el, i) {
+      if (!el) return;
+      var top = el.getBoundingClientRect().top;
+      // a subtitle right under its section's title waits until that title has scrolled away
+      if (top <= line && !(before > 40 && top - before < 120)) here = i;
+      before = top;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = links.length - 1;
+    links.forEach(function (l, i) {
+      l.classList.toggle('is-on', i === here);
+      if (i === here) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
     });
     if (bar) bar.classList.toggle('is-stuck', window.scrollY > 8);
-    if (toc && firstBand) toc.classList.toggle('is-shown', firstBand.getBoundingClientRect().top < 140);
   };
   var ticking = false;
   var onScroll = function () {
