@@ -406,6 +406,7 @@ td b { font-weight: 700; }
 .vs__plot--dense span { margin-inline: calc(var(--gap) * -.5); font-size: .76rem; line-height: 1.28; }
 .vs__plot--one span { hyphens: none; margin-inline: calc(var(--gap) * -.5); font-size: .84rem; font-weight: 500; }
 .vs__plot--one .is-me span { font-weight: 700; color: var(--drill); }
+.vs__plot--one span small { display: block; margin-top: 2px; font-size: .78em; font-weight: 500; color: var(--mute); }
 .vs__plot--one :is(li:first-child span, li:last-child span) { margin-inline: 0; }
 .vs__plot sub { font-size: .72em; line-height: 0; }
 .vs__plot a { color: inherit; text-decoration-line: none; }
