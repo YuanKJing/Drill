@@ -222,7 +222,7 @@ h3, h4 { font-family: var(--tight); font-size: 1.25rem; font-weight: 700; line-h
 .clip__time { position: absolute; right: 6px; bottom: 8px; padding: .28em .5em; font: 600 .78rem/1 var(--sans); font-variant-numeric: tabular-nums; color: #fff; background: rgba(13, 16, 32, .76); border-radius: 5px; }
 .clip__title { display: block; margin-top: 10px; font-size: .93rem; font-weight: 600; line-height: 1.28; text-wrap: balance; transition: color .2s; }
 .clip:hover .clip__title, .clip.is-on .clip__title { color: var(--drill); }
-.reel .coming { grid-column: 2 / -1; align-self: center; justify-content: flex-start; margin: 0 0 0 18px; }
+.reel .coming { grid-column: 3 / -1; align-self: center; justify-content: flex-start; margin: 0 0 0 18px; }
 .bots .retry { margin-top: 22px; }
 
 @container bots (max-width: 860px) {   /* the clips become one row to swipe */
