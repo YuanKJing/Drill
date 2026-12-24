@@ -1,0 +1,79 @@
+/* Christmas: a small robot leans in on the free side of the wordmark, waves, and the greeting lands above it.
+   The wordmark keeps its own size and place. --xf is the robot's width; its feet stand level with the letters. */
+.hero { --xf: min(184px, calc(50vw - 270px)); position: relative; overflow-x: clip; }
+.xmas { position: absolute; z-index: 1; top: calc(clamp(44px, 7vw, 92px) + 222px - 1.52 * var(--xf)); left: calc(50% + 264px); width: var(--xf); height: calc(var(--xf) * 1.52); padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+.xmas:focus-visible { border-radius: 24px; }
+.xmas > *, .xmas__in > *, .xmas__edge { position: absolute; display: block; }
+.xmas img { position: absolute; max-width: none; height: auto; }
+.xmas__in { left: 0; bottom: 0; width: 100%; aspect-ratio: 818 / 918; }
+.xmas__bot { inset: 0; transform: rotate(-9deg); transform-origin: 55% 92%; }
+.xmas__edge { inset: 0; filter: drop-shadow(0 5px 9px rgba(22, 26, 46, .24)); }
+.xmas__arm { transform: rotate(54deg); }
+.xmas__words { left: -4%; top: 0; width: 100%; max-width: none; overflow: visible; transform: rotate(-7deg); filter: drop-shadow(0 3px 4px rgba(22, 26, 46, .22)); }
+.xmas__l { transform-box: fill-box; transform-origin: 50% 90%; }
+.xmas__l .e { fill: #fff; stroke: #fff; stroke-width: 10; stroke-linejoin: round; }
+.xmas__l.is-red .f { fill: #e3262e; }
+.xmas__l.is-green .f { fill: #0f8a5a; }
+.xmas__l .w { fill: #e3edfb; }
+.xmas__snow { inset: -4% -4% 0 -8%; }
+.xmas__snow > * { position: absolute; left: var(--x); top: 0; width: var(--s); height: var(--s); opacity: 0; }
+.xmas__snow i { border-radius: 50%; background: #a9c8f4; }
+.xmas path { vector-effect: none; }
+.xmas__snow path, .xmas__burst path { fill: none; stroke: #86b0ec; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.xmas__burst { position: absolute; left: 50%; top: 42%; }
+
+/* on a phone the wordmark leaves a narrow strip: the robot fits in it and the greeting sits above the letters */
+@media (max-width: 759px) {
+  .hero { --xf: calc(12vw + 1px); }
+  .xmas { top: 0; left: auto; right: 1px; height: calc(var(--xf) * 1.122 + 36px); }
+  .xmas__words { top: -7px; left: auto; right: 2px; width: 74px; }
+  .xmas__snow > * { width: calc(var(--s) * .6); height: calc(var(--s) * .6); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas__in { animation: xm-in 1s 1s both; transform-origin: 60% 100%; }
+  .xmas__bot { animation: xm-sway 5.6s ease-in-out 2s infinite; }
+  .xmas__arm { animation: xm-wave 7s ease-in-out 1.6s infinite both; }
+  .xmas__tail { animation: xm-tail 2.8s ease-in-out 1s infinite; }
+  .xmas__l { animation: xm-pop .56s calc(1.62s + var(--i) * 42ms) both, xm-ripple 7s ease-in-out calc(5s + var(--i) * 60ms) infinite; }
+  .xmas__snow > * { animation: xm-snow var(--t) linear var(--d) infinite; }
+  .xmas.is-reset * { animation: none !important; }
+  .xmas.is-off * { animation-play-state: paused !important; }
+}
+@keyframes xm-in {
+  0% { transform: translateX(118%) rotate(34deg); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  52% { transform: translateX(-.5%) rotate(-7deg); animation-timing-function: ease-in-out; }
+  76% { transform: translateX(1%) rotate(2.6deg); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes xm-sway { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(-6.4deg); } }
+@keyframes xm-wave {
+  0% { transform: rotate(34deg); }
+  9% { transform: rotate(66deg); }
+  15% { transform: rotate(44deg); }
+  21% { transform: rotate(68deg); }
+  27% { transform: rotate(44deg); }
+  33% { transform: rotate(64deg); }
+  42%, 90% { transform: rotate(54deg); }
+  100% { transform: rotate(34deg); }
+}
+@keyframes xm-tail { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+@keyframes xm-pop {
+  0% { transform: translateY(46px) rotate(-38deg) scale(0); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  58% { transform: translateY(-9px) rotate(9deg) scale(1.16); animation-timing-function: ease-in-out; }
+  80% { transform: translateY(2px) rotate(-3deg) scale(.97); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes xm-ripple { 0%, 10%, 100% { transform: none; } 5% { transform: translateY(-7px) rotate(-5deg); } }
+@keyframes xm-snow {
+  0% { transform: none; opacity: 0; }
+  10%, 78% { opacity: 1; }
+  50% { transform: translate(var(--w), calc(var(--xf) * .72)) rotate(110deg); }
+  100% { transform: translate(0, calc(var(--xf) * 1.5)) rotate(220deg); opacity: 0; }
+}
+/* a replay starts at once: it does not wait for the wordmark */
+@media (prefers-reduced-motion: no-preference) {
+  .xmas.is-again .xmas__in { animation-delay: .05s; }
+  .xmas.is-again .xmas__arm { animation-delay: .65s; }
+  .xmas.is-again .xmas__l { animation-delay: calc(.62s + var(--i) * 42ms), calc(5s + var(--i) * 60ms); }
+}
