@@ -2,9 +2,9 @@
 
 Project page for *Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling*.
 
-**[yuankjing.github.io/Drill](https://yuankjing.github.io/Drill/)** · Paper and code coming soon
+**[yuankjing.github.io/Drill-project-page](https://yuankjing.github.io/Drill-project-page/)** · Paper and code coming soon
 
-[![Drill: title card of the overview film](static/images/drill-film-poster.jpg)](https://yuankjing.github.io/Drill/)
+[![Drill: title card of the overview film](static/images/drill-film-poster.jpg)](https://yuankjing.github.io/Drill-project-page/)
 
 Coding agents can learn robot programs by trial and error, but on long tasks every trial replays the whole episode and every failure costs a model call. Drill fixes each failure at the smallest scope that can fix it: it retests one stage from a saved rest state, and retries a missed grasp in place without calling the model.
 
