@@ -375,6 +375,7 @@ td b { font-weight: 700; }
 .vs__plot--dense { --gap: 10px; --bar: 32px; min-width: calc(var(--n) * var(--step, 60px)); }
 .vs__plot--long { --step: 84px; }
 .vs__plot--one { --gap: 14px; }
+.vs__plot--few { --bar: 52px; }
 /* the dotted field and the baseline run behind all the groups */
 .vs__plot::before { content: ""; position: absolute; inset: 0 0 auto; box-sizing: content-box; height: calc(var(--h) + var(--head)); border-bottom: 1.5px solid var(--ink); background: radial-gradient(#d3d9e8 1px, transparent 1.3px) 0 100% / 14px 14px; }
 .vs__plot li { position: relative; min-width: 0; text-align: center; transition: opacity .25s; }
@@ -385,6 +386,21 @@ td b { font-weight: 700; }
 .vs__plot--dense i { border-radius: 5px 5px 0 0; }
 .vs__plot--one i { width: min(72%, 56px); }
 .vs__plot .is-drill { --d: calc(min(var(--i), 14) * 35ms + 90ms); box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--drill) 75%, transparent); }
+/* a handful of tasks: they rise one after another, the prior work first. A task still running keeps a place for Drill's bar,
+   dashed and open at the top, since its height is not known yet */
+.vs__plot--few i { --d: calc(var(--i) * 100ms); }
+.vs__plot--few .is-drill { --d: calc(var(--i) * 100ms + 150ms); }
+.vs__legend .is-soon { background: #eef6fb; border: 1.5px dashed #a9b6d6; }
+.vs__plot .is-soon { --d: calc(var(--i) * 100ms + 150ms); --dash: repeating-linear-gradient(0deg, #a9b6d6 0 5px, transparent 5px 10px) no-repeat; display: grid; place-items: end center; height: calc(var(--h) * .58); border-radius: 0; overflow: hidden;
+  background: var(--dash) 0 0 / 1.5px 100%, var(--dash) 100% 0 / 1.5px 100%, linear-gradient(0deg, #11b8a426, #2e8cf21a 60%, #a045e90d); -webkit-mask: linear-gradient(0deg, #000 25%, transparent); mask: linear-gradient(0deg, #000 25%, transparent); }
+.vs__plot .is-soon::before { content: ""; width: 28px; height: 14px; margin-bottom: 12px; background: no-repeat radial-gradient(circle closest-side, #11b8a4 90%, transparent) 0 50%, no-repeat radial-gradient(circle closest-side, #2e8cf2 90%, transparent) 50% 50%, no-repeat radial-gradient(circle closest-side, #a045e9 90%, transparent) 100% 50%; background-size: 6px 6px; }
+.motion .vs__plot .is-soon::before { animation: soon 1.8s ease-in-out infinite; }
+@keyframes soon {
+  0%, 60%, 100% { background-position: 0 50%, 50% 50%, 100% 50%; }
+  15% { background-position: 0 0, 50% 50%, 100% 50%; }
+  30% { background-position: 0 50%, 50% 0, 100% 50%; }
+  45% { background-position: 0 50%, 50% 50%, 100% 0; }
+}
 .vs__plot b { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -5px); font: 600 .88rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; transition: opacity .3s ease calc(var(--d) + .45s); }
 .vs__plot .is-drill b { font-size: 1rem; color: var(--ink); }
 .vs__plot :is(.is-win, .is-me) .is-drill b { font-weight: 800; }
@@ -467,8 +483,14 @@ td b { font-weight: 700; }
   .vs__plot--dense { --gap: 8px; --step: 62px; }
   .vs__plot--long { --step: 80px; }
   .vs__plot--one { --gap: 8px; min-width: calc(var(--n) * 58px); }
+  .vs__plot--few { --gap: 8px; min-width: calc(var(--n) * 74px); }
+  .vs__plot--few div { gap: 4px; }
+  .vs__plot--few b { font-size: .74rem; letter-spacing: -.02em; }
+  .vs__plot--few .is-drill b { font-size: .84rem; }
+  .vs__plot--few .is-soon::before { width: 19px; background-size: 5px 5px; }
+  .vs__legend:has(.is-soon) { gap: 14px; font-size: .88rem; }
   .vs__plot span { font-size: .86rem; }
-  .vs__plot--dense span { font-size: .74rem; }
+  .vs__plot:is(.vs__plot--dense, .vs__plot--few) span { font-size: .74rem; }
   .vs__plot--one span { hyphens: manual; font-size: .72rem; }
   .vs__plot--one b { font-size: .78rem; }
   .vs__plot--one .is-drill b { font-size: .88rem; }

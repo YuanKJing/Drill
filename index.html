@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=05edbc12">
+<link rel="stylesheet" href="static/css/style.css?v=0d2a9f5f">
 <link rel="stylesheet" href="static/css/method.css?v=acd7ecbd">
 <link rel="stylesheet" href="static/css/xmas.css?v=0f8db18e">
 </head>
@@ -513,10 +513,11 @@
       <div class="embed" id="benchmarks">
         <div class="embed__panel vs" id="vs">
           <h4>Success rate (%)</h4>
-          <div class="vs__tabs" role="tablist" aria-label="Success rate">
+          <div class="vs__tabs" role="tablist" aria-label="Results">
             <button type="button" class="vs__tab is-on" role="tab" aria-selected="true" aria-controls="vs-overview">Overview</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-robotwin">RoboTwin 2.0 by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo by task</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-behavior" data-metric="Q-score (%)">BEHAVIOR-1K by task</button>
           </div>
           <div id="vs-overview" role="tabpanel" aria-label="Overview">
             <div class="vs__row vs__subs" role="tablist" aria-label="Benchmark">
@@ -641,6 +642,20 @@
                 <li style="--i:8"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span><em>RAX</em></li>
                 <li style="--i:9"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span><em>RAX</em></li>
                 <li style="--i:10"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span><em>RAX</em></li>
+              </ol>
+            </div>
+          </div>
+          <!-- Drill: test_mean_q_pct in data/behavior-1k/summary.csv. A task without one has is-soon in place of its bar -->
+          <div id="vs-behavior" role="tabpanel" aria-label="BEHAVIOR-1K by task" hidden>
+            <p class="vs__row vs__legend"><span><i></i>Prior SOTA</span><span><i class="is-drill"></i>Drill</span><span><i class="is-soon"></i>Coming soon</span></p>
+            <div class="vs__panel" role="region" aria-label="BEHAVIOR-1K by task, Q-score: prior SOTA, then Drill" tabindex="0">
+              <ol class="vs__plot vs__plot--few" style="--n:6">
+                <li class="is-win" style="--i:0"><div><i style="--v:40"><b>40.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Clearing Food</span><em>RAX</em></li>
+                <li class="is-win" style="--i:1"><div><i style="--v:26.7"><b>26.7</b></i><i class="is-drill" style="--v:63.3"><b>63.3</b></i></div><span>Boxing Books</span><em>RAX</em></li>
+                <li style="--i:2"><div><i style="--v:9"><b>9.0</b></i><i class="is-soon" role="img" aria-label="Drill: coming soon"></i></div><span>Getting Organized</span><em>RAX</em></li>
+                <li style="--i:3"><div><i style="--v:75"><b>75.0</b></i><i class="is-soon" role="img" aria-label="Drill: coming soon"></i></div><span>Sorting Items</span><em>RAX</em></li>
+                <li style="--i:4"><div><i style="--v:28.2"><b>28.2</b></i><i class="is-soon" role="img" aria-label="Drill: coming soon"></i></div><span>Clean Up Desk</span><em>RAX</em></li>
+                <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-soon" role="img" aria-label="Drill: coming soon"></i></div><span>Loading the Car</span><em>RAX</em></li>
               </ol>
             </div>
           </div>
@@ -829,7 +844,7 @@
   </figure>
 </dialog>
 
-<script src="static/js/main.js?v=c7748414"></script>
+<script src="static/js/main.js?v=13ecd275"></script>
 <script src="static/js/xmas.js?v=19c73a62"></script>
 <script src="static/js/race.js?v=cc2315b6"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>

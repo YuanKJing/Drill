@@ -656,7 +656,7 @@
   (function () {
     var box = $('#vs');
     if (!box) return;
-    var panels = $$('.vs__panel', box);
+    var panels = $$('.vs__panel', box), title = $('h4', box), rate = title.textContent;
     var more = function (p) { p.classList.toggle('is-more', p.scrollWidth - p.clientWidth - p.scrollLeft > 4); };
     var grow = function () {
       box.classList.add('is-still'); box.classList.remove('is-in');
@@ -668,6 +668,7 @@
       tabs.forEach(function (b) {
         b.addEventListener('click', function () {
           tabs.forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); $('#' + x.getAttribute('aria-controls')).hidden = x !== b; });
+          if (cls === '.vs__tab') title.textContent = b.dataset.metric || rate;   // BEHAVIOR-1K has a score of its own
           panels.forEach(function (p) { p.scrollLeft = 0; more(p); });
           grow();
         });
