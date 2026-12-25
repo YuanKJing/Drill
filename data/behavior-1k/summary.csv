@@ -1,0 +1,3 @@
+task,evaluation_mode,training_rollouts,training_completions,training_mean_q_pct,test_episodes,test_completions,test_completion_pct,test_mean_q_pct,harness_successes,harness_errors,elapsed_seconds,total_tokens,agent_input_tokens,agent_cached_input_tokens,agent_output_tokens,test_agent_tokens,review_tokens,vision_tokens,estimated_api_usd_low,estimated_api_usd_high
+boxing_books_up_for_storage,program_only,32,18,66.66666667,10,4,40.0,63.33333333,4,0,18163,70656277,70056965,69505952,87899,0,511413,0,39.3696656,39.3696656
+clearing_food_from_table_into_fridge,agent_in_loop,32,32,100.0,10,10,100.0,100.0,8,2,29748,249900571,249186713,247357793,261174,48490169,443600,9084,127.097898,154.0780684
