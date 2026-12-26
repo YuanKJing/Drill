@@ -376,13 +376,10 @@ td b { font-weight: 700; }
 .vs__plot--long { --step: 84px; }
 .vs__plot--one { --gap: 14px; }
 .vs__plot--few { --bar: 52px; }
-#vs-robodojo .vs__legend { row-gap: 8px; }
-#vs-robodojo small { margin-left: auto; font-size: .8rem; line-height: 1.45; color: var(--mute); font-weight: 500; }
 #vs-robodojo .vs__plot { min-width: 710px; --gap: 12px; }
 #vs-robodojo .vs__plot span { text-wrap: balance; font-size: .81rem; letter-spacing: -.01em; margin-inline: -4px; }
 .vs__plot [data-work] { cursor: help; }
 @media (max-width: 840px) {
-  #vs-robodojo small { flex-basis: 100%; }
   #vs-robodojo .vs__plot { min-width: 648px; --gap: 8px; }
   #vs-robodojo .vs__plot span { font-size: .76rem; }
 }
