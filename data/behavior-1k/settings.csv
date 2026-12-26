@@ -1,0 +1,7 @@
+task,formal_seed,formal_eval_seed,formal_workers,observation_profile,exploration_envs,subagents,agent_effort,agent_formal,external_perception
+boxing_books_up_for_storage,0,1,2,rgbd,2,2,high,false,true
+getting_organized_for_work,0,1,2,rgbd,2,2,high,true,true
+sorting_household_items,0,1,2,rgbd,2,2,high,true,true
+clearing_food_from_table_into_fridge,0,1,2,rgbd,2,2,high,true,true
+clean_up_your_desk,0,1,2,rgbd,2,2,high,true,true
+loading_the_car,0,1,2,rgbd,2,2,high,true,true

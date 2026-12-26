@@ -28,6 +28,18 @@ The reported Q-score is the mean of six task Q-scores, weighted equally. Each ta
 - [Training records](training.csv) — 192 charged rollouts. Rollout IDs may skip refunded attempts. Rehearsals count toward the same budget. Desk training rollout 5 has no valid native Q-score, so its field is blank. The training mean uses the available scores.
 - [Task summaries and resource use](summary.csv) — test and training metrics in separate columns, elapsed time, recorded token usage and API-equivalent cost estimates in USD.
 
+## Run records
+
+Use `task` and `instance` to join formal files. Use `task` and `rollout` to join training files. Each test instance has exactly one scored run.
+
+- [Formal run log](formal_runs.csv) covers all 60 scored episodes. It records the evaluation seed, control steps, wall time, agent requests, retries and token counts. The timing columns cover selected phases of the run. Blank fields indicate unavailable or inapplicable values.
+- [Training run log](training_runs.csv) covers all 192 charged rollouts, including their environment slots, step limits and end flags. In both logs, `control_dt` is the time per control step in simulated seconds.
+- [Tool usage](tool_usage.csv) lists calls and elapsed seconds by test episode and tool. The harness labels its external analysis interface `gemini_generate` even when another model handles the request. The `protocol_or_rejected` category includes protocol traffic.
+- [Excluded attempts](excluded_attempts.csv) records three refunded training calls, ten failed desk launches, the interrupted work episode and the work launch that failed before starting. None of these attempts enters the formal scores.
+- [Experiment settings](settings.csv) lists the observation profile, worker counts, seed settings and reasoning effort. The main agent used GPT-6.3 Astra with high reasoning effort. Reviews and auxiliary vision calls used medium effort.
+
+[View the animated task comparison](https://yuankjing.github.io/Drill-project-page/#behavior-1k)
+
 Resource totals follow the experiment monitor. Input includes cached tokens. Test agent usage is a subset of agent usage. Reviews and vision calls are counted separately in the total. A blank usage field means unavailable. The usage_incomplete flag identifies missing usage, including an auxiliary call on the work-organization task. Costs are estimates. Elapsed times include pauses and can overlap across tasks.
 
 This release contains numerical results and experiment metadata only. Simulator assets, demonstrations, private conversations, raw traces and credentials are excluded.

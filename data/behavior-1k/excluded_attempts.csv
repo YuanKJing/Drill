@@ -1,0 +1,16 @@
+task,phase,rollout,instance,reason,control_steps
+getting_organized_for_work,formal,,304,worker_interrupted,11516
+getting_organized_for_work,formal,,309,disk_full_before_start,0
+sorting_household_items,training,23,22,refunded_disk_full,
+clean_up_your_desk,formal,,301,missing_parent_session,0
+clean_up_your_desk,formal,,302,missing_parent_session,0
+clean_up_your_desk,formal,,303,missing_parent_session,0
+clean_up_your_desk,formal,,304,missing_parent_session,0
+clean_up_your_desk,formal,,305,missing_parent_session,0
+clean_up_your_desk,formal,,306,missing_parent_session,0
+clean_up_your_desk,formal,,307,missing_parent_session,0
+clean_up_your_desk,formal,,308,missing_parent_session,0
+clean_up_your_desk,formal,,309,missing_parent_session,0
+clean_up_your_desk,formal,,310,missing_parent_session,0
+loading_the_car,training,12,11,refunded_disk_full,
+loading_the_car,training,13,11,refunded_disk_full,

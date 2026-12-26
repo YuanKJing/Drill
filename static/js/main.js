@@ -674,6 +674,12 @@
         });
       });
     });
+    // Open the task comparison directly from the results archive.
+    var openBehavior = function () {
+      if (location.hash === '#behavior-1k') $('#behavior-1k', box).click();
+    };
+    addEventListener('hashchange', openBehavior);
+    openBehavior();
     // by-task charts: pointing at a task (or tapping it) shows the prior work behind its grey bar, with the
     // paper's own icon or its first author's first affiliation
     var ICON = {
