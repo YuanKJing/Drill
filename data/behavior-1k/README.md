@@ -1,22 +1,33 @@
 # Drill on BEHAVIOR-1K
 
-This release covers two completed tasks from a six-task experiment. Each task used 32 development rollouts, followed by one evaluation on each of the ten held-out instances 301–310. We used the RAX BEHAVIOR backend and the Galaxea R1 Pro in simulation. The two tasks used different evaluation modes.
+**Formal Q-score 90.56 / 100** · **52/60 episodes completed**
 
-| Task | Test mode | Completed | Completion rate | Mean Q-score (0–100) |
+We evaluated six tasks with the RAX BEHAVIOR backend and a simulated Galaxea R1 Pro. Each task used 32 development rollouts and ten held-out test instances (301–310). The table reports only test results.
+
+| Task | Evaluation mode | Completed | Completion rate | Mean Q-score (0–100) |
 | --- | --- | ---: | ---: | ---: |
 | Boxing books up for storage | Frozen program | 4/10 | 40% | 63.33 |
+| Getting organized for work | Agent in the loop | 8/10 | 80% | 80.00 |
+| Sorting household items | Agent in the loop | 10/10 | 100% | 100.00 |
 | Clearing food from the table into the fridge | Agent in the loop | 10/10 | 100% | 100.00 |
+| Cleaning up the desk | Agent in the loop | 10/10 | 100% | 100.00 |
+| Loading the car | Agent in the loop | 10/10 | 100% | 100.00 |
+| **All tasks** | | **52/60** | **86.67%** | **90.56** |
 
-**How to read the results.** Completion requires the whole task. Q-score gives partial credit for goals the simulator marks as satisfied. For example, the books controller packed five of six books on instance 301, earning 83.33 points without completing the task. Mean Q-score is the arithmetic mean across all ten instances, including zeros.
+## Scoring and run history
 
-**Recording errors on fridge instances 309 and 310.** Both simulator reports marked the task complete with a valid native success and Q-score of 100. The controller also reported completion. The evaluation harness recorded two errors when it ran out of disk space writing traces, so it recorded eight successes and two errors. All ten episodes count toward task completion and Q-score. The per-episode file retains both the completion flag and the original harness outcome. Neither episode was rerun.
+The reported Q-score is the mean of six task Q-scores, weighted equally. Each task score averages all ten native simulator scores, including zeros. We calculate the averages before rounding. Completion requires the entire task. Q-score also credits partial progress. Training scores are excluded from all test metrics.
 
-## Files
+- **Desk cleanup.** The first evaluation could not load its parent conversation and ran zero control steps on every instance. We restored the missing training history and repeated all ten instances using the same frozen program, handoff, memory and compacted conversation. The table uses this repeat only.
+- **Getting organized for work.** Seven settled outcomes were retained. The interrupted or unstarted layouts 304, 309 and 310 were run from the original checkpoint to finish the schedule.
+- **Recording errors.** The simulator and controller confirmed completion on the following runs despite storage errors while recording traces or exports. The raw harness outcomes remain in the CSV. Getting organized for work (308), Clearing food from the table into the fridge (309, 310).
 
-- [Formal results](formal.csv) contains one row per test instance, including completion, Q-score, control steps, agent token usage, harness outcome and trace-write status.
-- [Training rollouts](training.csv) contains all 64 development runs on instances 0–31. Interactive rollouts and full-program rehearsals share the 32-rollout budget for each task.
-- [Summary and resource use](summary.csv) includes training and test results, elapsed time, token counts and estimated API-equivalent cost in USD for each task.
+## Downloads
 
-The token total includes agent input, agent output, reviews and vision calls. Cached tokens are included in input. Test agent tokens are a subset of agent usage. The frozen program made no agent calls during testing. Cost estimates use the experiment monitor’s reference rates and do not represent an invoice. Elapsed time covers development and evaluation for that task. Tasks ran concurrently.
+- [Formal test results](formal.csv) — 60 scored episodes, with completion flags, control steps, Q-scores, agent token counts and trace status.
+- [Training records](training.csv) — 192 charged rollouts. Rollout IDs may skip refunded attempts. Rehearsals count toward the same budget. Desk training rollout 5 has no valid native Q-score, so its field is blank. The training mean uses the available scores.
+- [Task summaries and resource use](summary.csv) — test and training metrics in separate columns, elapsed time, recorded token usage and API-equivalent cost estimates in USD.
 
-Only numerical results and run metadata are included. Simulator assets, demonstrations, raw traces and credentials are excluded.
+Resource totals follow the experiment monitor. Input includes cached tokens. Test agent usage is a subset of agent usage. Reviews and vision calls are counted separately in the total. A blank usage field means unavailable. The usage_incomplete flag identifies missing usage, including an auxiliary call on the work-organization task. Costs are estimates. Elapsed times include pauses and can overlap across tasks.
+
+This release contains numerical results and experiment metadata only. Simulator assets, demonstrations, private conversations, raw traces and credentials are excluded.

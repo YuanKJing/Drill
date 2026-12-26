@@ -16,7 +16,7 @@ The page shows:
 
 ## BEHAVIOR-1K results
 
-[Task summaries and per-episode data](data/behavior-1k/) cover boxing books and clearing food into the fridge. The release includes 64 development rollouts, 20 test episodes and resource use.
+[Task summaries and per-episode data](data/behavior-1k/) cover all six tasks, with 192 development rollouts, 60 held-out test episodes and resource use.
 
 ## Run it locally
 
