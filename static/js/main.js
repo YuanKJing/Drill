@@ -668,20 +668,16 @@
       tabs.forEach(function (b) {
         b.addEventListener('click', function () {
           tabs.forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); $('#' + x.getAttribute('aria-controls')).hidden = x !== b; });
-          if (cls === '.vs__tab') title.textContent = b.dataset.metric || rate;   // BEHAVIOR-1K has a score of its own
+          hideTip();
+          var active = $('.vs__tab.is-on', box);
+          if (active.getAttribute('aria-controls') === 'vs-overview') active = $('.vs__sub.is-on', box);
+          title.textContent = active.dataset.metric || rate;
           panels.forEach(function (p) { p.scrollLeft = 0; more(p); });
           grow();
         });
       });
     });
-    // Open the task comparison directly from the results archive.
-    var openBehavior = function () {
-      if (location.hash === '#behavior-1k') $('#behavior-1k', box).click();
-    };
-    addEventListener('hashchange', openBehavior);
-    openBehavior();
-    // by-task charts: pointing at a task (or tapping it) shows the prior work behind its grey bar, with the
-    // paper's own icon or its first author's first affiliation
+    // Show the corresponding work for marked bars and task comparisons.
     var ICON = {
       'RAX': 'prior/rax.svg', 'SelfWAM': 'prior/selfwam.svg', 'MotuBrain': 'prior/motubrain.webp', 'AIM': 'prior/aim.webp',
       'G0.5': 'prior/g05.webp', 'HoloBrain-0': 'prior/holobrain.webp',
@@ -694,6 +690,7 @@
     var showTip = function (li) {
       var who = $('em', li).textContent, name = document.createElement('span');
       name.textContent = who; tip.textContent = '';
+      tip.classList.toggle('vs__tip--work', !!li.closest('.vs__plot--works'));
       if (ICON[who]) tip.appendChild(ICON[who]);
       tip.appendChild(name);
       var o = box.getBoundingClientRect(), w = tip.offsetWidth;
@@ -711,10 +708,23 @@
       li.addEventListener('mouseenter', function () { showTip(li); });
       li.addEventListener('mouseleave', hideTip);
       li.addEventListener('click', function () { showTip(li); });
+      li.addEventListener('focusin', function () { showTip(li); });
+      li.addEventListener('focusout', hideTip);
     });
     document.addEventListener('click', function (e) { if (!e.target.closest('.vs__plot li')) hideTip(); });
     panels.forEach(function (p) { more(p); p.addEventListener('scroll', function () { more(p); hideTip(); }, { passive: true }); });
-    addEventListener('resize', function () { panels.forEach(more); });
+    addEventListener('resize', function () { hideTip(); panels.forEach(more); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+    // Support direct links to both the overview and the per-task breakdown.
+    var openBehavior = function () {
+      if (location.hash === '#behavior-1k') $('#behavior-1k', box).click();
+      if (location.hash === '#behavior-1k-overview') {
+        $('button[aria-controls="vs-overview"]', box).click();
+        $('#behavior-1k-overview', box).click();
+      }
+    };
+    addEventListener('hashchange', openBehavior);
+    openBehavior();
     if (calm || !('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
     var seen = new IntersectionObserver(function (en) {
       if (en.some(function (e) { return e.isIntersecting; })) { box.classList.add('is-in'); seen.disconnect(); }

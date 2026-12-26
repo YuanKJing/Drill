@@ -377,6 +377,19 @@ td b { font-weight: 700; }
 .vs__plot--one { --gap: 14px; }
 .vs__plot--few { --bar: 52px; }
 #behavior-1k { scroll-margin-top: 8rem; }
+#behavior-1k-overview { scroll-margin-top: 11rem; }
+#by-behavior { --head: 54px; --h: 240px; position: relative; }
+.vs__scope { position: absolute; z-index: 1; top: 12px; left: 14px; font-size: .82rem; line-height: 1.6; color: var(--mute); pointer-events: none; }
+.vs__scope strong { display: block; color: var(--ink); font: 700 1.08rem/1.4 var(--tight); }
+.vs__plot--works { padding-inline: max(0px, (100% - 720px) / 2); }
+.vs__plot--works { pointer-events: none; }
+.vs__plot--works :is(i, span) { pointer-events: auto; cursor: help; }
+.vs__plot--works li i { width: min(66%, 108px); }
+.vs__plot--works .is-rax { background: linear-gradient(180deg, #2e72af, #00a2a2 56%, #87cfc9); }
+.vs__plot--works li b { font-size: 1rem; }
+.vs__plot--works li .is-drill b { font-size: 1.12rem; }
+.vs__plot--works li span { font-size: .95rem; font-weight: 600; }
+.vs__tip.vs__tip--work { width: max-content; max-width: min(340px, calc(100% - 24px)); white-space: normal; text-align: center; text-wrap: balance; font-size: .92rem; line-height: 1.35; }
 /* the dotted field and the baseline run behind all the groups */
 .vs__plot::before { content: ""; position: absolute; inset: 0 0 auto; box-sizing: content-box; height: calc(var(--h) + var(--head)); border-bottom: 1.5px solid var(--ink); background: radial-gradient(#d3d9e8 1px, transparent 1.3px) 0 100% / 14px 14px; }
 .vs__plot li { position: relative; min-width: 0; text-align: center; transition: opacity .25s; }
@@ -464,6 +477,15 @@ td b { font-weight: 700; }
   .vs { --h: 200px; }
   .vs__legend + .vs__panel { --h: 172px; --head: 62px; }
   .vs__subs { gap: 0; }
+  #by-behavior { --h: 192px; --head: 76px; }
+  .vs__scope { position: static; text-align: center; margin-top: 10px; font-size: .72rem; }
+  .vs__scope strong { display: inline; font: inherit; font-weight: 600; }
+  .vs__scope strong::after { content: " · "; }
+  @media (max-width: 450px) {
+    .vs__subs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    #behavior-1k-overview { scroll-margin-top: 15rem; }
+  }
+  .vs__tip.vs__tip--work { font-size: .8rem; }
   .vs__sub { padding: .42em .62em; font-size: .82rem; }
   .vs__panel.is-more { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 26px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 26px), transparent); }
   .vs__tabs { gap: 6px; }
