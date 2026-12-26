@@ -688,10 +688,11 @@
     tip.className = 'vs__tip'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip);
     var hideTip = function () { tip.classList.remove('is-on'); };
     var showTip = function (li) {
-      var who = $('em', li).textContent, name = document.createElement('span');
+      var work = li.closest('.vs__plot--works') && $('a', li);
+      var who = (work || $('em', li)).textContent, name = document.createElement('span');
       name.textContent = who; tip.textContent = '';
-      tip.classList.toggle('vs__tip--work', !!li.closest('.vs__plot--works'));
-      if (ICON[who]) tip.appendChild(ICON[who]);
+      if (work) tip.appendChild($('img', work).cloneNode());
+      else if (ICON[who]) tip.appendChild(ICON[who]);
       tip.appendChild(name);
       var o = box.getBoundingClientRect(), w = tip.offsetWidth;
       // the bars may still be growing, so the card sits above where the taller one will end, value included

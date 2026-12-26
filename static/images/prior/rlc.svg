@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Robot Learning Collective</title>
+  <!-- A neutral group symbol for the comparison chart. -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="#62728f"/>
+  <path d="M32 17 16 44h32Z" fill="none" stroke="#d4deee" stroke-width="4"/>
+  <g fill="white"><circle cx="32" cy="17" r="7"/><circle cx="16" cy="44" r="7"/><circle cx="48" cy="44" r="7"/></g>
+</svg>
