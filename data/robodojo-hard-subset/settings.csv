@@ -1,0 +1,8 @@
+task,exploration_envs,subagents,formal_workers,observation_profile,agent_effort,external_perception,demonstration_context,task_rules,agent_formal,eval_seed,formal_eval_seed,formal_seed,control_hz,step_limit,episode_wall_limit_s,model,controller_sha256,auxiliary_effort
+make_toast_random,1,0,4,rgbd,high,true,terminal_state,public,false,0,1,0,25,1400,8400,gpt-6.3-astra,f03ded0467d3b5d0c7298de17bb1a514876b0c1aca295c36170509ad2f58ec2e,medium
+hang_mugs_random,1,0,4,rgbd,high,true,terminal_state,public,false,3,3,0,25,800,4800,gpt-6.3-astra,70481b003cf427d244eeb4fade8d940f73a7ca8a697e0fce7aa1bda8ba265968,medium
+sweep_blocks_random,1,0,4,rgbd,high,true,terminal_state,public,false,0,1,0,25,1000,6000,gpt-6.3-astra,ebde20ce06246a20e1ee7ea7a0e4bfe90361892da0c797a29afa988e9b7967b6,medium
+plug_in_charger,1,1,4,rgbd,high,true,terminal_state,code-summary,false,0,1,0,25,400,2400,gpt-6.3-astra,8725c8ed5904cf72e4cb5c203dc88c654efd40976f238e25d2fffbeec90b5a61,medium
+swap_blocks,1,0,4,rgbd,high,true,terminal_state,public,false,0,1,0,25,700,4200,gpt-6.3-astra,f36cf2d88d9a6465ceeee2cb24ae1a7187c33e2bef776650af40769073c90362,medium
+make_kong,1,0,4,rgbd,high,true,terminal_state,public,false,0,1,0,25,600,3600,gpt-6.3-astra,905d5f7f2b374bd1008d4aee9fdb3767c670f30951cd365410521530097e290e,medium
+pour_by_language,1,1,4,rgbd,high,true,terminal_state,code-summary,false,0,2,0,25,800,4800,gpt-6.3-astra,d0404ea6b55e860264750df9f993dc4889649f95ce2fc25df35ac41582570d9e,medium

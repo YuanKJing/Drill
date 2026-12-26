@@ -1,0 +1,8 @@
+task,training_rollouts,interactive,rehearsals,rehearsal_successes,training_native_successes,formal_episodes,formal_successes,formal_success_pct,formal_score_pct,missing_scores,formal_errors,elapsed_seconds,formal_elapsed_seconds,total_tokens,agent_input_tokens,agent_cached_input_tokens,agent_output_tokens,agent_requests,auxiliary_calls,auxiliary_errors,auxiliary_tokens,formal_auxiliary_calls,estimated_api_equivalent_usd
+make_toast_random,32,4,28,11,14,45,31,68.888889,70.0,0,0,17441.676,4622.938,26812383,26767891,26568012,44492,232,0,0,0,0,14.00592
+hang_mugs_random,32,5,27,9,11,50,19,38.0,56.2,0,0,20994.566,5443.29,34903189,34173825,33893694,47724,277,79,0,681640,50,19.42066
+sweep_blocks_random,32,8,24,21,24,30,27,90.0,90.0,0,0,11380.894,2297.216,17688223,17656858,17496982,31365,178,0,0,0,0,9.5324
+plug_in_charger,32,4,28,26,30,50,47,94.0,94.0,0,0,8406.087,2300.256,9650654,9629289,9486555,21365,126,0,0,0,0,5.79109
+swap_blocks,32,3,29,28,31,50,49,98.0,98.0,0,0,9619.713,2636.433,8617951,8597679,8488592,20272,116,0,0,0,0,5.07901
+make_kong,32,16,16,16,20,50,50,100.0,100.0,0,0,10161.99,3048.687,18268621,18026152,17871279,31442,185,24,0,211027,7,10.16385
+pour_by_language,32,4,28,26,30,50,50,100.0,100.0,0,0,19088.442,5991.921,8243226,8223480,8108250,19746,112,0,0,0,0,4.95498
