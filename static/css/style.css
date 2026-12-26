@@ -489,9 +489,12 @@ td b { font-weight: 700; }
   .vs__scope strong { display: inline; font: inherit; font-weight: 600; }
   .vs__scope strong::after { content: " · "; }
   @media (max-width: 450px) {
-    .vs__subs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
-    #robodojo-overview { grid-column: 1 / -1; }
-    #robodojo { flex-basis: 100%; }
+    .vs__subs { justify-content: center; row-gap: 4px; }
+    .vs__tabs { display: grid; grid-template-columns: 1.2fr 1fr; }
+    .vs__tabs .vs__tab { padding-inline: .32em; }
+    @media (max-width: 360px) { .vs__tabs { grid-template-columns: 1fr; } }
+    .vs__tab[aria-controls="vs-overview"], #behavior-1k, #robodojo { grid-column: 1 / -1; }
+    #behavior-1k-overview, #robodojo-overview { flex-basis: 100%; }
     #behavior-1k-overview, #robodojo-overview { scroll-margin-top: 15rem; }
   }
   .vs__plot--works img { width: 18px; height: 18px; }
@@ -504,6 +507,7 @@ td b { font-weight: 700; }
   .vs__plot--long { --step: 80px; }
   .vs__plot--one { --gap: 8px; min-width: calc(var(--n) * 58px); }
   .vs__plot--few { --gap: 8px; min-width: calc(var(--n) * 74px); }
+  #vs-behavior .vs__plot { min-width: 528px; }
   .vs__plot--few div { gap: 4px; }
   .vs__plot--few b { font-size: .74rem; letter-spacing: -.02em; }
   .vs__plot--few .is-drill b { font-size: .84rem; }
