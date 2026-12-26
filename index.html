@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=9e31d26e">
+<link rel="stylesheet" href="static/css/style.css?v=491d1c0a">
 <link rel="stylesheet" href="static/css/method.css?v=acd7ecbd">
 <link rel="stylesheet" href="static/css/xmas.css?v=0f8db18e">
 </head>
@@ -518,6 +518,7 @@
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-robotwin">RoboTwin 2.0 by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="behavior-1k" aria-controls="vs-behavior" data-metric="Q-score (%)">BEHAVIOR-1K by task</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robodojo" aria-controls="vs-robodojo" data-metric="Score (%)">RoboDojo Hard Subset by task</button>
           </div>
           <div id="vs-overview" role="tabpanel" aria-label="Overview">
             <div class="vs__row vs__subs" role="tablist" aria-label="Benchmark">
@@ -525,6 +526,7 @@
               <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-libero">LIBERO-10</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-dexjoco">DexJoCo</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" id="behavior-1k-overview" aria-controls="by-behavior" data-metric="Q-score (%)">BEHAVIOR-1K</button>
+              <button type="button" class="vs__sub" role="tab" aria-selected="false" id="robodojo-overview" aria-controls="by-robodojo" data-metric="Score (%)">RoboDojo Hard Subset</button>
             </div>
             <div class="vs__panel" id="by-robotwin" role="tabpanel" aria-label="RoboTwin 2.0, success rate by method" tabindex="0">
               <ol class="vs__plot vs__plot--one" style="--n:9">
@@ -590,6 +592,27 @@
                 </li>
               </ol>
               <div class="vs__scope"><strong>Hard subset</strong>6 tasks × 10 test instances</div>
+            </div>
+            <!-- Equal-weight task means. VPP2 and RAX scores are from RAX Table 2. -->
+            <div class="vs__panel" id="by-robodojo" role="tabpanel" aria-labelledby="robodojo-overview" hidden>
+              <ol class="vs__plot vs__plot--one vs__plot--works" style="--n:3">
+                <li style="--i:0">
+                  <div><i style="--v:24.9"><b>24.9</b></i></div>
+                  <span><a href="https://arxiv.org/abs/2610.10270"><img src="static/images/prior/vpp2.svg" width="22" height="22" alt="">VPP2</a></span>
+                  <em>RobotEra</em>
+                </li>
+                <li style="--i:1">
+                  <div><i class="is-rax" style="--v:78.3"><b>78.3</b></i></div>
+                  <span><a href="https://arxiv.org/html/2610.22496v1#S5.T2"><img src="static/images/prior/rax.svg" width="22" height="22" alt="">RAX</a></span>
+                  <em>Scaling Online Exploration for Robot Agents</em>
+                </li>
+                <li class="is-me" style="--i:2">
+                  <div><i class="is-drill" style="--v:86.9"><b>86.9</b></i></div>
+                  <span><a href="#robodojo"><img src="static/images/prior/drill.svg" width="22" height="22" alt="">Drill</a></span>
+                  <em>View the seven task scores</em>
+                </li>
+              </ol>
+              <div class="vs__scope"><strong>7 tasks</strong>325 test episodes</div>
             </div>
           </div>
           <div id="vs-robotwin" role="tabpanel" aria-label="RoboTwin 2.0 by task" hidden>
@@ -678,6 +701,43 @@
                 <li class="is-win" style="--i:3"><div><i style="--v:75"><b>75.0</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Sorting Items</span></li>
                 <li class="is-win" style="--i:4"><div><i style="--v:28.2"><b>28.2</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Clean Up Desk</span></li>
                 <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Loading the Car</span></li>
+              </ol>
+            </div>
+          </div>
+          <div id="vs-robodojo" role="tabpanel" aria-labelledby="robodojo" hidden>
+            <p class="vs__row vs__legend"><span><i></i>Prior best</span><span><i class="is-drill"></i>Drill</span>
+              <small>Drill used 32 rollouts per task. Prior best scores used 8–64 rollouts (<a href="https://arxiv.org/html/2610.22496v1#S5.T2">Table 2</a>).</small>
+            </p>
+            <div class="vs__panel" role="region" aria-label="RoboDojo scores by task, including partial credit" tabindex="0">
+              <ol class="vs__plot vs__plot--few" style="--n:7">
+                <li class="is-win" style="--i:0"><div>
+                  <i style="--v:47.2" data-work="RAX" tabindex="0" role="img" aria-label="Make toast random, RAX 47.2%"><b>47.2</b></i>
+                  <i class="is-drill" style="--v:70.0" data-work="Drill" tabindex="0" role="img" aria-label="Make toast random, Drill 70.0%"><b>70.0</b></i>
+                </div><span>Make toast random</span></li>
+                <li class="is-win" style="--i:1"><div>
+                  <i style="--v:39.2" data-work="RAX" tabindex="0" role="img" aria-label="Hang mugs random, RAX 39.2%"><b>39.2</b></i>
+                  <i class="is-drill" style="--v:56.2" data-work="Drill" tabindex="0" role="img" aria-label="Hang mugs random, Drill 56.2%"><b>56.2</b></i>
+                </div><span>Hang mugs random</span></li>
+                <li class="is-win" style="--i:2"><div>
+                  <i style="--v:71.7" data-work="RAX" tabindex="0" role="img" aria-label="Sweep blocks random, RAX 71.7%"><b>71.7</b></i>
+                  <i class="is-drill" style="--v:90.0" data-work="Drill" tabindex="0" role="img" aria-label="Sweep blocks random, Drill 90.0%"><b>90.0</b></i>
+                </div><span>Sweep blocks random</span></li>
+                <li style="--i:3"><div>
+                  <i style="--v:94.0" data-work="RAX" tabindex="0" role="img" aria-label="Plug charger, RAX 94.0%"><b>94.0</b></i>
+                  <i class="is-drill" style="--v:94.0" data-work="Drill" tabindex="0" role="img" aria-label="Plug charger, Drill 94.0%"><b>94.0</b></i>
+                </div><span>Plug charger</span></li>
+                <li style="--i:4"><div>
+                  <i style="--v:100" data-work="RAX" tabindex="0" role="img" aria-label="Swap blocks, RAX 100%"><b>100</b></i>
+                  <i class="is-drill" style="--v:98.0" data-work="Drill" tabindex="0" role="img" aria-label="Swap blocks, Drill 98.0%"><b>98.0</b></i>
+                </div><span>Swap blocks</span></li>
+                <li class="is-win" style="--i:5"><div>
+                  <i style="--v:96.0" data-work="RAX" tabindex="0" role="img" aria-label="Make kong, RAX 96.0%"><b>96.0</b></i>
+                  <i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Make kong, Drill 100%"><b>100</b></i>
+                </div><span>Make kong</span></li>
+                <li style="--i:6"><div>
+                  <i style="--v:100" data-work="RAX" tabindex="0" role="img" aria-label="Pour by language, RAX 100%"><b>100</b></i>
+                  <i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Pour by language, Drill 100%"><b>100</b></i>
+                </div><span>Pour by language</span></li>
               </ol>
             </div>
           </div>
@@ -866,7 +926,7 @@
   </figure>
 </dialog>
 
-<script src="static/js/main.js?v=b5522860"></script>
+<script src="static/js/main.js?v=947fe35a"></script>
 <script src="static/js/xmas.js?v=19c73a62"></script>
 <script src="static/js/race.js?v=cc2315b6"></script>
 <script src="static/js/method.js?v=e7c766bd"></script>

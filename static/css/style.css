@@ -376,9 +376,19 @@ td b { font-weight: 700; }
 .vs__plot--long { --step: 84px; }
 .vs__plot--one { --gap: 14px; }
 .vs__plot--few { --bar: 52px; }
-#behavior-1k { scroll-margin-top: 8rem; }
-#behavior-1k-overview { scroll-margin-top: 11rem; }
-#by-behavior { --head: 54px; --h: 240px; position: relative; }
+#vs-robodojo .vs__legend { row-gap: 8px; }
+#vs-robodojo small { margin-left: auto; font-size: .8rem; line-height: 1.45; color: var(--mute); font-weight: 500; }
+#vs-robodojo .vs__plot { min-width: 710px; --gap: 12px; }
+#vs-robodojo .vs__plot span { text-wrap: balance; font-size: .81rem; letter-spacing: -.01em; margin-inline: -4px; }
+.vs__plot [data-work] { cursor: help; }
+@media (max-width: 840px) {
+  #vs-robodojo small { flex-basis: 100%; }
+  #vs-robodojo .vs__plot { min-width: 648px; --gap: 8px; }
+  #vs-robodojo .vs__plot span { font-size: .76rem; }
+}
+#behavior-1k, #robodojo { scroll-margin-top: 8rem; }
+#behavior-1k-overview, #robodojo-overview { scroll-margin-top: 11rem; }
+#by-behavior, #by-robodojo { --head: 54px; --h: 240px; position: relative; }
 .vs__scope { position: absolute; z-index: 1; top: 12px; left: 14px; font-size: .82rem; line-height: 1.6; color: var(--mute); pointer-events: none; }
 .vs__scope strong { display: block; color: var(--ink); font: 700 1.08rem/1.4 var(--tight); }
 .vs__plot--works { padding-inline: max(0px, (100% - 720px) / 2); pointer-events: none; }
@@ -477,13 +487,15 @@ td b { font-weight: 700; }
   .vs { --h: 200px; }
   .vs__legend + .vs__panel { --h: 172px; --head: 62px; }
   .vs__subs { gap: 0; }
-  #by-behavior { --h: 192px; --head: 76px; }
+  #by-behavior, #by-robodojo { --h: 192px; --head: 76px; }
   .vs__scope { position: static; text-align: center; margin-top: 10px; font-size: .72rem; }
   .vs__scope strong { display: inline; font: inherit; font-weight: 600; }
   .vs__scope strong::after { content: " · "; }
   @media (max-width: 450px) {
     .vs__subs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
-    #behavior-1k-overview { scroll-margin-top: 15rem; }
+    #robodojo-overview { grid-column: 1 / -1; }
+    #robodojo { flex-basis: 100%; }
+    #behavior-1k-overview, #robodojo-overview { scroll-margin-top: 15rem; }
   }
   .vs__plot--works img { width: 18px; height: 18px; }
   .vs__sub { padding: .42em .62em; font-size: .82rem; }

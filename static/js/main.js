@@ -679,7 +679,7 @@
     });
     // Show the corresponding work for marked bars and task comparisons.
     var ICON = {
-      'RAX': 'prior/rax.svg', 'SelfWAM': 'prior/selfwam.svg', 'MotuBrain': 'prior/motubrain.webp', 'AIM': 'prior/aim.webp',
+      'Drill': 'prior/drill.svg', 'RAX': 'prior/rax.svg', 'SelfWAM': 'prior/selfwam.svg', 'MotuBrain': 'prior/motubrain.webp', 'AIM': 'prior/aim.webp',
       'G0.5': 'prior/g05.webp', 'HoloBrain-0': 'prior/holobrain.webp',
       'ImageWAM': 'affil/sjtu.png', 'Fast-WAM': 'affil/tsinghua.png', 'X-WAM': 'affil/tsinghua.png'
     };
@@ -687,9 +687,10 @@
     var tip = document.createElement('div');
     tip.className = 'vs__tip'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip);
     var hideTip = function () { tip.classList.remove('is-on'); };
-    var showTip = function (li) {
+    var showTip = function (target) {
+      var li = target.closest('li');
       var work = li.closest('.vs__plot--works') && $('a', li);
-      var who = (work || $('em', li)).textContent, name = document.createElement('span');
+      var who = target.dataset.work || (work || $('em', li)).textContent, name = document.createElement('span');
       name.textContent = who; tip.textContent = '';
       if (work) tip.appendChild($('img', work).cloneNode());
       else if (ICON[who]) tip.appendChild(ICON[who]);
@@ -698,34 +699,37 @@
       // the bars may still be growing, so the card sits above where the taller one will end, value included
       var tall = Math.max.apply(null, $$('i', li).map(function (b) { return +b.style.getPropertyValue('--v'); }));
       var top = $('div', li).getBoundingClientRect().bottom - parseFloat(getComputedStyle(li).getPropertyValue('--h')) * tall / 100 - 18;
-      var g = $('i', li).getBoundingClientRect(), mid = g.left + g.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
+      var g = (target.dataset.work ? target : $('i', li)).getBoundingClientRect(), mid = g.left + g.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
       tip.style.left = left + 'px';
       tip.style.top = (top - o.top - tip.offsetHeight - 11) + 'px';
       tip.style.setProperty('--arrow', Math.max(14, Math.min(w - 14, mid - left)) + 'px');
       tip.classList.add('is-on');
     };
-    $$('.vs__plot li', box).forEach(function (li) {
-      if (!$('em', li)) return;
-      li.addEventListener('mouseenter', function () { showTip(li); });
-      li.addEventListener('mouseleave', hideTip);
-      li.addEventListener('click', function () { showTip(li); });
-      li.addEventListener('focusin', function () { showTip(li); });
-      li.addEventListener('focusout', hideTip);
+    $$('.vs__plot li, .vs__plot [data-work]', box).forEach(function (target) {
+      if (!target.dataset.work && !$('em', target)) return;
+      var show = function () { showTip(target); };
+      target.addEventListener('mouseenter', show);
+      target.addEventListener('mouseleave', hideTip);
+      target.addEventListener('click', show);
+      target.addEventListener('focusin', show);
+      target.addEventListener('focusout', hideTip);
     });
     document.addEventListener('click', function (e) { if (!e.target.closest('.vs__plot li')) hideTip(); });
     panels.forEach(function (p) { more(p); p.addEventListener('scroll', function () { more(p); hideTip(); }, { passive: true }); });
     addEventListener('resize', function () { hideTip(); panels.forEach(more); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
     // Support direct links to both the overview and the per-task breakdown.
-    var openBehavior = function () {
-      if (location.hash === '#behavior-1k') $('#behavior-1k', box).click();
-      if (location.hash === '#behavior-1k-overview') {
-        $('button[aria-controls="vs-overview"]', box).click();
-        $('#behavior-1k-overview', box).click();
-      }
+    var openBenchmark = function () {
+      var tab = document.getElementById(location.hash.slice(1));
+      if (!tab || !box.contains(tab) || !tab.matches('.vs__tab, .vs__sub')) return;
+      if (tab.matches('.vs__sub')) $('button[aria-controls="vs-overview"]', box).click();
+      tab.click();
     };
-    addEventListener('hashchange', openBehavior);
-    openBehavior();
+    $('#by-robodojo a[href="#robodojo"]', box).addEventListener('click', function () {
+      if (location.hash === '#robodojo') openBenchmark();
+    });
+    addEventListener('hashchange', openBenchmark);
+    openBenchmark();
     if (calm || !('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
     var seen = new IntersectionObserver(function (en) {
       if (en.some(function (e) { return e.isIntersecting; })) { box.classList.add('is-in'); seen.disconnect(); }
